@@ -1,0 +1,109 @@
+{
+  "battery": {
+    "nominal_capacity_kwh": 1000.0,
+    "power_kw": 500.0,
+    "round_trip_efficiency": 0.88,
+    "min_soc": 0.1,
+    "max_soc": 0.9,
+    "initial_soc": 0.1,
+    "annual_degradation_rate": 0.02,
+    "min_soh": 0.0,
+    "cycle_life": 6000,
+    "enable_cycle_life_limit": false
+  },
+  "financial": {
+    "unit_cost_yuan_per_wh": 1.0,
+    "project_years": 10,
+    "additional_capex_yuan": 0.0,
+    "annual_om_rate": 0.015,
+    "om_escalation_rate": 0.0,
+    "tariff_escalation_rate": 0.0,
+    "discount_rate": 0.08,
+    "residual_value_rate": 0.05,
+    "auxiliary_power_kw": 0.0,
+    "revenue_share": 1.0,
+    "wear_cost_yuan_per_kwh": 0.0,
+    "demand_charge_price_yuan_per_kw_month": 0.0
+  },
+  "dispatch": {
+    "strategy": "lp",
+    "max_cycles_per_day": 2.0,
+    "min_spread_threshold": 0.0,
+    "charge_labels": [
+      "谷",
+      "深谷"
+    ],
+    "discharge_labels": [
+      "峰",
+      "尖峰"
+    ],
+    "lookahead_hours": 12,
+    "interval_minutes": 60,
+    "calendar_year": 2025
+  },
+  "load": {
+    "enabled": false,
+    "source_type": "preset",
+    "preset_key": "daytime_factory",
+    "workday_24h_kw": [],
+    "weekend_24h_kw": [],
+    "annual_hourly_kw": [],
+    "source_note": "典型工商业负荷模板（演示数据，非特定企业实测负荷）",
+    "allow_grid_export": false,
+    "feed_in_tariff_yuan_per_kwh": 0.0,
+    "max_grid_import_kw": 0.0
+  },
+  "tariff_rules": [
+    {
+      "period_type": "谷",
+      "start": "00:00",
+      "end": "06:00",
+      "price": 0.3,
+      "months": "all",
+      "days": "all"
+    },
+    {
+      "period_type": "平",
+      "start": "06:00",
+      "end": "09:00",
+      "price": 0.58,
+      "months": "all",
+      "days": "all"
+    },
+    {
+      "period_type": "深谷",
+      "start": "09:00",
+      "end": "15:00",
+      "price": -0.08,
+      "months": "all",
+      "days": "all"
+    },
+    {
+      "period_type": "平",
+      "start": "15:00",
+      "end": "18:00",
+      "price": 0.62,
+      "months": "all",
+      "days": "all"
+    },
+    {
+      "period_type": "尖峰",
+      "start": "18:00",
+      "end": "21:00",
+      "price": 1.32,
+      "months": "all",
+      "days": "all"
+    },
+    {
+      "period_type": "平",
+      "start": "21:00",
+      "end": "24:00",
+      "price": 0.58,
+      "months": "all",
+      "days": "all"
+    }
+  ],
+  "project_name": "现货午间负电价深谷充电（演示）",
+  "tariff_source_note": "教学演示电价（演示数据，模拟现货午间负电价形态，非具体省份官方现货出清结果；负电价结算仅为数学口径演示，实际以当地现货结算规则为准）",
+  "tariff_is_official": false
+}

@@ -1,0 +1,1137 @@
+{
+  "study_name": "真实公开电价快照与中长期—日前—实时三层结算基准研究",
+  "is_smoke_run": false,
+  "version": "0.6.0",
+  "generated_wall_s": 75.54,
+  "data_provenance": {
+    "sd_official": {
+      "source_url": "https://finance.sina.com.cn/wm/2026-04-21/doc-inhvhezh5013291.shtml",
+      "provider": "国网山东省电力公司（官方发布）",
+      "native_unit": "元/兆瓦时 (CNY/MWh)",
+      "labels": [
+        "1:00",
+        "2:00",
+        "3:00",
+        "4:00",
+        "5:00",
+        "6:00",
+        "7:00",
+        "8:00",
+        "9:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00",
+        "20:00",
+        "21:00",
+        "22:00",
+        "23:00",
+        "24:00"
+      ],
+      "da_yuan_mwh": [
+        385.867,
+        375.389,
+        353.638,
+        344.762,
+        363.794,
+        370.946,
+        376.438,
+        348.358,
+        230.183,
+        85.287,
+        31.694,
+        13.882,
+        -5.371,
+        3.029,
+        29.558,
+        143.803,
+        363.667,
+        411.065,
+        432.661,
+        430.402,
+        423.963,
+        415.268,
+        413.861,
+        396.031
+      ],
+      "rt_yuan_mwh": [
+        427.864,
+        390.989,
+        372.016,
+        353.372,
+        365.938,
+        362.836,
+        398.714,
+        355.093,
+        295.322,
+        191.217,
+        167.26,
+        145.428,
+        72.357,
+        77.303,
+        112.523,
+        212.878,
+        411.314,
+        455.882,
+        466.039,
+        468.428,
+        468.218,
+        467.778,
+        472.549,
+        448.086
+      ],
+      "lt_yuan_mwh": [
+        380.696,
+        360.008,
+        349.401,
+        339.7,
+        347.095,
+        345.995,
+        364.811,
+        337.053,
+        293.261,
+        229.741,
+        216.636,
+        201.267,
+        154.781,
+        161.558,
+        183.966,
+        255.03,
+        371.89,
+        395.106,
+        400.954,
+        403.992,
+        401.156,
+        400.011,
+        402.615,
+        390.454
+      ],
+      "market_fee_standards_yuan_per_mwh": {
+        "用户侧与发电侧中长期偏差收益回收费用结算标准": -0.351,
+        "机组考核返还费用结算标准": -7.014,
+        "优发超出优购曲线匹配偏差费用结算标准": -0.494,
+        "阻塞费用结算标准": -1.326,
+        "系统运行费用": 88.7
+      },
+      "label_discrepancy_note": "官方文章正文称日前最低价在 12:00 为 -5.371 元/MWh，但原图 '13:00' 行印为 -5.371（'12:00' 行为 13.882）；本快照忠实按原图行标签存储并披露此差异，未做任何数值修改。",
+      "price_basis_note": "原图第六部分官方说明：中长期、日前、实时市场平均价格均采用加权平均计算值，均不包含容量补偿电价。本表为2026年3月全月24时点均价剖面，非逐日连续序列。",
+      "da_mean_mwh": 280.7572916666666,
+      "rt_mean_mwh": 331.6418333333333,
+      "lt_mean_mwh": 320.29904166666665,
+      "da_spread_mwh": 438.032
+    },
+    "ote_hourly": {
+      "source_url": "https://raw.githubusercontent.com/pvyleta/cz-electricity-spot-prices-history/master/data/ote/1h/2026.csv",
+      "provider": "OTE (Czech power exchange), via pvyleta/cz-electricity-spot-prices-history",
+      "window": "2026-06-01 至 2026-06-28（事前固定 4 个完整自然周）",
+      "fx_cny_per_eur_assumption": 7.8,
+      "native_price_min_eur_mwh": -45.87,
+      "native_price_max_eur_mwh": 624.06,
+      "native_price_mean_eur_mwh": 105.06181547619046,
+      "is_synthetic_rt": false,
+      "rt_rel_spread_std": 0.0,
+      "seed": 20261229,
+      "days": 28,
+      "dt_hours": 1.0,
+      "mean_daily_spread_yuan_per_kwh": 1.455410357142857,
+      "source_note": "纯真实日前电价实现基准（p_rt=p_da）：价格全部来自捷克 OTE 2026-06-01..06-28 真实逐小时日前价，按固定建模汇率参数 7.8 元/EUR 折算元/kWh；假设实时偏差为 0 作对照基准。"
+    }
+  },
+  "experiment_a_pure_official_profile": {
+    "info": {
+      "is_synthetic_rt": false,
+      "rt_shock_std_yuan_per_kwh": 0.0,
+      "ar1_phi": null,
+      "seed": 20261228,
+      "days": 28,
+      "dt_hours": 1.0,
+      "source_note": "纯真实官方月均价剖面（零随机扰动）：日前/实时价格分别为国网山东2026年3月官方24时点月均价曲线按日重复；非逐日连续历史实录。",
+      "source_url": "https://finance.sina.com.cn/wm/2026-04-21/doc-inhvhezh5013291.shtml"
+    },
+    "n_days": 28,
+    "physical_exec_note": "在纯官方月均日前/实时价下运行固定 MFR v1 策略得到的唯一执行轨迹；不同 cov/penalty 仅改变结算规则，不改物理轨迹。",
+    "da_charge_shortfall_kwh": 1.5401201380882412e-07,
+    "native_mean_daily_net_yuan": 325.7486519373168,
+    "native_penalty_yuan": 1.532866162675547e-09,
+    "sweep_rows": [
+      {
+        "coverage_ratio": 0.0,
+        "dev_penalty_yuan_per_kwh": 0.0,
+        "mean_daily_net_yuan": 325.74865193737156,
+        "total_net_yuan": 9120.962254246406,
+        "std_daily_net_yuan": 2.704725553589029e-10,
+        "min_daily_net_yuan": 325.7486519359973,
+        "p05_daily_net_yuan": 325.74865193722434,
+        "b5_tail_mean_yuan": 325.74865193660986,
+        "cfd_net_yuan": 0.0,
+        "penalty_yuan": 0.0,
+        "contract_energy_total_kwh": 0.0,
+        "identity_residual_yuan": 0.0,
+        "hedge_effect_vs_zero_cov": {
+          "std_reduction_ratio": 0.0,
+          "b5_improvement_yuan": 0.0,
+          "mean_daily_delta_yuan": 0.0
+        }
+      },
+      {
+        "coverage_ratio": 0.25,
+        "dev_penalty_yuan_per_kwh": 0.0,
+        "mean_daily_net_yuan": 291.7472805742331,
+        "total_net_yuan": 8168.923856078525,
+        "std_daily_net_yuan": 2.7047364013282637e-10,
+        "min_daily_net_yuan": 291.74728057285876,
+        "p05_daily_net_yuan": 291.7472805740858,
+        "b5_tail_mean_yuan": 291.7472805734713,
+        "cfd_net_yuan": -952.0383981678799,
+        "penalty_yuan": 0.0,
+        "contract_energy_total_kwh": -5969.620057957092,
+        "identity_residual_yuan": 9.094947017729282e-13,
+        "hedge_effect_vs_zero_cov": {
+          "std_reduction_ratio": -4.010661717623876e-06,
+          "b5_improvement_yuan": -34.00137136313856,
+          "mean_daily_delta_yuan": -34.001371363138446
+        }
+      },
+      {
+        "coverage_ratio": 0.5,
+        "dev_penalty_yuan_per_kwh": 0.0,
+        "mean_daily_net_yuan": 257.7459092110945,
+        "total_net_yuan": 7216.8854579106455,
+        "std_daily_net_yuan": 2.7047475092828236e-10,
+        "min_daily_net_yuan": 257.7459092097202,
+        "p05_daily_net_yuan": 257.74590921094716,
+        "b5_tail_mean_yuan": 257.7459092103327,
+        "cfd_net_yuan": -1904.0767963357598,
+        "penalty_yuan": 0.0,
+        "contract_energy_total_kwh": -11939.240115914185,
+        "identity_residual_yuan": 9.094947017729282e-13,
+        "hedge_effect_vs_zero_cov": {
+          "std_reduction_ratio": -8.117531098639219e-06,
+          "b5_improvement_yuan": -68.00274272627718,
+          "mean_daily_delta_yuan": -68.00274272627706
+        }
+      },
+      {
+        "coverage_ratio": 0.75,
+        "dev_penalty_yuan_per_kwh": 0.0,
+        "mean_daily_net_yuan": 223.74453784795585,
+        "total_net_yuan": 6264.847059742766,
+        "std_daily_net_yuan": 2.704679368612311e-10,
+        "min_daily_net_yuan": 223.74453784658164,
+        "p05_daily_net_yuan": 223.74453784780863,
+        "b5_tail_mean_yuan": 223.74453784719418,
+        "cfd_net_yuan": -2856.11519450364,
+        "penalty_yuan": 0.0,
+        "contract_energy_total_kwh": -17908.860173871275,
+        "identity_residual_yuan": 0.0,
+        "hedge_effect_vs_zero_cov": {
+          "std_reduction_ratio": 1.7075661024823496e-05,
+          "b5_improvement_yuan": -102.00411408941568,
+          "mean_daily_delta_yuan": -102.00411408941571
+        }
+      },
+      {
+        "coverage_ratio": 1.0,
+        "dev_penalty_yuan_per_kwh": 0.0,
+        "mean_daily_net_yuan": 189.74316648481732,
+        "total_net_yuan": 5312.808661574885,
+        "std_daily_net_yuan": 2.704684938178966e-10,
+        "min_daily_net_yuan": 189.74316648344308,
+        "p05_daily_net_yuan": 189.74316648467007,
+        "b5_tail_mean_yuan": 189.7431664840556,
+        "cfd_net_yuan": -3808.1535926715196,
+        "penalty_yuan": 0.0,
+        "contract_energy_total_kwh": -23878.48023182837,
+        "identity_residual_yuan": 9.094947017729282e-13,
+        "hedge_effect_vs_zero_cov": {
+          "std_reduction_ratio": 1.5016462579398038e-05,
+          "b5_improvement_yuan": -136.00548545255427,
+          "mean_daily_delta_yuan": -136.00548545255424
+        }
+      },
+      {
+        "coverage_ratio": 0.0,
+        "dev_penalty_yuan_per_kwh": 0.15,
+        "mean_daily_net_yuan": 325.7486519373168,
+        "total_net_yuan": 9120.962254244872,
+        "std_daily_net_yuan": 5.518633497258612e-10,
+        "min_daily_net_yuan": 325.7486519344644,
+        "p05_daily_net_yuan": 325.74865193722434,
+        "b5_tail_mean_yuan": 325.74865193584344,
+        "cfd_net_yuan": 0.0,
+        "penalty_yuan": 1.532866162675547e-09,
+        "contract_energy_total_kwh": 0.0,
+        "identity_residual_yuan": 0.0,
+        "hedge_effect_vs_zero_cov": {
+          "std_reduction_ratio": 0.0,
+          "b5_improvement_yuan": 0.0,
+          "mean_daily_delta_yuan": 0.0
+        }
+      },
+      {
+        "coverage_ratio": 0.25,
+        "dev_penalty_yuan_per_kwh": 0.15,
+        "mean_daily_net_yuan": 291.7472805741783,
+        "total_net_yuan": 8168.923856076993,
+        "std_daily_net_yuan": 5.51863676038911e-10,
+        "min_daily_net_yuan": 291.74728057132586,
+        "p05_daily_net_yuan": 291.7472805740858,
+        "b5_tail_mean_yuan": 291.7472805727049,
+        "cfd_net_yuan": -952.0383981678799,
+        "penalty_yuan": 1.532866162675547e-09,
+        "contract_energy_total_kwh": -5969.620057957092,
+        "identity_residual_yuan": 9.094947017729282e-13,
+        "hedge_effect_vs_zero_cov": {
+          "std_reduction_ratio": -5.912932068419252e-07,
+          "b5_improvement_yuan": -34.00137136313856,
+          "mean_daily_delta_yuan": -34.0013713631385
+        }
+      },
+      {
+        "coverage_ratio": 0.5,
+        "dev_penalty_yuan_per_kwh": 0.15,
+        "mean_daily_net_yuan": 257.74590921103976,
+        "total_net_yuan": 7216.885457909113,
+        "std_daily_net_yuan": 5.518640236807654e-10,
+        "min_daily_net_yuan": 257.7459092081873,
+        "p05_daily_net_yuan": 257.74590921094716,
+        "b5_tail_mean_yuan": 257.74590920956626,
+        "cfd_net_yuan": -1904.0767963357598,
+        "penalty_yuan": 1.532866162675547e-09,
+        "contract_energy_total_kwh": -11939.240115914185,
+        "identity_residual_yuan": 9.094947017729282e-13,
+        "hedge_effect_vs_zero_cov": {
+          "std_reduction_ratio": -1.221235120141273e-06,
+          "b5_improvement_yuan": -68.00274272627718,
+          "mean_daily_delta_yuan": -68.00274272627706
+        }
+      },
+      {
+        "coverage_ratio": 0.75,
+        "dev_penalty_yuan_per_kwh": 0.15,
+        "mean_daily_net_yuan": 223.74453784790109,
+        "total_net_yuan": 6264.847059741232,
+        "std_daily_net_yuan": 5.518582692650389e-10,
+        "min_daily_net_yuan": 223.74453784504874,
+        "p05_daily_net_yuan": 223.74453784780863,
+        "b5_tail_mean_yuan": 223.7445378464277,
+        "cfd_net_yuan": -2856.11519450364,
+        "penalty_yuan": 1.532866162675547e-09,
+        "contract_energy_total_kwh": -17908.860173871275,
+        "identity_residual_yuan": 9.094947017729282e-13,
+        "hedge_effect_vs_zero_cov": {
+          "std_reduction_ratio": 9.206012366647087e-06,
+          "b5_improvement_yuan": -102.00411408941574,
+          "mean_daily_delta_yuan": -102.00411408941574
+        }
+      },
+      {
+        "coverage_ratio": 1.0,
+        "dev_penalty_yuan_per_kwh": 0.15,
+        "mean_daily_net_yuan": 189.74316648476255,
+        "total_net_yuan": 5312.808661573353,
+        "std_daily_net_yuan": 5.518584403431287e-10,
+        "min_daily_net_yuan": 189.74316648191018,
+        "p05_daily_net_yuan": 189.74316648467007,
+        "b5_tail_mean_yuan": 189.74316648328914,
+        "cfd_net_yuan": -3808.1535926715196,
+        "penalty_yuan": 1.532866162675547e-09,
+        "contract_energy_total_kwh": -23878.48023182837,
+        "identity_residual_yuan": 9.094947017729282e-13,
+        "hedge_effect_vs_zero_cov": {
+          "std_reduction_ratio": 8.896011548853444e-06,
+          "b5_improvement_yuan": -136.0054854525543,
+          "mean_daily_delta_yuan": -136.00548545255427
+        }
+      },
+      {
+        "coverage_ratio": 0.0,
+        "dev_penalty_yuan_per_kwh": 0.4,
+        "mean_daily_net_yuan": 325.7486519372256,
+        "total_net_yuan": 9120.962254242317,
+        "std_daily_net_yuan": 1.0246235479060093e-09,
+        "min_daily_net_yuan": 325.74865193190965,
+        "p05_daily_net_yuan": 325.74865193722434,
+        "b5_tail_mean_yuan": 325.74865193456606,
+        "cfd_net_yuan": 0.0,
+        "penalty_yuan": 4.087643100468126e-09,
+        "contract_energy_total_kwh": 0.0,
+        "identity_residual_yuan": 1.8189894035458565e-12,
+        "hedge_effect_vs_zero_cov": {
+          "std_reduction_ratio": 0.0,
+          "b5_improvement_yuan": 0.0,
+          "mean_daily_delta_yuan": 0.0
+        }
+      },
+      {
+        "coverage_ratio": 0.25,
+        "dev_penalty_yuan_per_kwh": 0.4,
+        "mean_daily_net_yuan": 291.7472805740871,
+        "total_net_yuan": 8168.923856074438,
+        "std_daily_net_yuan": 1.024623543344663e-09,
+        "min_daily_net_yuan": 291.7472805687711,
+        "p05_daily_net_yuan": 291.7472805740858,
+        "b5_tail_mean_yuan": 291.7472805714275,
+        "cfd_net_yuan": -952.0383981678799,
+        "penalty_yuan": 4.087643100468126e-09,
+        "contract_energy_total_kwh": -5969.620057957092,
+        "identity_residual_yuan": 9.094947017729282e-13,
+        "hedge_effect_vs_zero_cov": {
+          "std_reduction_ratio": 4.45172887442169e-09,
+          "b5_improvement_yuan": -34.00137136313856,
+          "mean_daily_delta_yuan": -34.0013713631385
+        }
+      },
+      {
+        "coverage_ratio": 0.5,
+        "dev_penalty_yuan_per_kwh": 0.4,
+        "mean_daily_net_yuan": 257.7459092109485,
+        "total_net_yuan": 7216.885457906558,
+        "std_daily_net_yuan": 1.0246235498206484e-09,
+        "min_daily_net_yuan": 257.74590920563253,
+        "p05_daily_net_yuan": 257.74590921094716,
+        "b5_tail_mean_yuan": 257.7459092082889,
+        "cfd_net_yuan": -1904.0767963357598,
+        "penalty_yuan": 4.087643100468126e-09,
+        "contract_energy_total_kwh": -11939.240115914185,
+        "identity_residual_yuan": 9.094947017729282e-13,
+        "hedge_effect_vs_zero_cov": {
+          "std_reduction_ratio": -1.8686270308876374e-09,
+          "b5_improvement_yuan": -68.00274272627718,
+          "mean_daily_delta_yuan": -68.00274272627706
+        }
+      },
+      {
+        "coverage_ratio": 0.75,
+        "dev_penalty_yuan_per_kwh": 0.4,
+        "mean_daily_net_yuan": 223.74453784780988,
+        "total_net_yuan": 6264.847059738678,
+        "std_daily_net_yuan": 1.024618279227821e-09,
+        "min_daily_net_yuan": 223.74453784249397,
+        "p05_daily_net_yuan": 223.74453784780863,
+        "b5_tail_mean_yuan": 223.74453784515032,
+        "cfd_net_yuan": -2856.11519450364,
+        "penalty_yuan": 4.087643100468126e-09,
+        "contract_energy_total_kwh": -17908.860173871275,
+        "identity_residual_yuan": 9.094947017729282e-13,
+        "hedge_effect_vs_zero_cov": {
+          "std_reduction_ratio": 5.142062369123401e-06,
+          "b5_improvement_yuan": -102.00411408941574,
+          "mean_daily_delta_yuan": -102.00411408941571
+        }
+      },
+      {
+        "coverage_ratio": 1.0,
+        "dev_penalty_yuan_per_kwh": 0.4,
+        "mean_daily_net_yuan": 189.74316648467135,
+        "total_net_yuan": 5312.808661570798,
+        "std_daily_net_yuan": 1.024618282029403e-09,
+        "min_daily_net_yuan": 189.7431664793554,
+        "p05_daily_net_yuan": 189.74316648467007,
+        "b5_tail_mean_yuan": 189.74316648201176,
+        "cfd_net_yuan": -3808.1535926715196,
+        "penalty_yuan": 4.087643100468126e-09,
+        "contract_energy_total_kwh": -23878.48023182837,
+        "identity_residual_yuan": 9.094947017729282e-13,
+        "hedge_effect_vs_zero_cov": {
+          "std_reduction_ratio": 5.139328114300845e-06,
+          "b5_improvement_yuan": -136.0054854525543,
+          "mean_daily_delta_yuan": -136.00548545255424
+        }
+      }
+    ],
+    "typical_day_hand_check": {
+      "c_da_24": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        500.0,
+        352.8029,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "d_da_24": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        500.0,
+        250.4665,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cov_0_5_total_net_yuan": 257.74590921188206,
+      "cov_0_0_total_net_yuan": 325.7486519381592,
+      "cov_0_5_cfd_net_yuan": -68.00274272627713,
+      "identity_residual_yuan": 0.0,
+      "note_cn": "日前计划 100% 执行、零偏差考核罚金为 0；净收益差完全等于中长期合约相对日前均价锁价收益 cfd_net_yuan。"
+    }
+  },
+  "experiment_b_ar1_rt_hedging": {
+    "seed_start": 995000,
+    "n_paths": 24,
+    "days_per_path": 28,
+    "rt_shock_std_yuan_per_kwh": 0.05,
+    "ar1_phi": 0.6,
+    "contract_price_note": "合约价采用国网山东2026年3月官方24时点中长期均价曲线（真实公开值，元/kWh），合约电量按日前充电计划的 cov 比例锁定。",
+    "is_synthetic_rt": true,
+    "b_worker_wall_s": 71.05,
+    "summary_by_cov": [
+      {
+        "coverage_ratio": 0.0,
+        "cross_path_mean_daily_yuan": 325.7486519374136,
+        "cross_path_std_of_daily_mean_yuan": 3.0274121061318205e-10,
+        "cross_path_worst_b5_mean_yuan": 325.74865193670564,
+        "within_path_daily_std_avg_yuan": 1.4266790596794165e-09,
+        "within_path_b5_tail_avg_yuan": 325.7486519341758,
+        "avg_cfd_net_yuan_28d": 0.0,
+        "avg_penalty_yuan_28d": 1.8229496245029839e-09,
+        "mean_daily_delta_vs_cov0_yuan": 0.0,
+        "cross_path_std_reduction_ratio": 0.0,
+        "worst_b5_delta_vs_cov0_yuan": 0.0
+      },
+      {
+        "coverage_ratio": 0.25,
+        "cross_path_mean_daily_yuan": 291.74728057427507,
+        "cross_path_std_of_daily_mean_yuan": 3.0275020030687623e-10,
+        "cross_path_worst_b5_mean_yuan": 291.7472805735671,
+        "within_path_daily_std_avg_yuan": 1.4266793220956058e-09,
+        "within_path_b5_tail_avg_yuan": 291.74728057103727,
+        "avg_cfd_net_yuan_28d": -952.03839816788,
+        "avg_penalty_yuan_28d": 1.8229496245029839e-09,
+        "mean_daily_delta_vs_cov0_yuan": -34.00137136313856,
+        "cross_path_std_reduction_ratio": -2.9694317717599006e-05,
+        "worst_b5_delta_vs_cov0_yuan": -34.00137136313856
+      },
+      {
+        "coverage_ratio": 0.5,
+        "cross_path_mean_daily_yuan": 257.7459092111365,
+        "cross_path_std_of_daily_mean_yuan": 3.02754266815974e-10,
+        "cross_path_worst_b5_mean_yuan": 257.74590921042847,
+        "within_path_daily_std_avg_yuan": 1.4266794200472382e-09,
+        "within_path_b5_tail_avg_yuan": 257.7459092078987,
+        "avg_cfd_net_yuan_28d": -1904.07679633576,
+        "avg_penalty_yuan_28d": 1.8229496245029839e-09,
+        "mean_daily_delta_vs_cov0_yuan": -68.00274272627712,
+        "cross_path_std_reduction_ratio": -4.312661221606007e-05,
+        "worst_b5_delta_vs_cov0_yuan": -68.00274272627718
+      },
+      {
+        "coverage_ratio": 0.75,
+        "cross_path_mean_daily_yuan": 223.74453784799798,
+        "cross_path_std_of_daily_mean_yuan": 3.027508654624507e-10,
+        "cross_path_worst_b5_mean_yuan": 223.74453784728993,
+        "within_path_daily_std_avg_yuan": 1.4266787631484553e-09,
+        "within_path_b5_tail_avg_yuan": 223.74453784476012,
+        "avg_cfd_net_yuan_28d": -2856.11519450364,
+        "avg_penalty_yuan_28d": 1.8229496245029839e-09,
+        "mean_daily_delta_vs_cov0_yuan": -102.00411408941565,
+        "cross_path_std_reduction_ratio": -3.189142716686355e-05,
+        "worst_b5_delta_vs_cov0_yuan": -102.00411408941571
+      },
+      {
+        "coverage_ratio": 1.0,
+        "cross_path_mean_daily_yuan": 189.74316648485942,
+        "cross_path_std_of_daily_mean_yuan": 3.0274521654082676e-10,
+        "cross_path_worst_b5_mean_yuan": 189.7431664841514,
+        "within_path_daily_std_avg_yuan": 1.4266794972758758e-09,
+        "within_path_b5_tail_avg_yuan": 189.74316648162156,
+        "avg_cfd_net_yuan_28d": -3808.15359267152,
+        "avg_penalty_yuan_28d": 1.8229496245029839e-09,
+        "mean_daily_delta_vs_cov0_yuan": -136.0054854525542,
+        "cross_path_std_reduction_ratio": -1.3232184797651314e-05,
+        "worst_b5_delta_vs_cov0_yuan": -136.00548545255424
+      }
+    ]
+  },
+  "experiment_b2_da_level_shock_hedging": {
+    "seed_start": 995200,
+    "n_paths": 24,
+    "days_per_path": 28,
+    "da_level_shock_std_yuan_per_kwh": 0.1,
+    "forecast_p_da_hat_note": "日前预测价 p_da_hat 严格保持未叠加冲击的真实月均日前剖面（事前预测，不含未来出清冲击）；实际日前结算价 p_da 为真实剖面加当日整体水平偏移 delta_d。",
+    "is_synthetic_da_shock": true,
+    "b2_wall_s": 38.14,
+    "summary_by_cov": [
+      {
+        "coverage_ratio": 0.0,
+        "cross_path_mean_daily_yuan": 325.68315210762034,
+        "cross_path_std_of_daily_mean_yuan": 1.4418772217650722,
+        "within_path_daily_std_avg_yuan": 9.971475343581707,
+        "within_path_b5_tail_avg_yuan": 307.7859284747732,
+        "min_path_mean_daily_yuan": 322.8709105051704,
+        "avg_cfd_net_yuan_28d": 0.0,
+        "mean_daily_delta_vs_cov0_yuan": 0.0,
+        "within_std_reduction_vs_cov0_ratio": 0.0,
+        "cross_std_reduction_vs_cov0_ratio": 0.0,
+        "b5_delta_vs_cov0_yuan": 0.0
+      },
+      {
+        "coverage_ratio": 0.25,
+        "cross_path_mean_daily_yuan": 291.8182387228283,
+        "cross_path_std_of_daily_mean_yuan": 1.5620336569299453,
+        "within_path_daily_std_avg_yuan": 10.802431621903963,
+        "within_path_b5_tail_avg_yuan": 271.7148491441977,
+        "min_path_mean_daily_yuan": 288.92178673228517,
+        "avg_cfd_net_yuan_28d": -948.217574774177,
+        "mean_daily_delta_vs_cov0_yuan": -33.86491338479203,
+        "within_std_reduction_vs_cov0_ratio": -0.08333333330228943,
+        "cross_std_reduction_vs_cov0_ratio": -0.08333333334566717,
+        "b5_delta_vs_cov0_yuan": -36.071079330575515
+      },
+      {
+        "coverage_ratio": 0.5,
+        "cross_path_mean_daily_yuan": 257.9533253380362,
+        "cross_path_std_of_daily_mean_yuan": 4.565944535624963,
+        "within_path_daily_std_avg_yuan": 31.576338587389632,
+        "within_path_b5_tail_avg_yuan": 199.18957118521075,
+        "min_path_mean_daily_yuan": 249.48677336531736,
+        "avg_cfd_net_yuan_28d": -1896.435149548354,
+        "mean_daily_delta_vs_cov0_yuan": -67.72982676958412,
+        "within_std_reduction_vs_cov0_ratio": -2.166666666604579,
+        "cross_std_reduction_vs_cov0_ratio": -2.1666666666913343,
+        "b5_delta_vs_cov0_yuan": -108.59635728956243
+      },
+      {
+        "coverage_ratio": 0.75,
+        "cross_path_mean_daily_yuan": 224.08841195324422,
+        "cross_path_std_of_daily_mean_yuan": 7.569855414319966,
+        "within_path_daily_std_avg_yuan": 52.3502455528753,
+        "within_path_b5_tail_avg_yuan": 126.66429322622376,
+        "min_path_mean_daily_yuan": 210.05175999834958,
+        "avg_cfd_net_yuan_28d": -2844.6527243225305,
+        "mean_daily_delta_vs_cov0_yuan": -101.59474015437613,
+        "within_std_reduction_vs_cov0_ratio": -4.249999999906868,
+        "cross_std_reduction_vs_cov0_ratio": -4.250000000036992,
+        "b5_delta_vs_cov0_yuan": -181.1216352485494
+      },
+      {
+        "coverage_ratio": 1.0,
+        "cross_path_mean_daily_yuan": 190.22349856845221,
+        "cross_path_std_of_daily_mean_yuan": 10.573766293014971,
+        "within_path_daily_std_avg_yuan": 73.12415251836097,
+        "within_path_b5_tail_avg_yuan": 54.13901526723677,
+        "min_path_mean_daily_yuan": 170.61674663138183,
+        "avg_cfd_net_yuan_28d": -3792.870299096708,
+        "mean_daily_delta_vs_cov0_yuan": -135.45965353916813,
+        "within_std_reduction_vs_cov0_ratio": -6.333333333209158,
+        "cross_std_reduction_vs_cov0_ratio": -6.33333333338265,
+        "b5_delta_vs_cov0_yuan": -253.64691320753641
+      }
+    ],
+    "bilateral_net_charge_lock_summary_by_cov": [
+      {
+        "coverage_ratio": 0.0,
+        "cross_path_mean_daily_yuan": 325.68315210762034,
+        "within_path_daily_std_avg_yuan": 9.971475343581707,
+        "within_std_reduction_ratio": 0.0,
+        "mean_daily_delta_vs_cov0_yuan": 0.0
+      },
+      {
+        "coverage_ratio": 0.25,
+        "cross_path_mean_daily_yuan": 286.08107549320584,
+        "within_path_daily_std_avg_yuan": 7.478606507723424,
+        "within_std_reduction_ratio": 0.24999999999627498,
+        "mean_daily_delta_vs_cov0_yuan": -39.6020766144145
+      },
+      {
+        "coverage_ratio": 0.5,
+        "cross_path_mean_daily_yuan": 246.47899887879143,
+        "within_path_daily_std_avg_yuan": 4.985737671865144,
+        "within_std_reduction_ratio": 0.4999999999925496,
+        "mean_daily_delta_vs_cov0_yuan": -79.20415322882891
+      },
+      {
+        "coverage_ratio": 0.75,
+        "cross_path_mean_daily_yuan": 206.87692226437696,
+        "within_path_daily_std_avg_yuan": 2.492868836006863,
+        "within_std_reduction_ratio": 0.7499999999888245,
+        "mean_daily_delta_vs_cov0_yuan": -118.80622984324339
+      },
+      {
+        "coverage_ratio": 1.0,
+        "cross_path_mean_daily_yuan": 167.27484564996246,
+        "within_path_daily_std_avg_yuan": 7.835154402540918e-10,
+        "within_std_reduction_ratio": 0.9999999999214243,
+        "mean_daily_delta_vs_cov0_yuan": -158.4083064576579
+      }
+    ],
+    "single_side_min_variance_hedge_across_paths": {
+      "cov_raw_mean": 0.12000000000185806,
+      "cov_raw_median": 0.12000000000011718,
+      "cov_raw_min": 0.11999999999627714,
+      "cov_raw_max": 0.12000000000937225,
+      "cov_star_clipped_01_mean": 0.12000000000185806,
+      "mean_var_reduction_at_optimal_cov_ratio": 1.0
+    }
+  },
+  "experiment_c_ote_real_dayahead": {
+    "contract_price_fixed_yuan_per_kwh": 0.8195,
+    "scenario_c0_no_rt_deviation": {
+      "info": {
+        "is_synthetic_rt": false,
+        "rt_rel_spread_std": 0.0,
+        "fx_cny_per_eur_assumption": 7.8,
+        "seed": 20261229,
+        "days": 28,
+        "dt_hours": 1.0,
+        "native_price_mean_eur_mwh": 105.06181547619046,
+        "native_price_min_eur_mwh": -45.87,
+        "native_price_max_eur_mwh": 624.06,
+        "mean_daily_spread_yuan_per_kwh": 1.455410357142857,
+        "source_note": "纯真实日前电价实现基准（p_rt=p_da）：价格全部来自捷克 OTE 2026-06-01..06-28 真实逐小时日前价，按固定建模汇率参数 7.8 元/EUR 折算元/kWh；假设实时偏差为 0 作对照基准。",
+        "source_url": "https://raw.githubusercontent.com/pvyleta/cz-electricity-spot-prices-history/master/data/ote/1h/2026.csv"
+      },
+      "native_mean_daily_net_yuan": 1072.6155599389042,
+      "da_charge_shortfall_kwh": 190.41663054683687,
+      "sweep_rows": [
+        {
+          "coverage_ratio": 0.0,
+          "dev_penalty_yuan_per_kwh": 0.0,
+          "mean_daily_net_yuan": 1073.5537903524075,
+          "total_net_yuan": 30059.506129867415,
+          "std_daily_net_yuan": 638.9317253035473,
+          "min_daily_net_yuan": 400.3685325820406,
+          "p05_daily_net_yuan": 449.38928621344894,
+          "b5_tail_mean_yuan": 419.10523267468056,
+          "cfd_net_yuan": 0.0,
+          "penalty_yuan": 0.0,
+          "contract_energy_total_kwh": 0.0,
+          "identity_residual_yuan": 0.0,
+          "hedge_effect_vs_zero_cov": {
+            "std_reduction_ratio": 0.0,
+            "b5_improvement_yuan": 0.0,
+            "mean_daily_delta_yuan": 0.0
+          }
+        },
+        {
+          "coverage_ratio": 0.25,
+          "dev_penalty_yuan_per_kwh": 0.0,
+          "mean_daily_net_yuan": 946.0233036058897,
+          "total_net_yuan": 26488.652500964916,
+          "std_daily_net_yuan": 665.205585970713,
+          "min_daily_net_yuan": 315.9680796142389,
+          "p05_daily_net_yuan": 399.6476542492295,
+          "b5_tail_mean_yuan": 352.4381665054234,
+          "cfd_net_yuan": -3570.8536289024987,
+          "penalty_yuan": 0.0,
+          "contract_energy_total_kwh": -9153.028654224418,
+          "identity_residual_yuan": 0.0,
+          "hedge_effect_vs_zero_cov": {
+            "std_reduction_ratio": -0.041121546523117614,
+            "b5_improvement_yuan": -66.66706616925717,
+            "mean_daily_delta_yuan": -127.5304867465178
+          }
+        },
+        {
+          "coverage_ratio": 0.5,
+          "dev_penalty_yuan_per_kwh": 0.0,
+          "mean_daily_net_yuan": 818.4928168593718,
+          "total_net_yuan": 22917.798872062416,
+          "std_daily_net_yuan": 699.388974221622,
+          "min_daily_net_yuan": 195.23846079452554,
+          "p05_daily_net_yuan": 267.35844268459624,
+          "b5_tail_mean_yuan": 213.40304372048132,
+          "cfd_net_yuan": -7141.707257804997,
+          "penalty_yuan": 0.0,
+          "contract_energy_total_kwh": -18306.057308448835,
+          "identity_residual_yuan": 3.637978807091713e-12,
+          "hedge_effect_vs_zero_cov": {
+            "std_reduction_ratio": -0.09462239316626886,
+            "b5_improvement_yuan": -205.70218895419924,
+            "mean_daily_delta_yuan": -255.0609734930357
+          }
+        },
+        {
+          "coverage_ratio": 0.75,
+          "dev_penalty_yuan_per_kwh": 0.0,
+          "mean_daily_net_yuan": 690.9623301128543,
+          "total_net_yuan": 19346.94524315992,
+          "std_daily_net_yuan": 740.3871599155179,
+          "min_daily_net_yuan": -136.43443031987476,
+          "p05_daily_net_yuan": 125.45220235304753,
+          "b5_tail_mean_yuan": -10.231293220415552,
+          "cfd_net_yuan": -10712.560886707497,
+          "penalty_yuan": 0.0,
+          "contract_energy_total_kwh": -27459.08596267325,
+          "identity_residual_yuan": 0.0,
+          "hedge_effect_vs_zero_cov": {
+            "std_reduction_ratio": -0.15878916415329147,
+            "b5_improvement_yuan": -429.3365258950961,
+            "mean_daily_delta_yuan": -382.59146023955327
+          }
+        },
+        {
+          "coverage_ratio": 1.0,
+          "dev_penalty_yuan_per_kwh": 0.0,
+          "mean_daily_net_yuan": 563.4318433663364,
+          "total_net_yuan": 15776.091614257419,
+          "std_daily_net_yuan": 787.1360108149174,
+          "min_daily_net_yuan": -468.10732143427504,
+          "p05_daily_net_yuan": -105.43091362581046,
+          "b5_tail_mean_yuan": -287.7242137761598,
+          "cfd_net_yuan": -14283.414515609995,
+          "penalty_yuan": 0.0,
+          "contract_energy_total_kwh": -36612.11461689767,
+          "identity_residual_yuan": 1.8189894035458565e-12,
+          "hedge_effect_vs_zero_cov": {
+            "std_reduction_ratio": -0.23195637286747717,
+            "b5_improvement_yuan": -706.8294464508404,
+            "mean_daily_delta_yuan": -510.1219469860712
+          }
+        },
+        {
+          "coverage_ratio": 0.0,
+          "dev_penalty_yuan_per_kwh": 0.15,
+          "mean_daily_net_yuan": 1072.6155599389042,
+          "total_net_yuan": 30033.235678289326,
+          "std_daily_net_yuan": 639.0492587389996,
+          "min_daily_net_yuan": 400.3685325820406,
+          "p05_daily_net_yuan": 449.38928621344894,
+          "b5_tail_mean_yuan": 419.10523267468056,
+          "cfd_net_yuan": 0.0,
+          "penalty_yuan": 26.27045157809372,
+          "contract_energy_total_kwh": 0.0,
+          "identity_residual_yuan": 3.637978807091713e-12,
+          "hedge_effect_vs_zero_cov": {
+            "std_reduction_ratio": 0.0,
+            "b5_improvement_yuan": 0.0,
+            "mean_daily_delta_yuan": 0.0
+          }
+        },
+        {
+          "coverage_ratio": 0.25,
+          "dev_penalty_yuan_per_kwh": 0.15,
+          "mean_daily_net_yuan": 945.0850731923864,
+          "total_net_yuan": 26462.382049386822,
+          "std_daily_net_yuan": 665.4862138701026,
+          "min_daily_net_yuan": 315.9680796142389,
+          "p05_daily_net_yuan": 399.6476542492295,
+          "b5_tail_mean_yuan": 352.4381665054234,
+          "cfd_net_yuan": -3570.8536289024987,
+          "penalty_yuan": 26.27045157809372,
+          "contract_energy_total_kwh": -9153.028654224418,
+          "identity_residual_yuan": 0.0,
+          "hedge_effect_vs_zero_cov": {
+            "std_reduction_ratio": -0.04136919770984404,
+            "b5_improvement_yuan": -66.66706616925717,
+            "mean_daily_delta_yuan": -127.5304867465178
+          }
+        },
+        {
+          "coverage_ratio": 0.5,
+          "dev_penalty_yuan_per_kwh": 0.15,
+          "mean_daily_net_yuan": 817.5545864458685,
+          "total_net_yuan": 22891.52842048432,
+          "std_daily_net_yuan": 699.8153972701116,
+          "min_daily_net_yuan": 195.23846079452554,
+          "p05_daily_net_yuan": 267.35844268450364,
+          "b5_tail_mean_yuan": 213.40304372048132,
+          "cfd_net_yuan": -7141.707257804997,
+          "penalty_yuan": 26.27045157809372,
+          "contract_energy_total_kwh": -18306.057308448835,
+          "identity_residual_yuan": 7.275957614183426e-12,
+          "hedge_effect_vs_zero_cov": {
+            "std_reduction_ratio": -0.09508834835520896,
+            "b5_improvement_yuan": -205.70218895419924,
+            "mean_daily_delta_yuan": -255.0609734930357
+          }
+        },
+        {
+          "coverage_ratio": 0.75,
+          "dev_penalty_yuan_per_kwh": 0.15,
+          "mean_daily_net_yuan": 690.0240996993509,
+          "total_net_yuan": 19320.674791581823,
+          "std_daily_net_yuan": 740.9406341336297,
+          "min_daily_net_yuan": -136.43443031987476,
+          "p05_daily_net_yuan": 121.77720235291817,
+          "b5_tail_mean_yuan": -10.23129322054777,
+          "cfd_net_yuan": -10712.560886707497,
+          "penalty_yuan": 26.27045157809372,
+          "contract_energy_total_kwh": -27459.08596267325,
+          "identity_residual_yuan": 3.637978807091713e-12,
+          "hedge_effect_vs_zero_cov": {
+            "std_reduction_ratio": -0.15944213063588664,
+            "b5_improvement_yuan": -429.3365258952283,
+            "mean_daily_delta_yuan": -382.59146023955327
+          }
+        },
+        {
+          "coverage_ratio": 1.0,
+          "dev_penalty_yuan_per_kwh": 0.15,
+          "mean_daily_net_yuan": 562.493612952833,
+          "total_net_yuan": 15749.821162679324,
+          "std_daily_net_yuan": 787.7983244544428,
+          "min_daily_net_yuan": -468.10732143427504,
+          "p05_daily_net_yuan": -112.25591362582405,
+          "b5_tail_mean_yuan": -292.974213776099,
+          "cfd_net_yuan": -14283.414515609995,
+          "penalty_yuan": 26.27045157809372,
+          "contract_energy_total_kwh": -36612.11461689767,
+          "identity_residual_yuan": 3.637978807091713e-12,
+          "hedge_effect_vs_zero_cov": {
+            "std_reduction_ratio": -0.23276619709873603,
+            "b5_improvement_yuan": -712.0794464507796,
+            "mean_daily_delta_yuan": -510.1219469860712
+          }
+        }
+      ]
+    },
+    "scenario_c1_demo_rt_deviation": {
+      "info": {
+        "is_synthetic_rt": true,
+        "rt_rel_spread_std": 0.15,
+        "fx_cny_per_eur_assumption": 7.8,
+        "seed": 995100,
+        "days": 28,
+        "dt_hours": 1.0,
+        "native_price_mean_eur_mwh": 105.06181547619046,
+        "native_price_min_eur_mwh": -45.87,
+        "native_price_max_eur_mwh": 624.06,
+        "mean_daily_spread_yuan_per_kwh": 1.455410357142857,
+        "source_note": "混合演示序列：日前价格为捷克 OTE 2026-06-01..06-28 真实逐小时日前出清价（EUR/MWh×7.8/1000 折算元/kWh，含真实负电价）；实时价格未包含在公开快照中，按日前价乘截断AR(1)偏差因子(标准差参数=0.15, seed=995100)演示生成，非实时市场实录。",
+        "source_url": "https://raw.githubusercontent.com/pvyleta/cz-electricity-spot-prices-history/master/data/ote/1h/2026.csv"
+      },
+      "is_synthetic_rt": true,
+      "native_mean_daily_net_yuan": 1072.276630727665,
+      "da_charge_shortfall_kwh": 134.01663049285656,
+      "sweep_rows": [
+        {
+          "coverage_ratio": 0.0,
+          "dev_penalty_yuan_per_kwh": 0.15,
+          "mean_daily_net_yuan": 1072.276630727665,
+          "total_net_yuan": 30023.745660374618,
+          "std_daily_net_yuan": 639.2687080253673,
+          "min_daily_net_yuan": 400.36853258182657,
+          "p05_daily_net_yuan": 449.3892862136968,
+          "b5_tail_mean_yuan": 419.1052326749476,
+          "cfd_net_yuan": 0.0,
+          "penalty_yuan": 29.55017667482822,
+          "contract_energy_total_kwh": 0.0,
+          "identity_residual_yuan": 7.275957614183426e-12,
+          "hedge_effect_vs_zero_cov": {
+            "std_reduction_ratio": 0.0,
+            "b5_improvement_yuan": 0.0,
+            "mean_daily_delta_yuan": 0.0
+          }
+        },
+        {
+          "coverage_ratio": 0.25,
+          "dev_penalty_yuan_per_kwh": 0.15,
+          "mean_daily_net_yuan": 944.746143981147,
+          "total_net_yuan": 26452.892031472125,
+          "std_daily_net_yuan": 665.7381866621208,
+          "min_daily_net_yuan": 315.96807961402476,
+          "p05_daily_net_yuan": 399.6476542494774,
+          "b5_tail_mean_yuan": 352.43816650569045,
+          "cfd_net_yuan": -3570.8536289024987,
+          "penalty_yuan": 29.55017667482822,
+          "contract_energy_total_kwh": -9153.028654224418,
+          "identity_residual_yuan": 0.0,
+          "hedge_effect_vs_zero_cov": {
+            "std_reduction_ratio": -0.04140587252974548,
+            "b5_improvement_yuan": -66.66706616925717,
+            "mean_daily_delta_yuan": -127.53048674651791
+          }
+        },
+        {
+          "coverage_ratio": 0.5,
+          "dev_penalty_yuan_per_kwh": 0.15,
+          "mean_daily_net_yuan": 817.2156572346294,
+          "total_net_yuan": 22882.038402569626,
+          "std_daily_net_yuan": 700.0942286212452,
+          "min_daily_net_yuan": 195.2384607943389,
+          "p05_daily_net_yuan": 262.5886614782425,
+          "b5_tail_mean_yuan": 213.40304372028095,
+          "cfd_net_yuan": -7141.707257804997,
+          "penalty_yuan": 29.55017667482822,
+          "contract_energy_total_kwh": -18306.057308448835,
+          "identity_residual_yuan": 0.0,
+          "hedge_effect_vs_zero_cov": {
+            "std_reduction_ratio": -0.09514859687683042,
+            "b5_improvement_yuan": -205.70218895466667,
+            "mean_daily_delta_yuan": -255.0609734930356
+          }
+        },
+        {
+          "coverage_ratio": 0.75,
+          "dev_penalty_yuan_per_kwh": 0.15,
+          "mean_daily_net_yuan": 689.6851704881117,
+          "total_net_yuan": 19311.184773667126,
+          "std_daily_net_yuan": 741.2410325705428,
+          "min_daily_net_yuan": -136.43443032006144,
+          "p05_daily_net_yuan": 113.55292483698824,
+          "b5_tail_mean_yuan": -17.045266372243958,
+          "cfd_net_yuan": -10712.560886707497,
+          "penalty_yuan": 29.55017667482822,
+          "contract_energy_total_kwh": -27459.08596267325,
+          "identity_residual_yuan": 0.0,
+          "hedge_effect_vs_zero_cov": {
+            "std_reduction_ratio": -0.1595140247989879,
+            "b5_improvement_yuan": -436.1504990471916,
+            "mean_daily_delta_yuan": -382.59146023955327
+          }
+        },
+        {
+          "coverage_ratio": 1.0,
+          "dev_penalty_yuan_per_kwh": 0.15,
+          "mean_daily_net_yuan": 562.1546837415938,
+          "total_net_yuan": 15740.331144764623,
+          "std_daily_net_yuan": 788.1156967302289,
+          "min_daily_net_yuan": -468.1073214344617,
+          "p05_daily_net_yuan": -115.84847503837474,
+          "b5_tail_mean_yuan": -292.0686600888298,
+          "cfd_net_yuan": -14283.414515609995,
+          "penalty_yuan": 29.55017667482822,
+          "contract_energy_total_kwh": -36612.11461689767,
+          "identity_residual_yuan": 7.275957614183426e-12,
+          "hedge_effect_vs_zero_cov": {
+            "std_reduction_ratio": -0.23283947241002,
+            "b5_improvement_yuan": -711.1738927637774,
+            "mean_daily_delta_yuan": -510.1219469860712
+          }
+        },
+        {
+          "coverage_ratio": 0.0,
+          "dev_penalty_yuan_per_kwh": 0.4,
+          "mean_daily_net_yuan": 1070.5176916398777,
+          "total_net_yuan": 29974.495365916577,
+          "std_daily_net_yuan": 639.6365377232446,
+          "min_daily_net_yuan": 400.3685325813857,
+          "p05_daily_net_yuan": 449.3892862133697,
+          "b5_tail_mean_yuan": 419.10523267450674,
+          "cfd_net_yuan": 0.0,
+          "penalty_yuan": 78.80047113287526,
+          "contract_energy_total_kwh": 0.0,
+          "identity_residual_yuan": 0.0,
+          "hedge_effect_vs_zero_cov": {
+            "std_reduction_ratio": 0.0,
+            "b5_improvement_yuan": 0.0,
+            "mean_daily_delta_yuan": 0.0
+          }
+        },
+        {
+          "coverage_ratio": 0.25,
+          "dev_penalty_yuan_per_kwh": 0.4,
+          "mean_daily_net_yuan": 942.9872048933597,
+          "total_net_yuan": 26403.641737014077,
+          "std_daily_net_yuan": 666.3935850208638,
+          "min_daily_net_yuan": 315.9680796135839,
+          "p05_daily_net_yuan": 399.64765424915026,
+          "b5_tail_mean_yuan": 352.43816650524957,
+          "cfd_net_yuan": -3570.8536289024987,
+          "penalty_yuan": 78.80047113287526,
+          "contract_energy_total_kwh": -9153.028654224418,
+          "identity_residual_yuan": 0.0,
+          "hedge_effect_vs_zero_cov": {
+            "std_reduction_ratio": -0.04183164300285225,
+            "b5_improvement_yuan": -66.66706616925717,
+            "mean_daily_delta_yuan": -127.53048674651802
+          }
+        },
+        {
+          "coverage_ratio": 0.5,
+          "dev_penalty_yuan_per_kwh": 0.4,
+          "mean_daily_net_yuan": 815.4567181468419,
+          "total_net_yuan": 22832.788108111577,
+          "std_daily_net_yuan": 701.0047528884521,
+          "min_daily_net_yuan": 195.23846079410436,
+          "p05_daily_net_yuan": 259.8004885049467,
+          "b5_tail_mean_yuan": 213.4030437199432,
+          "cfd_net_yuan": -7141.707257804997,
+          "penalty_yuan": 78.80047113287526,
+          "contract_energy_total_kwh": -18306.057308448835,
+          "identity_residual_yuan": 0.0,
+          "hedge_effect_vs_zero_cov": {
+            "std_reduction_ratio": -0.09594232278169201,
+            "b5_improvement_yuan": -205.70218895456352,
+            "mean_daily_delta_yuan": -255.06097349303582
+          }
+        },
+        {
+          "coverage_ratio": 0.75,
+          "dev_penalty_yuan_per_kwh": 0.4,
+          "mean_daily_net_yuan": 687.9262314003244,
+          "total_net_yuan": 19261.934479209078,
+          "std_daily_net_yuan": 742.3723194168148,
+          "min_daily_net_yuan": -136.43443032029597,
+          "p05_daily_net_yuan": 102.24988931566229,
+          "b5_tail_mean_yuan": -21.02837061951729,
+          "cfd_net_yuan": -10712.560886707497,
+          "penalty_yuan": 78.80047113287526,
+          "contract_energy_total_kwh": -27459.08596267325,
+          "identity_residual_yuan": 0.0,
+          "hedge_effect_vs_zero_cov": {
+            "std_reduction_ratio": -0.16061587422640566,
+            "b5_improvement_yuan": -440.13360329402406,
+            "mean_daily_delta_yuan": -382.5914602395534
+          }
+        },
+        {
+          "coverage_ratio": 1.0,
+          "dev_penalty_yuan_per_kwh": 0.4,
+          "mean_daily_net_yuan": 560.3957446538063,
+          "total_net_yuan": 15691.080850306578,
+          "std_daily_net_yuan": 789.43486200526,
+          "min_daily_net_yuan": -468.10732143469625,
+          "p05_daily_net_yuan": -130.01164801142684,
+          "b5_tail_mean_yuan": -300.81866008898004,
+          "cfd_net_yuan": -14283.414515609995,
+          "penalty_yuan": 78.80047113287526,
+          "contract_energy_total_kwh": -36612.11461689767,
+          "identity_residual_yuan": 3.637978807091713e-12,
+          "hedge_effect_vs_zero_cov": {
+            "std_reduction_ratio": -0.23419288212523837,
+            "b5_improvement_yuan": -719.9238927634867,
+            "mean_daily_delta_yuan": -510.1219469860714
+          }
+        }
+      ]
+    }
+  },
+  "non_anticipation_audit": {
+    "cut_step": 240,
+    "cut_before_cashflow_max_diff_yuan": 0.0,
+    "contract_positions_independent_of_actuals": true
+  },
+  "max_identity_residual_yuan_all": 7.275957614183426e-12
+}

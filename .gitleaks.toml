@@ -1,0 +1,11 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = 'Streamlit widget state keys and internal strategy enum names, not credentials'
+rules = [ 'generic-api-key' ]
+regexTarget = 'line'
+regexes = [
+  '''\bkey\s*=\s*"(?:v[3-6]|massive_mc_ui)_[A-Za-z0-9_]+"''',
+  '''(?:zkey|key)\s*==\s*"passive_da_hr10"''',
+]

@@ -1,0 +1,416 @@
+{
+  "note_cn": "本轮（两阶段随机MILP中长期合约-现货联合CVaR投标寻优）终验证据汇总，自动读取逐文件 pytest 实测日志与干净隔离 venv 报告生成。模型指标以实际运行为准。",
+  "full_pytest": {
+    "execution_note": "54 个测试文件各自独立 pytest 子进程整文件运行（2 并发断点续跑），全部 rc=0，墙钟累加 3118.92 s",
+    "file_count_total": 54,
+    "file_count_executed": 54,
+    "total_passed": 645,
+    "total_failed_or_error": 0,
+    "cpu_sum_wall_seconds": 3118.92,
+    "files": [
+      {
+        "file": "test_adaptive_envelope.py",
+        "passed": 25,
+        "failed_or_err": 0,
+        "wall_seconds": 121.41,
+        "summary_line": "25 passed in 115.05s (0:01:55)"
+      },
+      {
+        "file": "test_advanced_sizing.py",
+        "passed": 10,
+        "failed_or_err": 0,
+        "wall_seconds": 40.14,
+        "summary_line": "10 passed in 34.46s"
+      },
+      {
+        "file": "test_augmentation.py",
+        "passed": 4,
+        "failed_or_err": 0,
+        "wall_seconds": 17.72,
+        "summary_line": "4 passed in 11.76s"
+      },
+      {
+        "file": "test_beam_recompose.py",
+        "passed": 34,
+        "failed_or_err": 0,
+        "wall_seconds": 200.94,
+        "summary_line": "34 passed in 194.97s (0:03:14)"
+      },
+      {
+        "file": "test_billing_financing.py",
+        "passed": 28,
+        "failed_or_err": 0,
+        "wall_seconds": 29.18,
+        "summary_line": "28 passed in 22.72s"
+      },
+      {
+        "file": "test_causal_market.py",
+        "passed": 16,
+        "failed_or_err": 0,
+        "wall_seconds": 141.66,
+        "summary_line": "16 passed in 135.66s (0:02:15)"
+      },
+      {
+        "file": "test_closed_form_cvar.py",
+        "passed": 17,
+        "failed_or_err": 0,
+        "wall_seconds": 9.12,
+        "summary_line": "17 passed in 1.21s"
+      },
+      {
+        "file": "test_contract_coopt.py",
+        "passed": 5,
+        "failed_or_err": 0,
+        "wall_seconds": 13.36,
+        "summary_line": "5 passed in 6.34s"
+      },
+      {
+        "file": "test_contract_coopt_docs.py",
+        "passed": 4,
+        "failed_or_err": 0,
+        "wall_seconds": 9.99,
+        "summary_line": "4 passed in 3.71s"
+      },
+      {
+        "file": "test_contract_rp_docs.py",
+        "passed": 4,
+        "failed_or_err": 0,
+        "wall_seconds": 6.32,
+        "summary_line": "4 passed in 0.31s"
+      },
+      {
+        "file": "test_contract_settlement.py",
+        "passed": 6,
+        "failed_or_err": 0,
+        "wall_seconds": 6.04,
+        "summary_line": "6 passed in 0.56s"
+      },
+      {
+        "file": "test_copula_risk.py",
+        "passed": 5,
+        "failed_or_err": 0,
+        "wall_seconds": 52.73,
+        "summary_line": "5 passed in 46.82s"
+      },
+      {
+        "file": "test_cvar_robust_mpc.py",
+        "passed": 22,
+        "failed_or_err": 0,
+        "wall_seconds": 47.32,
+        "summary_line": "22 passed, 2 warnings in 40.77s"
+      },
+      {
+        "file": "test_debt_sculpting.py",
+        "passed": 5,
+        "failed_or_err": 0,
+        "wall_seconds": 8.63,
+        "summary_line": "5 passed in 2.36s"
+      },
+      {
+        "file": "test_degradation_life.py",
+        "passed": 15,
+        "failed_or_err": 0,
+        "wall_seconds": 8.15,
+        "summary_line": "15 passed in 2.29s"
+      },
+      {
+        "file": "test_demand_and_mfr.py",
+        "passed": 18,
+        "failed_or_err": 0,
+        "wall_seconds": 8.92,
+        "summary_line": "18 passed in 2.71s"
+      },
+      {
+        "file": "test_demand_oracle.py",
+        "passed": 7,
+        "failed_or_err": 0,
+        "wall_seconds": 8.38,
+        "summary_line": "7 passed in 3.00s"
+      },
+      {
+        "file": "test_dispatch.py",
+        "passed": 11,
+        "failed_or_err": 0,
+        "wall_seconds": 10.71,
+        "summary_line": "11 passed in 4.91s"
+      },
+      {
+        "file": "test_emc.py",
+        "passed": 13,
+        "failed_or_err": 0,
+        "wall_seconds": 28.49,
+        "summary_line": "13 passed in 22.32s"
+      },
+      {
+        "file": "test_export_cli_ui.py",
+        "passed": 7,
+        "failed_or_err": 0,
+        "wall_seconds": 33.63,
+        "summary_line": "7 passed in 26.59s"
+      },
+      {
+        "file": "test_finance.py",
+        "passed": 12,
+        "failed_or_err": 0,
+        "wall_seconds": 5.96,
+        "summary_line": "12 passed in 0.18s"
+      },
+      {
+        "file": "test_html_report.py",
+        "passed": 3,
+        "failed_or_err": 0,
+        "wall_seconds": 12.22,
+        "summary_line": "3 passed in 6.58s"
+      },
+      {
+        "file": "test_incremental_docs_and_charts.py",
+        "passed": 4,
+        "failed_or_err": 0,
+        "wall_seconds": 7.23,
+        "summary_line": "4 passed in 0.79s"
+      },
+      {
+        "file": "test_invariants_v030.py",
+        "passed": 28,
+        "failed_or_err": 0,
+        "wall_seconds": 39.34,
+        "summary_line": "28 passed in 33.46s"
+      },
+      {
+        "file": "test_joint_frontier_docs.py",
+        "passed": 3,
+        "failed_or_err": 0,
+        "wall_seconds": 5.94,
+        "summary_line": "3 passed in 0.12s"
+      },
+      {
+        "file": "test_joint_frontier_opt.py",
+        "passed": 6,
+        "failed_or_err": 0,
+        "wall_seconds": 5.35,
+        "summary_line": "6 passed in 0.08s"
+      },
+      {
+        "file": "test_load_demand.py",
+        "passed": 28,
+        "failed_or_err": 0,
+        "wall_seconds": 28.56,
+        "summary_line": "28 passed in 22.95s"
+      },
+      {
+        "file": "test_lp_export_invariants.py",
+        "passed": 14,
+        "failed_or_err": 0,
+        "wall_seconds": 26.28,
+        "summary_line": "14 passed in 20.23s"
+      },
+      {
+        "file": "test_market_calendar.py",
+        "passed": 16,
+        "failed_or_err": 0,
+        "wall_seconds": 31.88,
+        "summary_line": "16 passed in 25.96s"
+      },
+      {
+        "file": "test_massive_mc.py",
+        "passed": 17,
+        "failed_or_err": 0,
+        "wall_seconds": 24.0,
+        "summary_line": "17 passed in 16.57s"
+      },
+      {
+        "file": "test_mfr_econ_v2.py",
+        "passed": 10,
+        "failed_or_err": 0,
+        "wall_seconds": 8.9,
+        "summary_line": "10 passed in 3.16s"
+      },
+      {
+        "file": "test_oracle_econ_docs.py",
+        "passed": 3,
+        "failed_or_err": 0,
+        "wall_seconds": 5.53,
+        "summary_line": "3 passed in 0.15s"
+      },
+      {
+        "file": "test_policy_tariffs.py",
+        "passed": 16,
+        "failed_or_err": 0,
+        "wall_seconds": 26.27,
+        "summary_line": "16 passed in 20.72s"
+      },
+      {
+        "file": "test_readme_consistency.py",
+        "passed": 5,
+        "failed_or_err": 0,
+        "wall_seconds": 628.87,
+        "summary_line": "5 passed in 623.30s (0:10:23)"
+      },
+      {
+        "file": "test_real_price_data.py",
+        "passed": 7,
+        "failed_or_err": 0,
+        "wall_seconds": 6.19,
+        "summary_line": "7 passed in 0.22s"
+      },
+      {
+        "file": "test_reconciliation.py",
+        "passed": 16,
+        "failed_or_err": 0,
+        "wall_seconds": 67.97,
+        "summary_line": "16 passed in 61.74s (0:01:01)"
+      },
+      {
+        "file": "test_revenue_stacking.py",
+        "passed": 4,
+        "failed_or_err": 0,
+        "wall_seconds": 39.16,
+        "summary_line": "4 passed in 32.68s"
+      },
+      {
+        "file": "test_scenarios_and_csv.py",
+        "passed": 6,
+        "failed_or_err": 0,
+        "wall_seconds": 20.79,
+        "summary_line": "6 passed in 14.31s"
+      },
+      {
+        "file": "test_sd_tou_policy.py",
+        "passed": 12,
+        "failed_or_err": 0,
+        "wall_seconds": 10.67,
+        "summary_line": "12 passed in 3.72s"
+      },
+      {
+        "file": "test_sensitivity.py",
+        "passed": 6,
+        "failed_or_err": 0,
+        "wall_seconds": 24.25,
+        "summary_line": "6 passed in 17.67s"
+      },
+      {
+        "file": "test_simulation.py",
+        "passed": 10,
+        "failed_or_err": 0,
+        "wall_seconds": 46.64,
+        "summary_line": "10 passed in 40.16s"
+      },
+      {
+        "file": "test_sizing_verify.py",
+        "passed": 6,
+        "failed_or_err": 0,
+        "wall_seconds": 49.31,
+        "summary_line": "6 passed in 41.36s"
+      },
+      {
+        "file": "test_snap_guard.py",
+        "passed": 11,
+        "failed_or_err": 0,
+        "wall_seconds": 18.09,
+        "summary_line": "11 passed in 8.56s"
+      },
+      {
+        "file": "test_snap_guard_webapp_and_charts.py",
+        "passed": 6,
+        "failed_or_err": 0,
+        "wall_seconds": 49.65,
+        "summary_line": "6 passed in 39.73s"
+      },
+      {
+        "file": "test_spot_mpc.py",
+        "passed": 11,
+        "failed_or_err": 0,
+        "wall_seconds": 23.88,
+        "summary_line": "11 passed in 14.20s"
+      },
+      {
+        "file": "test_tariff.py",
+        "passed": 12,
+        "failed_or_err": 0,
+        "wall_seconds": 10.34,
+        "summary_line": "12 passed in 0.37s"
+      },
+      {
+        "file": "test_tax_vat.py",
+        "passed": 33,
+        "failed_or_err": 0,
+        "wall_seconds": 16.56,
+        "summary_line": "33 passed in 8.03s"
+      },
+      {
+        "file": "test_uncertainty.py",
+        "passed": 7,
+        "failed_or_err": 0,
+        "wall_seconds": 105.97,
+        "summary_line": "7 passed in 97.02s (0:01:37)"
+      },
+      {
+        "file": "test_v030_integration.py",
+        "passed": 13,
+        "failed_or_err": 0,
+        "wall_seconds": 153.69,
+        "summary_line": "13 passed in 147.12s (0:02:27)"
+      },
+      {
+        "file": "test_v040_integration.py",
+        "passed": 9,
+        "failed_or_err": 0,
+        "wall_seconds": 168.65,
+        "summary_line": "9 passed in 160.81s (0:02:40)"
+      },
+      {
+        "file": "test_v050_integration.py",
+        "passed": 6,
+        "failed_or_err": 0,
+        "wall_seconds": 212.8,
+        "summary_line": "6 passed in 205.64s (0:03:25)"
+      },
+      {
+        "file": "test_v060_core_modules.py",
+        "passed": 38,
+        "failed_or_err": 0,
+        "wall_seconds": 50.01,
+        "summary_line": "38 passed in 42.57s"
+      },
+      {
+        "file": "test_v060_integration.py",
+        "passed": 7,
+        "failed_or_err": 0,
+        "wall_seconds": 208.01,
+        "summary_line": "7 passed in 200.81s (0:03:20)"
+      },
+      {
+        "file": "test_webapp_apptest.py",
+        "passed": 4,
+        "failed_or_err": 0,
+        "wall_seconds": 177.12,
+        "summary_line": "4 passed in 170.39s (0:02:50)"
+      }
+    ]
+  },
+  "clean_isolated_venv": {
+    "pip_install_rc": 0,
+    "pip_install_wall_s": 237.43,
+    "pip_check_rc": 0,
+    "pip_check_stdout": "No broken requirements found.",
+    "streamlit_health_http": 200,
+    "streamlit_health_wall_s": 7.26,
+    "streamlit_home_http": 200,
+    "clean_venv_demand_mfr_rc": 0,
+    "clean_venv_demand_mfr_stdout": "DEMAND_MFR_CLEAN_OK exports= 201 saving= 3379.72",
+    "clean_venv_oracle_v2_rc": 0,
+    "clean_venv_oracle_v2_stdout": "ORACLE_V2_CLEAN_OK exports= 201 na_diff= 0.0 joint_sel= v2 crp_net= -15.25 sd_sp= 438.032",
+    "clean_venv_coopt_rc": 0,
+    "clean_venv_coopt_stdout": "COOPT_CLEAN_OK exports= 201 obj_gap= 1.71e-13 spread= 438.032",
+    "example_coopt_rc": 0,
+    "package_versions": {
+      "numpy": "2.5.5",
+      "openpyxl": "3.1.5",
+      "pandas": "2.3.3",
+      "plotly": "6.9.0",
+      "scipy": "1.18.1",
+      "streamlit": "1.69.0"
+    },
+    "all_ok": true
+  }
+}

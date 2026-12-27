@@ -1,0 +1,16 @@
+{
+  "dataset_name": "OTE Czech day-ahead hourly spot prices (sub-period snapshot)",
+  "provider": "OTE (Czech power exchange), via pvyleta/cz-electricity-spot-prices-history",
+  "source_url": "https://raw.githubusercontent.com/pvyleta/cz-electricity-spot-prices-history/master/data/ote/1h/2026.csv",
+  "repo_page_url": "https://github.com/pvyleta/cz-electricity-spot-prices-history",
+  "upstream_file_sha256": "304181ff9ebde976e2f8f78202dba09576467b4fea669f6481bae011d7263a70",
+  "snapshot_file": "ote_dayahead_hourly_20260601_20260628.csv",
+  "snapshot_file_sha256": "09ee30eef1e40fd4c58daf37d5aaafa57450970602a3639aad6987c2c40404dd",
+  "selection_rule_cn": "事前固定规则选取：2026-06-01（周一）起连续 4 个完整自然周至 2026-06-28，共 28 天 672 小时；非按收益择优挑选。",
+  "native_unit": "EUR/MWh",
+  "n_rows": 672,
+  "native_price_min_eur_mwh": -45.87,
+  "native_price_max_eur_mwh": 624.06,
+  "native_price_mean_eur_mwh": 105.0618,
+  "mean_daily_spread_eur_mwh": 186.5911
+}

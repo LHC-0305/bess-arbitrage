@@ -1,0 +1,272 @@
+{
+  "stage": "in_sample_selection_frozen",
+  "is_smoke_run": false,
+  "is_seed_start": 970000,
+  "is_seed_end": 970015,
+  "is_n_paths": 16,
+  "days_per_path": 28,
+  "budgets_yuan_per_day": [
+    0.0,
+    10.0,
+    25.0
+  ],
+  "selection_rule": "相对 safe 日均收益预算约束下，词典序先最小化欠交割（1.0 kWh 容差并列），再最大化路径平均最差日收益，最后按 key 字典序兜底。",
+  "frozen_at_unix": 1798338715.24047,
+  "is_summary_table_by_vol": {
+    "8.0": [
+      {
+        "key": "safe",
+        "label": "原生 DELIVER-Safe",
+        "mean_daily_yuan": 862.3734510549359,
+        "mean_charge_shortfall_kwh": 2085.589894466927,
+        "mean_min_day_yuan": 480.73891881698955,
+        "mean_of_pooled_b5_yuan": 490.95212164324994
+      },
+      {
+        "key": "mfr_v1",
+        "label": "MFR v1（均匀斜率预放电）",
+        "mean_daily_yuan": 862.0089132686928,
+        "mean_charge_shortfall_kwh": 1658.2464490759564,
+        "mean_min_day_yuan": 537.8344539525394,
+        "mean_of_pooled_b5_yuan": 539.8839288524898
+      },
+      {
+        "key": "v2_l12_d2",
+        "label": "默认 v2 (L=12h, 死区=2kWh)",
+        "mean_daily_yuan": 855.6831406175688,
+        "mean_charge_shortfall_kwh": 876.6294380550975,
+        "mean_min_day_yuan": 719.2364854069458,
+        "mean_of_pooled_b5_yuan": 725.3518664257092
+      },
+      {
+        "key": "v2_l6_d2",
+        "label": "短前瞻 v2 (L=6h, 死区=2kWh)",
+        "mean_daily_yuan": 854.0352061898336,
+        "mean_charge_shortfall_kwh": 912.2128665629086,
+        "mean_min_day_yuan": 686.6755712878867,
+        "mean_of_pooled_b5_yuan": 698.0413527159275
+      },
+      {
+        "key": "v2_l18_d2",
+        "label": "长前瞻 v2 (L=18h, 死区=2kWh)",
+        "mean_daily_yuan": 855.6831406175688,
+        "mean_charge_shortfall_kwh": 876.6294380550976,
+        "mean_min_day_yuan": 719.2364854069458,
+        "mean_of_pooled_b5_yuan": 725.3518664257092
+      },
+      {
+        "key": "v2_l12_d0",
+        "label": "零死区灵敏限充 (L=12h, 死区=0)",
+        "mean_daily_yuan": 855.6272792599596,
+        "mean_charge_shortfall_kwh": 872.1037286785433,
+        "mean_min_day_yuan": 719.3303082095797,
+        "mean_of_pooled_b5_yuan": 725.3386226940332
+      },
+      {
+        "key": "v2_l12_d10",
+        "label": "宽死区低干预 (L=12h, 死区=10kWh)",
+        "mean_daily_yuan": 855.928262341133,
+        "mean_charge_shortfall_kwh": 895.5379848152006,
+        "mean_min_day_yuan": 718.8001610054445,
+        "mean_of_pooled_b5_yuan": 725.3784321274536
+      },
+      {
+        "key": "v2_l8_d5",
+        "label": "中前瞻中死区 (L=8h, 死区=5kWh)",
+        "mean_daily_yuan": 856.0384133228692,
+        "mean_charge_shortfall_kwh": 895.8655003928718,
+        "mean_min_day_yuan": 708.7567991499699,
+        "mean_of_pooled_b5_yuan": 714.9891667231694
+      }
+    ],
+    "12.0": [
+      {
+        "key": "safe",
+        "label": "原生 DELIVER-Safe",
+        "mean_daily_yuan": 951.6177459282742,
+        "mean_charge_shortfall_kwh": 3392.9091968319767,
+        "mean_min_day_yuan": 118.09655830712059,
+        "mean_of_pooled_b5_yuan": 76.14159581027668
+      },
+      {
+        "key": "mfr_v1",
+        "label": "MFR v1（均匀斜率预放电）",
+        "mean_daily_yuan": 938.822820152096,
+        "mean_charge_shortfall_kwh": 2912.0491354717033,
+        "mean_min_day_yuan": 206.70825733370432,
+        "mean_of_pooled_b5_yuan": 164.0965989832626
+      },
+      {
+        "key": "v2_l12_d2",
+        "label": "默认 v2 (L=12h, 死区=2kWh)",
+        "mean_daily_yuan": 898.4946988195816,
+        "mean_charge_shortfall_kwh": 1452.7976021339323,
+        "mean_min_day_yuan": 613.6973761739807,
+        "mean_of_pooled_b5_yuan": 619.9028619746578
+      },
+      {
+        "key": "v2_l6_d2",
+        "label": "短前瞻 v2 (L=6h, 死区=2kWh)",
+        "mean_daily_yuan": 908.6894278309098,
+        "mean_charge_shortfall_kwh": 1617.793363593923,
+        "mean_min_day_yuan": 512.4681352201997,
+        "mean_of_pooled_b5_yuan": 489.11299672517254
+      },
+      {
+        "key": "v2_l18_d2",
+        "label": "长前瞻 v2 (L=18h, 死区=2kWh)",
+        "mean_daily_yuan": 898.4946988195816,
+        "mean_charge_shortfall_kwh": 1452.797602133932,
+        "mean_min_day_yuan": 613.6973761739807,
+        "mean_of_pooled_b5_yuan": 619.9028619746578
+      },
+      {
+        "key": "v2_l12_d0",
+        "label": "零死区灵敏限充 (L=12h, 死区=0)",
+        "mean_daily_yuan": 898.3029114718267,
+        "mean_charge_shortfall_kwh": 1447.9126587182589,
+        "mean_min_day_yuan": 613.8472944456614,
+        "mean_of_pooled_b5_yuan": 619.8889317509911
+      },
+      {
+        "key": "v2_l12_d10",
+        "label": "宽死区低干预 (L=12h, 死区=10kWh)",
+        "mean_daily_yuan": 899.297063991844,
+        "mean_charge_shortfall_kwh": 1471.861990971544,
+        "mean_min_day_yuan": 612.999748947018,
+        "mean_of_pooled_b5_yuan": 619.8885657937066
+      },
+      {
+        "key": "v2_l8_d5",
+        "label": "中前瞻中死区 (L=8h, 死区=5kWh)",
+        "mean_daily_yuan": 903.6635809652998,
+        "mean_charge_shortfall_kwh": 1493.2493226559131,
+        "mean_min_day_yuan": 582.2214138386901,
+        "mean_of_pooled_b5_yuan": 598.2314476167728
+      }
+    ]
+  },
+  "pareto_frontier_by_vol": {
+    "8.0": [
+      "mfr_v1",
+      "safe",
+      "v2_l12_d0",
+      "v2_l12_d10",
+      "v2_l12_d2",
+      "v2_l18_d2",
+      "v2_l8_d5"
+    ],
+    "12.0": [
+      "mfr_v1",
+      "safe",
+      "v2_l12_d0",
+      "v2_l12_d10",
+      "v2_l12_d2",
+      "v2_l18_d2",
+      "v2_l6_d2",
+      "v2_l8_d5"
+    ]
+  },
+  "selected_by_budget": {
+    "8.0": {
+      "0.0": {
+        "selected_key": "safe",
+        "budget_yuan_per_day": 0.0,
+        "baseline_key": "safe",
+        "baseline_mean_daily_yuan": 862.3734510549359,
+        "mean_daily_floor_yuan": 862.3734510549359,
+        "selected_mean_daily_yuan": 862.3734510549359,
+        "achieved_premium_vs_baseline_yuan_per_day": 0.0,
+        "budget_respected": true,
+        "budget_had_any_feasible_candidate": true,
+        "selected_shortfall_kwh": 2085.589894466927,
+        "selected_mean_min_day_yuan": 480.73891881698955,
+        "n_candidates": 8,
+        "n_feasible": 1,
+        "shortfall_tol_kwh": 1.0
+      },
+      "10.0": {
+        "selected_key": "v2_l12_d0",
+        "budget_yuan_per_day": 10.0,
+        "baseline_key": "safe",
+        "baseline_mean_daily_yuan": 862.3734510549359,
+        "mean_daily_floor_yuan": 852.3734510549359,
+        "selected_mean_daily_yuan": 855.6272792599596,
+        "achieved_premium_vs_baseline_yuan_per_day": 6.746171794976362,
+        "budget_respected": true,
+        "budget_had_any_feasible_candidate": true,
+        "selected_shortfall_kwh": 872.1037286785433,
+        "selected_mean_min_day_yuan": 719.3303082095797,
+        "n_candidates": 8,
+        "n_feasible": 8,
+        "shortfall_tol_kwh": 1.0
+      },
+      "25.0": {
+        "selected_key": "v2_l12_d0",
+        "budget_yuan_per_day": 25.0,
+        "baseline_key": "safe",
+        "baseline_mean_daily_yuan": 862.3734510549359,
+        "mean_daily_floor_yuan": 837.3734510549359,
+        "selected_mean_daily_yuan": 855.6272792599596,
+        "achieved_premium_vs_baseline_yuan_per_day": 6.746171794976362,
+        "budget_respected": true,
+        "budget_had_any_feasible_candidate": true,
+        "selected_shortfall_kwh": 872.1037286785433,
+        "selected_mean_min_day_yuan": 719.3303082095797,
+        "n_candidates": 8,
+        "n_feasible": 8,
+        "shortfall_tol_kwh": 1.0
+      }
+    },
+    "12.0": {
+      "0.0": {
+        "selected_key": "safe",
+        "budget_yuan_per_day": 0.0,
+        "baseline_key": "safe",
+        "baseline_mean_daily_yuan": 951.6177459282742,
+        "mean_daily_floor_yuan": 951.6177459282742,
+        "selected_mean_daily_yuan": 951.6177459282742,
+        "achieved_premium_vs_baseline_yuan_per_day": 0.0,
+        "budget_respected": true,
+        "budget_had_any_feasible_candidate": true,
+        "selected_shortfall_kwh": 3392.9091968319767,
+        "selected_mean_min_day_yuan": 118.09655830712059,
+        "n_candidates": 8,
+        "n_feasible": 1,
+        "shortfall_tol_kwh": 1.0
+      },
+      "10.0": {
+        "selected_key": "safe",
+        "budget_yuan_per_day": 10.0,
+        "baseline_key": "safe",
+        "baseline_mean_daily_yuan": 951.6177459282742,
+        "mean_daily_floor_yuan": 941.6177459282742,
+        "selected_mean_daily_yuan": 951.6177459282742,
+        "achieved_premium_vs_baseline_yuan_per_day": 0.0,
+        "budget_respected": true,
+        "budget_had_any_feasible_candidate": true,
+        "selected_shortfall_kwh": 3392.9091968319767,
+        "selected_mean_min_day_yuan": 118.09655830712059,
+        "n_candidates": 8,
+        "n_feasible": 1,
+        "shortfall_tol_kwh": 1.0
+      },
+      "25.0": {
+        "selected_key": "mfr_v1",
+        "budget_yuan_per_day": 25.0,
+        "baseline_key": "safe",
+        "baseline_mean_daily_yuan": 951.6177459282742,
+        "mean_daily_floor_yuan": 926.6177459282742,
+        "selected_mean_daily_yuan": 938.822820152096,
+        "achieved_premium_vs_baseline_yuan_per_day": 12.794925776178161,
+        "budget_respected": true,
+        "budget_had_any_feasible_candidate": true,
+        "selected_shortfall_kwh": 2912.0491354717033,
+        "selected_mean_min_day_yuan": 206.70825733370432,
+        "n_candidates": 8,
+        "n_feasible": 2,
+        "shortfall_tol_kwh": 1.0
+      }
+    }
+  }
+}

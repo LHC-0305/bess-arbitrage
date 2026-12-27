@@ -1,0 +1,373 @@
+{
+  "meta": {
+    "script": "scripts/export_adaptive_envelope_charts.py",
+    "config_preset": "two_charge_two_discharge",
+    "load_enabled": false,
+    "python_version": "3.12.11",
+    "machine_logical_cpus": 4,
+    "note": "价格形态扰动为合成演示参数；吞吐加速比为本机同粒度预建矩阵 LP 基线实测值，随机器负载波动",
+    "total_script_wall_seconds": 67.04
+  },
+  "summary": {
+    "std_n_points": 200,
+    "std_mean_abs_gap_yuan": 36.4892,
+    "std_median_abs_gap_yuan": 12.233,
+    "std_mean_gap_pct": 3.1078,
+    "std_median_gap_pct": 1.2228,
+    "std_p95_gap_pct": 13.882,
+    "std_max_gap_pct": 24.1618,
+    "std_env_vs_lp_reg_mean_gap_pct": 3.1078,
+    "std_full_pool_mean_gap_pct": 1.4648,
+    "std_lower_bound_violations": 0,
+    "std_max_physical_violation": 2.8421709430404007e-13,
+    "std_fixed_mean_bias_pct": -42.279,
+    "std_fixed_mape_pct": 42.279,
+    "std_fixed_max_abs_err_pct": 137.2783,
+    "std_mean_milp_daily_revenue_yuan": 1083.3376,
+    "std_mean_lp_reg_daily_revenue_yuan": 1083.3375,
+    "std_base_neutral_daily_lp_yuan": 991.9803,
+    "std_lp_jensen_convexity_uplift_pct": 9.2096,
+    "stress_n_points": 200,
+    "stress_mean_abs_gap_yuan": 47.9572,
+    "stress_median_abs_gap_yuan": 18.724,
+    "stress_mean_gap_pct": 4.2725,
+    "stress_median_gap_pct": 1.8091,
+    "stress_p95_gap_pct": 19.7945,
+    "stress_max_gap_pct": 44.7607,
+    "stress_env_vs_lp_reg_mean_gap_pct": 4.2725,
+    "stress_full_pool_mean_gap_pct": 1.6876,
+    "stress_lower_bound_violations": 0,
+    "stress_max_physical_violation": 2.8421709430404007e-13,
+    "stress_fixed_mean_bias_pct": -59.843,
+    "stress_fixed_mape_pct": 59.843,
+    "stress_fixed_max_abs_err_pct": 149.4864,
+    "stress_mean_milp_daily_revenue_yuan": 1110.1354,
+    "stress_mean_lp_reg_daily_revenue_yuan": 1110.1354,
+    "stress_base_neutral_daily_lp_yuan": 991.9803,
+    "stress_lp_jensen_convexity_uplift_pct": 11.911,
+    "lower_bound_violation_count": 0,
+    "max_physical_violation": 2.8421709430404007e-13,
+    "bench_n_scenarios_evaluated": 1000000,
+    "bench_unique_random_price_pool_n": 200000,
+    "bench_timing_protocol": "预生成随机价格分块池循环扫描至满额情景数；计时只含包络矩阵重排纯计算（每趟取3次稳态最小值），不含随机数生成",
+    "bench_n_groups": 4,
+    "bench_pillar_counts_per_group": [
+      28,
+      28,
+      28,
+      28
+    ],
+    "bench_envelope_min_of_3_wall_seconds": 0.9304,
+    "bench_envelope_wall_seconds_per_scenario_us": 0.930354,
+    "bench_lp_baseline_per_group_seconds": [
+      0.004741,
+      0.004543,
+      0.003702,
+      0.004012
+    ],
+    "bench_lp_baseline_seconds_per_scenario_ms": 16.9972,
+    "bench_speedup_vs_lp_same_granularity": 18269.66,
+    "bench_extrapolated_lp_serial_seconds_for_n": 16997.246,
+    "bench_extrapolated_lp_serial_hours_for_n": 4.7215,
+    "port_n_samples": 100000,
+    "port_seed": 2026,
+    "port_perturbation_note": "合成演示价格形态扰动参数（价差压缩/午间光伏深谷/峰段平移/尖峰噪声），非统计预测分布",
+    "port_group_mode": "season",
+    "port_group_names": [
+      "冬季代表日",
+      "春季代表日",
+      "夏季代表日",
+      "秋季代表日"
+    ],
+    "port_days_weights": [
+      90.0,
+      92.0,
+      92.0,
+      91.0
+    ],
+    "port_pillar_counts": [
+      28,
+      28,
+      28,
+      28
+    ],
+    "port_candidate_counts": [
+      370,
+      370,
+      370,
+      370
+    ],
+    "port_g_neutral_lp_reopt_yuan": 362072.807,
+    "port_npv_neutral_exact_yuan": 1119051.05,
+    "port_g_base_physical_y1_yuan": 362072.807,
+    "port_representative_day_vs_annual_lp_bias_pct": -0.0,
+    "port_g_env_mean_yuan": 384521.66,
+    "port_g_fix_mean_yuan": 228079.43,
+    "port_flexibility_revenue_gain_pct": 68.5911,
+    "port_npv_env_mean_yuan": 1258579.01,
+    "port_npv_fix_mean_yuan": 286232.4,
+    "port_npv_flexibility_gain_yuan": 972346.61,
+    "port_npv_env_cvar95_yuan": 673458.39,
+    "port_npv_fix_cvar95_yuan": -599826.06,
+    "port_g_break_even_yuan": 182027.1,
+    "port_breakeven_npv_abs_residual_yuan": 0.002380629302933812,
+    "port_env_solvency_certified_prob_pct": 100.0,
+    "port_fix_solvency_certified_prob_pct": 75.099,
+    "port_cert_lp_crosscheck_count": 60,
+    "port_cert_lp_false_certificate_count": 0,
+    "port_cert_lp_min_verified_npv_yuan": 625090.91,
+    "port_env_mean_daily_efc": 1.6469,
+    "port_base_daily_efc": 1.6,
+    "scr_perturbation_spread_gamma_std": 0.35,
+    "scr_n_samples": 20000,
+    "scr_g_break_even_yuan": 182027.1,
+    "scr_env_exempt_lp_prob_pct": 99.95,
+    "scr_n_critical_scenarios": 10,
+    "scr_critical_fraction_pct": 0.05,
+    "scr_critical_lp_checked_n": 10,
+    "scr_critical_lp_rescued_count": 6,
+    "scr_critical_lp_rescued_prob_pct": 60.0,
+    "scr_env_overall_lp_implied_solvency_pct_est": 99.98,
+    "scr_fix_solvency_prob_pct": 71.43,
+    "scr_certified_lp_crosscheck_false_count": 0,
+    "scr_certified_lp_crosscheck_min_npv_yuan": 553490.75,
+    "group_mode": "season",
+    "k_keep_requested": 28,
+    "n_train_per_unique_profile": 400,
+    "selection_mode": "submodular_l1",
+    "offline_engine_init_seconds": 3.609,
+    "baseline_model_label": "固定电价水平缩放与固定首年轨迹近似（价格形态变化下不重排）",
+    "price_source_label": "价格形态扰动为合成演示参数（非交易中心实录数据）",
+    "speedup_baseline_note": "预建稀疏约束矩阵、仅替换目标向量的 SciPy HiGHS linprog 单日 LP 求解（同代表日粒度）"
+  },
+  "kpi_table": [
+    {
+      "指标项": "同粒度 LP 重排加速比（倍，实测）",
+      "数值": 18269.66
+    },
+    {
+      "指标项": "包络纯评估耗时（秒 / 全量情景）",
+      "数值": 0.9304
+    },
+    {
+      "指标项": "包络覆盖情景数（个）",
+      "数值": 1000000.0
+    },
+    {
+      "指标项": "LP 基线单情景重排耗时（毫秒）",
+      "数值": 16.9972
+    },
+    {
+      "指标项": "LP 基线串行外推耗时（小时 / 同情景量）",
+      "数值": 4.7215
+    },
+    {
+      "指标项": "常规独立测试：包络平均相对缺口（%）",
+      "数值": 3.1078
+    },
+    {
+      "指标项": "常规独立测试：包络中位相对缺口（%）",
+      "数值": 1.2228
+    },
+    {
+      "指标项": "常规独立测试：包络平均绝对缺口（元/日）",
+      "数值": 36.4892
+    },
+    {
+      "指标项": "常规独立测试：全候选池平均相对缺口（%）",
+      "数值": 1.4648
+    },
+    {
+      "指标项": "压力独立测试：包络平均相对缺口（%）",
+      "数值": 4.2725
+    },
+    {
+      "指标项": "包络下界违例总次数（应=0）",
+      "数值": 0.0
+    },
+    {
+      "指标项": "策略库物理约束最大违例（应≈0）",
+      "数值": 2.8421709430404007e-13
+    },
+    {
+      "指标项": "压力测试固定轨迹 MAPE（%）",
+      "数值": 59.843
+    },
+    {
+      "指标项": "常规测试真值 LP 凸性红利增幅（%）",
+      "数值": 9.2096
+    },
+    {
+      "指标项": "情景重排平均 NPV（元）",
+      "数值": 1258579.01
+    },
+    {
+      "指标项": "情景固定轨迹平均 NPV（元）",
+      "数值": 286232.4
+    },
+    {
+      "指标项": "重排灵活性带来 NPV 均值增量（元）",
+      "数值": 972346.61
+    },
+    {
+      "指标项": "保本首年毛收益阈值 G*（元/年）",
+      "数值": 182027.1
+    },
+    {
+      "指标项": "包络充分保本认证通过率（%）",
+      "数值": 100.0
+    },
+    {
+      "指标项": "固定轨迹充分保本认证通过率（%）",
+      "数值": 75.099
+    },
+    {
+      "指标项": "包络保本认证误保本次数（抽样LP复核，应=0）",
+      "数值": 0.0
+    }
+  ],
+  "npv_compare_table": [
+    {
+      "指标": "NPV 均值(元)",
+      "自适应重排(策略包络)": 1258579.008345749,
+      "固定轨迹不重排": 286232.4010400943,
+      "重排减去固定轨迹": 972346.6073056548
+    },
+    {
+      "指标": "NPV 标准差(元)",
+      "自适应重排(策略包络)": 284279.8031977478,
+      "固定轨迹不重排": 422352.4857541892,
+      "重排减去固定轨迹": -138072.6825564414
+    },
+    {
+      "指标": "NPV 5%分位 P5(元)",
+      "自适应重排(策略包络)": 790616.7953406669,
+      "固定轨迹不重排": -418689.8984350439,
+      "重排减去固定轨迹": 1209306.6937757109
+    },
+    {
+      "指标": "NPV 中位数 P50(元)",
+      "自适应重排(策略包络)": 1259146.9281116258,
+      "固定轨迹不重排": 292168.1875551059,
+      "重排减去固定轨迹": 966978.74055652
+    },
+    {
+      "指标": "NPV 95%分位 P95(元)",
+      "自适应重排(策略包络)": 1724377.781351608,
+      "固定轨迹不重排": 971290.1076238062,
+      "重排减去固定轨迹": 753087.6737278018
+    },
+    {
+      "指标": "CVaR95 尾部均值(元)",
+      "自适应重排(策略包络)": 673458.3944855351,
+      "固定轨迹不重排": -599826.0581482082,
+      "重排减去固定轨迹": 1273284.4526337432
+    },
+    {
+      "指标": "NPV < 0 概率",
+      "自适应重排(策略包络)": 0.0,
+      "固定轨迹不重排": 0.24901,
+      "重排减去固定轨迹": -0.24901
+    },
+    {
+      "指标": "IRR 均值",
+      "自适应重排(策略包络)": 0.312097348,
+      "固定轨迹不重排": 0.1328931333,
+      "重排减去固定轨迹": 0.1792042147
+    },
+    {
+      "指标": "IRR 5%分位 P5",
+      "自适应重排(策略包络)": 0.231907187,
+      "固定轨迹不重排": -0.0186947776,
+      "重排减去固定轨迹": 0.2506019646
+    }
+  ],
+  "screening_kpi_table": [
+    {
+      "双层风控筛查指标（价差压缩加剧合成演示）": "压力演示价差压缩标准差（合成参数）",
+      "数值": 0.35
+    },
+    {
+      "双层风控筛查指标（价差压缩加剧合成演示）": "包络充分保本免 LP 通过率（%）",
+      "数值": 99.95
+    },
+    {
+      "双层风控筛查指标（价差压缩加剧合成演示）": "剩余临界情景数（个）",
+      "数值": 10.0
+    },
+    {
+      "双层风控筛查指标（价差压缩加剧合成演示）": "临界情景 LP 复核样本量",
+      "数值": 10.0
+    },
+    {
+      "双层风控筛查指标（价差压缩加剧合成演示）": "临界情景真值 LP 救回保本比例（%）",
+      "数值": 60.0
+    },
+    {
+      "双层风控筛查指标（价差压缩加剧合成演示）": "包络粗筛一刀切理论保本率估计（%）",
+      "数值": 99.98
+    },
+    {
+      "双层风控筛查指标（价差压缩加剧合成演示）": "固定轨迹同情景保本率（%）",
+      "数值": 71.43
+    },
+    {
+      "双层风控筛查指标（价差压缩加剧合成演示）": "包络认证抽样 LP 误保本次数（应=0）",
+      "数值": 0.0
+    }
+  ],
+  "k_sweep_table": [
+    {
+      "支柱策略数K": 12,
+      "平均相对缺口(%)": 4.2574,
+      "实测加速比(倍)": 28455.89,
+      "单情景包络耗时(µs)": 0.5973
+    },
+    {
+      "支柱策略数K": 16,
+      "平均相对缺口(%)": 3.7959,
+      "实测加速比(倍)": 24139.78,
+      "单情景包络耗时(µs)": 0.7041
+    },
+    {
+      "支柱策略数K": 20,
+      "平均相对缺口(%)": 3.7279,
+      "实测加速比(倍)": 24384.53,
+      "单情景包络耗时(µs)": 0.697
+    },
+    {
+      "支柱策略数K": 24,
+      "平均相对缺口(%)": 3.36,
+      "实测加速比(倍)": 21510.34,
+      "单情景包络耗时(µs)": 0.7902
+    },
+    {
+      "支柱策略数K": 28,
+      "平均相对缺口(%)": 3.1078,
+      "实测加速比(倍)": 22922.59,
+      "单情景包络耗时(µs)": 0.7415
+    },
+    {
+      "支柱策略数K": 32,
+      "平均相对缺口(%)": 3.1078,
+      "实测加速比(倍)": 15615.04,
+      "单情景包络耗时(µs)": 1.0885
+    },
+    {
+      "支柱策略数K": 40,
+      "平均相对缺口(%)": 2.7988,
+      "实测加速比(倍)": 14837.01,
+      "单情景包络耗时(µs)": 1.1456
+    },
+    {
+      "支柱策略数K": 48,
+      "平均相对缺口(%)": 2.6331,
+      "实测加速比(倍)": 11661.75,
+      "单情景包络耗时(µs)": 1.4575
+    }
+  ],
+  "figures_written": [
+    "46_adaptive_envelope_engine.png",
+    "47_reopt_flexibility_value.png"
+  ]
+}

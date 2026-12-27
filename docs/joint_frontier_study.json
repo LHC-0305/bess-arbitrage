@@ -1,0 +1,1086 @@
+{
+  "study_name": "joint_frontier_opt_and_spread_robustness",
+  "version": "0.6.0",
+  "is_smoke_run": false,
+  "generated_at_unix": 1798339219.839344,
+  "data_nature_cn": "全部现货为固定种子合成过程、负荷为模板演示数据（非历史实录或特定企业实测）；需量单价 42 元/(kW·月) 为演示参数。模型指标以实际运行为准。",
+  "in_sample_selection_frozen": {
+    "stage": "in_sample_selection_frozen",
+    "is_smoke_run": false,
+    "is_seed_start": 970000,
+    "is_seed_end": 970015,
+    "is_n_paths": 16,
+    "days_per_path": 28,
+    "budgets_yuan_per_day": [
+      0.0,
+      10.0,
+      25.0
+    ],
+    "selection_rule": "相对 safe 日均收益预算约束下，词典序先最小化欠交割（1.0 kWh 容差并列），再最大化路径平均最差日收益，最后按 key 字典序兜底。",
+    "frozen_at_unix": 1798338715.24047,
+    "is_summary_table_by_vol": {
+      "8.0": [
+        {
+          "key": "safe",
+          "label": "原生 DELIVER-Safe",
+          "mean_daily_yuan": 862.3734510549359,
+          "mean_charge_shortfall_kwh": 2085.589894466927,
+          "mean_min_day_yuan": 480.73891881698955,
+          "mean_of_pooled_b5_yuan": 490.95212164324994
+        },
+        {
+          "key": "mfr_v1",
+          "label": "MFR v1（均匀斜率预放电）",
+          "mean_daily_yuan": 862.0089132686928,
+          "mean_charge_shortfall_kwh": 1658.2464490759564,
+          "mean_min_day_yuan": 537.8344539525394,
+          "mean_of_pooled_b5_yuan": 539.8839288524898
+        },
+        {
+          "key": "v2_l12_d2",
+          "label": "默认 v2 (L=12h, 死区=2kWh)",
+          "mean_daily_yuan": 855.6831406175688,
+          "mean_charge_shortfall_kwh": 876.6294380550975,
+          "mean_min_day_yuan": 719.2364854069458,
+          "mean_of_pooled_b5_yuan": 725.3518664257092
+        },
+        {
+          "key": "v2_l6_d2",
+          "label": "短前瞻 v2 (L=6h, 死区=2kWh)",
+          "mean_daily_yuan": 854.0352061898336,
+          "mean_charge_shortfall_kwh": 912.2128665629086,
+          "mean_min_day_yuan": 686.6755712878867,
+          "mean_of_pooled_b5_yuan": 698.0413527159275
+        },
+        {
+          "key": "v2_l18_d2",
+          "label": "长前瞻 v2 (L=18h, 死区=2kWh)",
+          "mean_daily_yuan": 855.6831406175688,
+          "mean_charge_shortfall_kwh": 876.6294380550976,
+          "mean_min_day_yuan": 719.2364854069458,
+          "mean_of_pooled_b5_yuan": 725.3518664257092
+        },
+        {
+          "key": "v2_l12_d0",
+          "label": "零死区灵敏限充 (L=12h, 死区=0)",
+          "mean_daily_yuan": 855.6272792599596,
+          "mean_charge_shortfall_kwh": 872.1037286785433,
+          "mean_min_day_yuan": 719.3303082095797,
+          "mean_of_pooled_b5_yuan": 725.3386226940332
+        },
+        {
+          "key": "v2_l12_d10",
+          "label": "宽死区低干预 (L=12h, 死区=10kWh)",
+          "mean_daily_yuan": 855.928262341133,
+          "mean_charge_shortfall_kwh": 895.5379848152006,
+          "mean_min_day_yuan": 718.8001610054445,
+          "mean_of_pooled_b5_yuan": 725.3784321274536
+        },
+        {
+          "key": "v2_l8_d5",
+          "label": "中前瞻中死区 (L=8h, 死区=5kWh)",
+          "mean_daily_yuan": 856.0384133228692,
+          "mean_charge_shortfall_kwh": 895.8655003928718,
+          "mean_min_day_yuan": 708.7567991499699,
+          "mean_of_pooled_b5_yuan": 714.9891667231694
+        }
+      ],
+      "12.0": [
+        {
+          "key": "safe",
+          "label": "原生 DELIVER-Safe",
+          "mean_daily_yuan": 951.6177459282742,
+          "mean_charge_shortfall_kwh": 3392.9091968319767,
+          "mean_min_day_yuan": 118.09655830712059,
+          "mean_of_pooled_b5_yuan": 76.14159581027668
+        },
+        {
+          "key": "mfr_v1",
+          "label": "MFR v1（均匀斜率预放电）",
+          "mean_daily_yuan": 938.822820152096,
+          "mean_charge_shortfall_kwh": 2912.0491354717033,
+          "mean_min_day_yuan": 206.70825733370432,
+          "mean_of_pooled_b5_yuan": 164.0965989832626
+        },
+        {
+          "key": "v2_l12_d2",
+          "label": "默认 v2 (L=12h, 死区=2kWh)",
+          "mean_daily_yuan": 898.4946988195816,
+          "mean_charge_shortfall_kwh": 1452.7976021339323,
+          "mean_min_day_yuan": 613.6973761739807,
+          "mean_of_pooled_b5_yuan": 619.9028619746578
+        },
+        {
+          "key": "v2_l6_d2",
+          "label": "短前瞻 v2 (L=6h, 死区=2kWh)",
+          "mean_daily_yuan": 908.6894278309098,
+          "mean_charge_shortfall_kwh": 1617.793363593923,
+          "mean_min_day_yuan": 512.4681352201997,
+          "mean_of_pooled_b5_yuan": 489.11299672517254
+        },
+        {
+          "key": "v2_l18_d2",
+          "label": "长前瞻 v2 (L=18h, 死区=2kWh)",
+          "mean_daily_yuan": 898.4946988195816,
+          "mean_charge_shortfall_kwh": 1452.797602133932,
+          "mean_min_day_yuan": 613.6973761739807,
+          "mean_of_pooled_b5_yuan": 619.9028619746578
+        },
+        {
+          "key": "v2_l12_d0",
+          "label": "零死区灵敏限充 (L=12h, 死区=0)",
+          "mean_daily_yuan": 898.3029114718267,
+          "mean_charge_shortfall_kwh": 1447.9126587182589,
+          "mean_min_day_yuan": 613.8472944456614,
+          "mean_of_pooled_b5_yuan": 619.8889317509911
+        },
+        {
+          "key": "v2_l12_d10",
+          "label": "宽死区低干预 (L=12h, 死区=10kWh)",
+          "mean_daily_yuan": 899.297063991844,
+          "mean_charge_shortfall_kwh": 1471.861990971544,
+          "mean_min_day_yuan": 612.999748947018,
+          "mean_of_pooled_b5_yuan": 619.8885657937066
+        },
+        {
+          "key": "v2_l8_d5",
+          "label": "中前瞻中死区 (L=8h, 死区=5kWh)",
+          "mean_daily_yuan": 903.6635809652998,
+          "mean_charge_shortfall_kwh": 1493.2493226559131,
+          "mean_min_day_yuan": 582.2214138386901,
+          "mean_of_pooled_b5_yuan": 598.2314476167728
+        }
+      ]
+    },
+    "pareto_frontier_by_vol": {
+      "8.0": [
+        "mfr_v1",
+        "safe",
+        "v2_l12_d0",
+        "v2_l12_d10",
+        "v2_l12_d2",
+        "v2_l18_d2",
+        "v2_l8_d5"
+      ],
+      "12.0": [
+        "mfr_v1",
+        "safe",
+        "v2_l12_d0",
+        "v2_l12_d10",
+        "v2_l12_d2",
+        "v2_l18_d2",
+        "v2_l6_d2",
+        "v2_l8_d5"
+      ]
+    },
+    "selected_by_budget": {
+      "8.0": {
+        "0.0": {
+          "selected_key": "safe",
+          "budget_yuan_per_day": 0.0,
+          "baseline_key": "safe",
+          "baseline_mean_daily_yuan": 862.3734510549359,
+          "mean_daily_floor_yuan": 862.3734510549359,
+          "selected_mean_daily_yuan": 862.3734510549359,
+          "achieved_premium_vs_baseline_yuan_per_day": 0.0,
+          "budget_respected": true,
+          "budget_had_any_feasible_candidate": true,
+          "selected_shortfall_kwh": 2085.589894466927,
+          "selected_mean_min_day_yuan": 480.73891881698955,
+          "n_candidates": 8,
+          "n_feasible": 1,
+          "shortfall_tol_kwh": 1.0
+        },
+        "10.0": {
+          "selected_key": "v2_l12_d0",
+          "budget_yuan_per_day": 10.0,
+          "baseline_key": "safe",
+          "baseline_mean_daily_yuan": 862.3734510549359,
+          "mean_daily_floor_yuan": 852.3734510549359,
+          "selected_mean_daily_yuan": 855.6272792599596,
+          "achieved_premium_vs_baseline_yuan_per_day": 6.746171794976362,
+          "budget_respected": true,
+          "budget_had_any_feasible_candidate": true,
+          "selected_shortfall_kwh": 872.1037286785433,
+          "selected_mean_min_day_yuan": 719.3303082095797,
+          "n_candidates": 8,
+          "n_feasible": 8,
+          "shortfall_tol_kwh": 1.0
+        },
+        "25.0": {
+          "selected_key": "v2_l12_d0",
+          "budget_yuan_per_day": 25.0,
+          "baseline_key": "safe",
+          "baseline_mean_daily_yuan": 862.3734510549359,
+          "mean_daily_floor_yuan": 837.3734510549359,
+          "selected_mean_daily_yuan": 855.6272792599596,
+          "achieved_premium_vs_baseline_yuan_per_day": 6.746171794976362,
+          "budget_respected": true,
+          "budget_had_any_feasible_candidate": true,
+          "selected_shortfall_kwh": 872.1037286785433,
+          "selected_mean_min_day_yuan": 719.3303082095797,
+          "n_candidates": 8,
+          "n_feasible": 8,
+          "shortfall_tol_kwh": 1.0
+        }
+      },
+      "12.0": {
+        "0.0": {
+          "selected_key": "safe",
+          "budget_yuan_per_day": 0.0,
+          "baseline_key": "safe",
+          "baseline_mean_daily_yuan": 951.6177459282742,
+          "mean_daily_floor_yuan": 951.6177459282742,
+          "selected_mean_daily_yuan": 951.6177459282742,
+          "achieved_premium_vs_baseline_yuan_per_day": 0.0,
+          "budget_respected": true,
+          "budget_had_any_feasible_candidate": true,
+          "selected_shortfall_kwh": 3392.9091968319767,
+          "selected_mean_min_day_yuan": 118.09655830712059,
+          "n_candidates": 8,
+          "n_feasible": 1,
+          "shortfall_tol_kwh": 1.0
+        },
+        "10.0": {
+          "selected_key": "safe",
+          "budget_yuan_per_day": 10.0,
+          "baseline_key": "safe",
+          "baseline_mean_daily_yuan": 951.6177459282742,
+          "mean_daily_floor_yuan": 941.6177459282742,
+          "selected_mean_daily_yuan": 951.6177459282742,
+          "achieved_premium_vs_baseline_yuan_per_day": 0.0,
+          "budget_respected": true,
+          "budget_had_any_feasible_candidate": true,
+          "selected_shortfall_kwh": 3392.9091968319767,
+          "selected_mean_min_day_yuan": 118.09655830712059,
+          "n_candidates": 8,
+          "n_feasible": 1,
+          "shortfall_tol_kwh": 1.0
+        },
+        "25.0": {
+          "selected_key": "mfr_v1",
+          "budget_yuan_per_day": 25.0,
+          "baseline_key": "safe",
+          "baseline_mean_daily_yuan": 951.6177459282742,
+          "mean_daily_floor_yuan": 926.6177459282742,
+          "selected_mean_daily_yuan": 938.822820152096,
+          "achieved_premium_vs_baseline_yuan_per_day": 12.794925776178161,
+          "budget_respected": true,
+          "budget_had_any_feasible_candidate": true,
+          "selected_shortfall_kwh": 2912.0491354717033,
+          "selected_mean_min_day_yuan": 206.70825733370432,
+          "n_candidates": 8,
+          "n_feasible": 2,
+          "shortfall_tol_kwh": 1.0
+        }
+      }
+    }
+  },
+  "out_of_sample_blind": {
+    "seed_start": 980000,
+    "seed_end": 980031,
+    "n_paths": 32,
+    "days_per_path": 28,
+    "evaluated_strategy_keys": [
+      "safe",
+      "mfr_v1",
+      "v2_l12_d2",
+      "v2_l12_d0"
+    ],
+    "data_note_cn": "合成现货价格过程（非真实交易中心结算数据，演示数据）",
+    "by_vol": {
+      "8.0": {
+        "strategies": {
+          "safe": {
+            "n_paths": 32.0,
+            "cross_path_mean_daily_yuan": 853.9411687900445,
+            "mean_of_path_min_daily_yuan": 515.8647863443126,
+            "pooled_min_daily_yuan": -680.3963196630505,
+            "pooled_b5_mean_yuan": 535.6946198014776,
+            "pooled_loss_day_ratio_pct": 0.2232142857142857,
+            "mean_da_charge_shortfall_kwh": 1904.1049741939123,
+            "mean_intervened_hours_per_28d": 0.0,
+            "mean_path_daily_yuan_std": 39.921906879238655,
+            "strategy_label": "原生 DELIVER-Safe",
+            "shortfall_reduction_vs_safe_pct": 0.0,
+            "paired_daily_diff_vs_default_v2_yuan": 12.986245141266448,
+            "paired_daily_diff_vs_default_v2_ci95": [
+              6.471827096714558,
+              20.05105003651169
+            ],
+            "paired_shortfall_diff_vs_default_v2_kwh": 1200.7231652939608
+          },
+          "mfr_v1": {
+            "n_paths": 32.0,
+            "cross_path_mean_daily_yuan": 850.7165189412863,
+            "mean_of_path_min_daily_yuan": 540.4479931740639,
+            "pooled_min_daily_yuan": -680.3963196630505,
+            "pooled_b5_mean_yuan": 558.8100520003098,
+            "pooled_loss_day_ratio_pct": 0.2232142857142857,
+            "mean_da_charge_shortfall_kwh": 1544.3337228959922,
+            "mean_intervened_hours_per_28d": 13.3125,
+            "mean_path_daily_yuan_std": 35.80134112552061,
+            "strategy_label": "MFR v1（均匀斜率预放电）",
+            "shortfall_reduction_vs_safe_pct": 18.89450719229524,
+            "paired_daily_diff_vs_default_v2_yuan": 9.761595292508279,
+            "paired_daily_diff_vs_default_v2_ci95": [
+              4.6196418750102275,
+              15.425360396879018
+            ],
+            "paired_shortfall_diff_vs_default_v2_kwh": 840.9519139960405
+          },
+          "v2_l12_d2": {
+            "n_paths": 32.0,
+            "cross_path_mean_daily_yuan": 840.9549236487779,
+            "mean_of_path_min_daily_yuan": 666.0803851385874,
+            "pooled_min_daily_yuan": -803.1719240731001,
+            "pooled_b5_mean_yuan": 683.9779488445254,
+            "pooled_loss_day_ratio_pct": 0.11160714285714285,
+            "mean_da_charge_shortfall_kwh": 703.3818088999512,
+            "mean_intervened_hours_per_28d": 89.1875,
+            "mean_path_daily_yuan_std": 28.225728853323194,
+            "strategy_label": "默认 v2 (L=12h, 死区=2kWh)",
+            "shortfall_reduction_vs_safe_pct": 63.05971475140322
+          },
+          "v2_l12_d0": {
+            "n_paths": 32.0,
+            "cross_path_mean_daily_yuan": 840.9304156784436,
+            "mean_of_path_min_daily_yuan": 666.0310359884811,
+            "pooled_min_daily_yuan": -804.6073501770127,
+            "pooled_b5_mean_yuan": 684.0510319673374,
+            "pooled_loss_day_ratio_pct": 0.11160714285714285,
+            "mean_da_charge_shortfall_kwh": 699.7724739149974,
+            "mean_intervened_hours_per_28d": 90.09375,
+            "mean_path_daily_yuan_std": 28.245709483784815,
+            "strategy_label": "零死区灵敏限充 (L=12h, 死区=0)",
+            "shortfall_reduction_vs_safe_pct": 63.249270213621465,
+            "paired_daily_diff_vs_default_v2_yuan": -0.024507970334358475,
+            "paired_daily_diff_vs_default_v2_ci95": [
+              -0.05895744437293056,
+              0.008977117545327682
+            ],
+            "paired_shortfall_diff_vs_default_v2_kwh": -3.6093349849539926
+          }
+        },
+        "budget_selected_keys_from_is": {
+          "0.0": "safe",
+          "10.0": "v2_l12_d0",
+          "25.0": "v2_l12_d0"
+        },
+        "safe_default_v2_daily_mean_diff_note": -12.986245141266522
+      },
+      "12.0": {
+        "strategies": {
+          "safe": {
+            "n_paths": 32.0,
+            "cross_path_mean_daily_yuan": 916.6660599413264,
+            "mean_of_path_min_daily_yuan": 197.31355552969555,
+            "pooled_min_daily_yuan": -1472.1982869866777,
+            "pooled_b5_mean_yuan": 248.96917857513,
+            "pooled_loss_day_ratio_pct": 0.8928571428571428,
+            "mean_da_charge_shortfall_kwh": 2852.0460023108253,
+            "mean_intervened_hours_per_28d": 0.0,
+            "mean_path_daily_yuan_std": 62.9365833507433,
+            "strategy_label": "原生 DELIVER-Safe",
+            "shortfall_reduction_vs_safe_pct": 0.0,
+            "paired_daily_diff_vs_default_v2_yuan": 50.36155755395309,
+            "paired_daily_diff_vs_default_v2_ci95": [
+              37.53487122877693,
+              63.868285702457456
+            ],
+            "paired_shortfall_diff_vs_default_v2_kwh": 1679.6806821868197
+          },
+          "mfr_v1": {
+            "n_paths": 32.0,
+            "cross_path_mean_daily_yuan": 912.2255383564911,
+            "mean_of_path_min_daily_yuan": 249.11958653110617,
+            "pooled_min_daily_yuan": -1028.8819398078367,
+            "pooled_b5_mean_yuan": 287.1363643546293,
+            "pooled_loss_day_ratio_pct": 0.78125,
+            "mean_da_charge_shortfall_kwh": 2416.54894648504,
+            "mean_intervened_hours_per_28d": 13.0,
+            "mean_path_daily_yuan_std": 63.70676317491991,
+            "strategy_label": "MFR v1（均匀斜率预放电）",
+            "shortfall_reduction_vs_safe_pct": 15.269636446008617,
+            "paired_daily_diff_vs_default_v2_yuan": 45.921035969117895,
+            "paired_daily_diff_vs_default_v2_ci95": [
+              31.945793024421036,
+              60.819457241440546
+            ],
+            "paired_shortfall_diff_vs_default_v2_kwh": 1244.1836263610337
+          },
+          "v2_l12_d2": {
+            "n_paths": 32.0,
+            "cross_path_mean_daily_yuan": 866.3045023873733,
+            "mean_of_path_min_daily_yuan": 557.5744251995787,
+            "pooled_min_daily_yuan": -1389.942442568179,
+            "pooled_b5_mean_yuan": 578.5867722407313,
+            "pooled_loss_day_ratio_pct": 0.11160714285714285,
+            "mean_da_charge_shortfall_kwh": 1172.3653201240058,
+            "mean_intervened_hours_per_28d": 103.90625,
+            "mean_path_daily_yuan_std": 53.56050220465425,
+            "strategy_label": "默认 v2 (L=12h, 死区=2kWh)",
+            "shortfall_reduction_vs_safe_pct": 58.89388462969688
+          },
+          "v2_l12_d0": {
+            "n_paths": 32.0,
+            "cross_path_mean_daily_yuan": 866.2139413264271,
+            "mean_of_path_min_daily_yuan": 557.7100320403116,
+            "pooled_min_daily_yuan": -1392.2247527246604,
+            "pooled_b5_mean_yuan": 578.7394029913604,
+            "pooled_loss_day_ratio_pct": 0.11160714285714285,
+            "mean_da_charge_shortfall_kwh": 1168.7225129646245,
+            "mean_intervened_hours_per_28d": 105.21875,
+            "mean_path_daily_yuan_std": 53.58813781623499,
+            "strategy_label": "零死区灵敏限充 (L=12h, 死区=0)",
+            "shortfall_reduction_vs_safe_pct": 59.02161073076362,
+            "paired_daily_diff_vs_default_v2_yuan": -0.09056106094631744,
+            "paired_daily_diff_vs_default_v2_ci95": [
+              -0.1494497026354419,
+              -0.03286567715045653
+            ],
+            "paired_shortfall_diff_vs_default_v2_kwh": -3.6428071593814746
+          }
+        },
+        "budget_selected_keys_from_is": {
+          "0.0": "safe",
+          "10.0": "safe",
+          "25.0": "mfr_v1"
+        },
+        "safe_default_v2_daily_mean_diff_note": -50.36155755395305
+      }
+    }
+  },
+  "spread_robustness": {
+    "seed_start": 990000,
+    "seed_end": 990023,
+    "n_paths": 24,
+    "days_per_path": 28,
+    "volatility": 12.0,
+    "spread_multipliers": [
+      0.7,
+      1.0,
+      1.4
+    ],
+    "strategies": [
+      "safe",
+      "mfr_v1",
+      "v2_l12_d2",
+      "v2_l12_d0"
+    ],
+    "data_note_cn": "价差倍率围绕各自均值锚定拉伸（演示数据变换），非负截断关闭、负电价保留",
+    "by_multiplier": {
+      "0.7": {
+        "strategies": {
+          "safe": {
+            "n_paths": 24.0,
+            "cross_path_mean_daily_yuan": 596.1286647519046,
+            "mean_of_path_min_daily_yuan": 189.90291075862947,
+            "pooled_min_daily_yuan": -556.978222911223,
+            "pooled_b5_mean_yuan": 199.80291183344258,
+            "pooled_loss_day_ratio_pct": 0.5952380952380952,
+            "mean_da_charge_shortfall_kwh": 2492.548452132165,
+            "mean_intervened_hours_per_28d": 0.0,
+            "mean_path_daily_yuan_std": 42.29673298146568,
+            "shortfall_reduction_vs_safe_pct": 0.0
+          },
+          "mfr_v1": {
+            "n_paths": 24.0,
+            "cross_path_mean_daily_yuan": 590.7063345843846,
+            "mean_of_path_min_daily_yuan": 193.0985759226278,
+            "pooled_min_daily_yuan": -556.978222911223,
+            "pooled_b5_mean_yuan": 204.69401942169426,
+            "pooled_loss_day_ratio_pct": 0.5952380952380952,
+            "mean_da_charge_shortfall_kwh": 2032.635162622705,
+            "mean_intervened_hours_per_28d": 15.625,
+            "mean_path_daily_yuan_std": 38.75969422645101,
+            "shortfall_reduction_vs_safe_pct": 18.451528559697326
+          },
+          "v2_l12_d2": {
+            "n_paths": 24.0,
+            "cross_path_mean_daily_yuan": 570.1580405527158,
+            "mean_of_path_min_daily_yuan": 413.22800564406424,
+            "pooled_min_daily_yuan": -556.978222911223,
+            "pooled_b5_mean_yuan": 431.2219310746695,
+            "pooled_loss_day_ratio_pct": 0.1488095238095238,
+            "mean_da_charge_shortfall_kwh": 761.6644870605669,
+            "mean_intervened_hours_per_28d": 100.08333333333333,
+            "mean_path_daily_yuan_std": 29.698444161968528,
+            "shortfall_reduction_vs_safe_pct": 69.44233977040538
+          },
+          "v2_l12_d0": {
+            "n_paths": 24.0,
+            "cross_path_mean_daily_yuan": 570.168645760401,
+            "mean_of_path_min_daily_yuan": 413.3208236478966,
+            "pooled_min_daily_yuan": -556.978222911223,
+            "pooled_b5_mean_yuan": 431.31717008847164,
+            "pooled_loss_day_ratio_pct": 0.1488095238095238,
+            "mean_da_charge_shortfall_kwh": 756.4634284540234,
+            "mean_intervened_hours_per_28d": 101.16666666666667,
+            "mean_path_daily_yuan_std": 29.720733549019876,
+            "shortfall_reduction_vs_safe_pct": 69.65100406345431
+          }
+        },
+        "safe_daily_mean_yuan": 596.1286647519046,
+        "v2_default_daily_premium_vs_safe_yuan": 25.97062419918882
+      },
+      "1.0": {
+        "strategies": {
+          "safe": {
+            "n_paths": 24.0,
+            "cross_path_mean_daily_yuan": 904.9938851217915,
+            "mean_of_path_min_daily_yuan": 228.45510760550692,
+            "pooled_min_daily_yuan": -686.4414744307123,
+            "pooled_b5_mean_yuan": 239.1483559307282,
+            "pooled_loss_day_ratio_pct": 0.8928571428571428,
+            "mean_da_charge_shortfall_kwh": 3030.2321736629056,
+            "mean_intervened_hours_per_28d": 0.0,
+            "mean_path_daily_yuan_std": 68.71344048154747,
+            "shortfall_reduction_vs_safe_pct": 0.0
+          },
+          "mfr_v1": {
+            "n_paths": 24.0,
+            "cross_path_mean_daily_yuan": 900.8760321505973,
+            "mean_of_path_min_daily_yuan": 294.9754315346786,
+            "pooled_min_daily_yuan": -686.4414744307123,
+            "pooled_b5_mean_yuan": 305.2459563692437,
+            "pooled_loss_day_ratio_pct": 0.5952380952380952,
+            "mean_da_charge_shortfall_kwh": 2510.941520076693,
+            "mean_intervened_hours_per_28d": 13.916666666666666,
+            "mean_path_daily_yuan_std": 61.593367698266476,
+            "shortfall_reduction_vs_safe_pct": 17.13699227734424
+          },
+          "v2_l12_d2": {
+            "n_paths": 24.0,
+            "cross_path_mean_daily_yuan": 863.0933120256173,
+            "mean_of_path_min_daily_yuan": 553.3937893925898,
+            "pooled_min_daily_yuan": -686.4414744307123,
+            "pooled_b5_mean_yuan": 589.711927326993,
+            "pooled_loss_day_ratio_pct": 0.1488095238095238,
+            "mean_da_charge_shortfall_kwh": 1117.6790622068322,
+            "mean_intervened_hours_per_28d": 112.58333333333333,
+            "mean_path_daily_yuan_std": 48.72225632946552,
+            "shortfall_reduction_vs_safe_pct": 63.115728493642244
+          },
+          "v2_l12_d0": {
+            "n_paths": 24.0,
+            "cross_path_mean_daily_yuan": 863.0324612663309,
+            "mean_of_path_min_daily_yuan": 553.4344618735284,
+            "pooled_min_daily_yuan": -686.4414744307123,
+            "pooled_b5_mean_yuan": 589.8144476546015,
+            "pooled_loss_day_ratio_pct": 0.1488095238095238,
+            "mean_da_charge_shortfall_kwh": 1112.750179000962,
+            "mean_intervened_hours_per_28d": 113.79166666666667,
+            "mean_path_daily_yuan_std": 48.72662298460093,
+            "shortfall_reduction_vs_safe_pct": 63.27838544279318
+          }
+        },
+        "safe_daily_mean_yuan": 904.9938851217915,
+        "v2_default_daily_premium_vs_safe_yuan": 41.9005730961743
+      },
+      "1.4": {
+        "strategies": {
+          "safe": {
+            "n_paths": 24.0,
+            "cross_path_mean_daily_yuan": 1319.9383538534614,
+            "mean_of_path_min_daily_yuan": 38.014740495662615,
+            "pooled_min_daily_yuan": -1706.5509891844486,
+            "pooled_b5_mean_yuan": -41.50473616623181,
+            "pooled_loss_day_ratio_pct": 1.7857142857142856,
+            "mean_da_charge_shortfall_kwh": 3746.149342930558,
+            "mean_intervened_hours_per_28d": 0.0,
+            "mean_path_daily_yuan_std": 117.00415083393982,
+            "shortfall_reduction_vs_safe_pct": 0.0
+          },
+          "mfr_v1": {
+            "n_paths": 24.0,
+            "cross_path_mean_daily_yuan": 1313.064214045313,
+            "mean_of_path_min_daily_yuan": 173.52386226325106,
+            "pooled_min_daily_yuan": -1247.0638812618354,
+            "pooled_b5_mean_yuan": 104.30120259482074,
+            "pooled_loss_day_ratio_pct": 1.3392857142857142,
+            "mean_da_charge_shortfall_kwh": 3261.0431578297867,
+            "mean_intervened_hours_per_28d": 13.833333333333334,
+            "mean_path_daily_yuan_std": 98.70949529417474,
+            "shortfall_reduction_vs_safe_pct": 12.949461985978372
+          },
+          "v2_l12_d2": {
+            "n_paths": 24.0,
+            "cross_path_mean_daily_yuan": 1268.9175814754617,
+            "mean_of_path_min_daily_yuan": 717.4771339015083,
+            "pooled_min_daily_yuan": -859.0591431233648,
+            "pooled_b5_mean_yuan": 788.8995526555898,
+            "pooled_loss_day_ratio_pct": 0.2976190476190476,
+            "mean_da_charge_shortfall_kwh": 1511.306764699452,
+            "mean_intervened_hours_per_28d": 120.58333333333333,
+            "mean_path_daily_yuan_std": 71.55197486686707,
+            "shortfall_reduction_vs_safe_pct": 59.657060454584574
+          },
+          "v2_l12_d0": {
+            "n_paths": 24.0,
+            "cross_path_mean_daily_yuan": 1268.773265202374,
+            "mean_of_path_min_daily_yuan": 719.4218836558089,
+            "pooled_min_daily_yuan": -859.0591431233648,
+            "pooled_b5_mean_yuan": 790.3498383421852,
+            "pooled_loss_day_ratio_pct": 0.2976190476190476,
+            "mean_da_charge_shortfall_kwh": 1505.6475579202931,
+            "mean_intervened_hours_per_28d": 122.5,
+            "mean_path_daily_yuan_std": 71.60121658171333,
+            "shortfall_reduction_vs_safe_pct": 59.80812775759637
+          }
+        },
+        "safe_daily_mean_yuan": 1319.9383538534614,
+        "v2_default_daily_premium_vs_safe_yuan": 51.02077237799972
+      }
+    }
+  },
+  "demand_reachability_selection": {
+    "demand_price_yuan_per_kw_month": 42.0,
+    "discount_526_enabled": false,
+    "ratios_grid": [
+      0.8,
+      0.85,
+      0.88,
+      0.9,
+      0.92,
+      0.95,
+      1.0
+    ],
+    "by_preset": {
+      "continuous_24h": {
+        "reachability": {
+          "peak_no_bess_kw": 930.0,
+          "phys_min_peak_kw": 870.9977827069815,
+          "reachable_ratios": [
+            0.95,
+            1.0
+          ],
+          "unreachable_ratios": [
+            0.8,
+            0.85,
+            0.88,
+            0.9,
+            0.92
+          ],
+          "min_reachable_ratio": 0.95,
+          "default_ratio_0_92_reachable": false,
+          "details": [
+            {
+              "ratio": 0.8,
+              "target_cap_kw": 744.0,
+              "is_reachable": false,
+              "margin_above_phys_min_kw": -126.99778270698152
+            },
+            {
+              "ratio": 0.85,
+              "target_cap_kw": 790.5,
+              "is_reachable": false,
+              "margin_above_phys_min_kw": -80.49778270698152
+            },
+            {
+              "ratio": 0.88,
+              "target_cap_kw": 818.4,
+              "is_reachable": false,
+              "margin_above_phys_min_kw": -52.59778270698155
+            },
+            {
+              "ratio": 0.9,
+              "target_cap_kw": 837.0,
+              "is_reachable": false,
+              "margin_above_phys_min_kw": -33.997782706981525
+            },
+            {
+              "ratio": 0.92,
+              "target_cap_kw": 855.6,
+              "is_reachable": false,
+              "margin_above_phys_min_kw": -15.397782706981502
+            },
+            {
+              "ratio": 0.95,
+              "target_cap_kw": 883.5,
+              "is_reachable": true,
+              "margin_above_phys_min_kw": 12.502217293018475
+            },
+            {
+              "ratio": 1.0,
+              "target_cap_kw": 930.0,
+              "is_reachable": true,
+              "margin_above_phys_min_kw": 59.002217293018475
+            }
+          ]
+        },
+        "ratio_simulation_details": [
+          {
+            "ratio": 0.8,
+            "target_cap_kw": 744.0,
+            "lock_aware_peak_kw": 930.0,
+            "lock_aware_savings_yuan": 10617.122721744701,
+            "bill_identity_residual_yuan": 0.0,
+            "peak_reduced_below_no_bess": false
+          },
+          {
+            "ratio": 0.85,
+            "target_cap_kw": 790.5,
+            "lock_aware_peak_kw": 930.0,
+            "lock_aware_savings_yuan": 10617.122721744701,
+            "bill_identity_residual_yuan": 0.0,
+            "peak_reduced_below_no_bess": false
+          },
+          {
+            "ratio": 0.88,
+            "target_cap_kw": 818.4,
+            "lock_aware_peak_kw": 930.0,
+            "lock_aware_savings_yuan": 10617.122721744701,
+            "bill_identity_residual_yuan": 0.0,
+            "peak_reduced_below_no_bess": false
+          },
+          {
+            "ratio": 0.9,
+            "target_cap_kw": 837.0,
+            "lock_aware_peak_kw": 930.0,
+            "lock_aware_savings_yuan": 10657.051521744695,
+            "bill_identity_residual_yuan": 0.0,
+            "peak_reduced_below_no_bess": false
+          },
+          {
+            "ratio": 0.92,
+            "target_cap_kw": 855.6,
+            "lock_aware_peak_kw": 930.0,
+            "lock_aware_savings_yuan": 10714.818561744702,
+            "bill_identity_residual_yuan": 0.0,
+            "peak_reduced_below_no_bess": false
+          },
+          {
+            "ratio": 0.95,
+            "target_cap_kw": 883.5,
+            "lock_aware_peak_kw": 930.0,
+            "lock_aware_savings_yuan": 10794.834121744672,
+            "bill_identity_residual_yuan": 0.0,
+            "peak_reduced_below_no_bess": false
+          },
+          {
+            "ratio": 1.0,
+            "target_cap_kw": 930.0,
+            "lock_aware_peak_kw": 930.0000000000582,
+            "lock_aware_savings_yuan": 10935.170721744245,
+            "bill_identity_residual_yuan": 0.0,
+            "peak_reduced_below_no_bess": false
+          }
+        ],
+        "best_reachable_ratio": 1.0,
+        "best_reachable_savings_yuan": 10935.170721744245,
+        "default_092_savings_yuan": 10714.818561744702,
+        "default_092_target_cap_kw": 855.6,
+        "savings_advantage_vs_default_yuan": 220.3521599995438,
+        "policy_max_savings_reachable": {
+          "policy_mode": "max_savings_reachable",
+          "selected_ratio": 1.0,
+          "selected_savings_yuan": 10935.170721744245,
+          "selected_target_cap_kw": 930.0,
+          "selected_lock_aware_peak_kw": 930.0000000000582,
+          "n_eligible": 2,
+          "reason": "OK"
+        },
+        "policy_verified_peak_reduction": {
+          "policy_mode": "verified_peak_reduction",
+          "selected_ratio": null,
+          "n_eligible": 0,
+          "reason": "该口径下无符合条件的物理可达候选"
+        }
+      },
+      "daytime_factory": {
+        "reachability": {
+          "peak_no_bess_kw": 880.0,
+          "phys_min_peak_kw": 720.1293925165664,
+          "reachable_ratios": [
+            0.85,
+            0.88,
+            0.9,
+            0.92,
+            0.95,
+            1.0
+          ],
+          "unreachable_ratios": [
+            0.8
+          ],
+          "min_reachable_ratio": 0.85,
+          "default_ratio_0_92_reachable": true,
+          "details": [
+            {
+              "ratio": 0.8,
+              "target_cap_kw": 704.0,
+              "is_reachable": false,
+              "margin_above_phys_min_kw": -16.12939251656644
+            },
+            {
+              "ratio": 0.85,
+              "target_cap_kw": 748.0,
+              "is_reachable": true,
+              "margin_above_phys_min_kw": 27.87060748343356
+            },
+            {
+              "ratio": 0.88,
+              "target_cap_kw": 774.4,
+              "is_reachable": true,
+              "margin_above_phys_min_kw": 54.27060748343354
+            },
+            {
+              "ratio": 0.9,
+              "target_cap_kw": 792.0,
+              "is_reachable": true,
+              "margin_above_phys_min_kw": 71.87060748343356
+            },
+            {
+              "ratio": 0.92,
+              "target_cap_kw": 809.6,
+              "is_reachable": true,
+              "margin_above_phys_min_kw": 89.47060748343358
+            },
+            {
+              "ratio": 0.95,
+              "target_cap_kw": 836.0,
+              "is_reachable": true,
+              "margin_above_phys_min_kw": 115.87060748343356
+            },
+            {
+              "ratio": 1.0,
+              "target_cap_kw": 880.0,
+              "is_reachable": true,
+              "margin_above_phys_min_kw": 159.87060748343356
+            }
+          ]
+        },
+        "ratio_simulation_details": [
+          {
+            "ratio": 0.8,
+            "target_cap_kw": 704.0,
+            "lock_aware_peak_kw": 880.0,
+            "lock_aware_savings_yuan": 12883.156466941029,
+            "bill_identity_residual_yuan": 0.0,
+            "peak_reduced_below_no_bess": false
+          },
+          {
+            "ratio": 0.85,
+            "target_cap_kw": 748.0,
+            "lock_aware_peak_kw": 880.0,
+            "lock_aware_savings_yuan": 12853.600440823619,
+            "bill_identity_residual_yuan": 0.0,
+            "peak_reduced_below_no_bess": false
+          },
+          {
+            "ratio": 0.88,
+            "target_cap_kw": 774.4,
+            "lock_aware_peak_kw": 880.0,
+            "lock_aware_savings_yuan": 12852.808440823603,
+            "bill_identity_residual_yuan": 0.0,
+            "peak_reduced_below_no_bess": false
+          },
+          {
+            "ratio": 0.9,
+            "target_cap_kw": 792.0,
+            "lock_aware_peak_kw": 880.0,
+            "lock_aware_savings_yuan": 12859.550419059087,
+            "bill_identity_residual_yuan": 0.0,
+            "peak_reduced_below_no_bess": false
+          },
+          {
+            "ratio": 0.92,
+            "target_cap_kw": 809.6,
+            "lock_aware_peak_kw": 809.6000000000058,
+            "lock_aware_savings_yuan": 14823.847075568745,
+            "bill_identity_residual_yuan": 0.0,
+            "peak_reduced_below_no_bess": true
+          },
+          {
+            "ratio": 0.95,
+            "target_cap_kw": 836.0,
+            "lock_aware_peak_kw": 836.0000000000146,
+            "lock_aware_savings_yuan": 14249.38307556836,
+            "bill_identity_residual_yuan": 0.0,
+            "peak_reduced_below_no_bess": true
+          },
+          {
+            "ratio": 1.0,
+            "target_cap_kw": 880.0,
+            "lock_aware_peak_kw": 880.0,
+            "lock_aware_savings_yuan": 12922.343075568991,
+            "bill_identity_residual_yuan": 0.0,
+            "peak_reduced_below_no_bess": false
+          }
+        ],
+        "best_reachable_ratio": 0.92,
+        "best_reachable_savings_yuan": 14823.847075568745,
+        "default_092_savings_yuan": 14823.847075568745,
+        "default_092_target_cap_kw": 809.6,
+        "savings_advantage_vs_default_yuan": 0.0,
+        "policy_max_savings_reachable": {
+          "policy_mode": "max_savings_reachable",
+          "selected_ratio": 0.92,
+          "selected_savings_yuan": 14823.847075568745,
+          "selected_target_cap_kw": 809.6,
+          "selected_lock_aware_peak_kw": 809.6000000000058,
+          "n_eligible": 6,
+          "reason": "OK"
+        },
+        "policy_verified_peak_reduction": {
+          "policy_mode": "verified_peak_reduction",
+          "selected_ratio": 0.92,
+          "selected_savings_yuan": 14823.847075568745,
+          "selected_target_cap_kw": 809.6,
+          "selected_lock_aware_peak_kw": 809.6000000000058,
+          "n_eligible": 2,
+          "reason": "OK"
+        }
+      },
+      "commercial_evening": {
+        "reachability": {
+          "peak_no_bess_kw": 980.0,
+          "phys_min_peak_kw": 783.2555797399255,
+          "reachable_ratios": [
+            0.8,
+            0.85,
+            0.88,
+            0.9,
+            0.92,
+            0.95,
+            1.0
+          ],
+          "unreachable_ratios": [],
+          "min_reachable_ratio": 0.8,
+          "default_ratio_0_92_reachable": true,
+          "details": [
+            {
+              "ratio": 0.8,
+              "target_cap_kw": 784.0,
+              "is_reachable": true,
+              "margin_above_phys_min_kw": 0.7444202600745484
+            },
+            {
+              "ratio": 0.85,
+              "target_cap_kw": 833.0,
+              "is_reachable": true,
+              "margin_above_phys_min_kw": 49.74442026007455
+            },
+            {
+              "ratio": 0.88,
+              "target_cap_kw": 862.4,
+              "is_reachable": true,
+              "margin_above_phys_min_kw": 79.14442026007453
+            },
+            {
+              "ratio": 0.9,
+              "target_cap_kw": 882.0,
+              "is_reachable": true,
+              "margin_above_phys_min_kw": 98.74442026007455
+            },
+            {
+              "ratio": 0.92,
+              "target_cap_kw": 901.6,
+              "is_reachable": true,
+              "margin_above_phys_min_kw": 118.34442026007457
+            },
+            {
+              "ratio": 0.95,
+              "target_cap_kw": 931.0,
+              "is_reachable": true,
+              "margin_above_phys_min_kw": 147.74442026007455
+            },
+            {
+              "ratio": 1.0,
+              "target_cap_kw": 980.0,
+              "is_reachable": true,
+              "margin_above_phys_min_kw": 196.74442026007455
+            }
+          ]
+        },
+        "ratio_simulation_details": [
+          {
+            "ratio": 0.8,
+            "target_cap_kw": 784.0,
+            "lock_aware_peak_kw": 980.0,
+            "lock_aware_savings_yuan": 12317.650206545368,
+            "bill_identity_residual_yuan": 0.0,
+            "peak_reduced_below_no_bess": false
+          },
+          {
+            "ratio": 0.85,
+            "target_cap_kw": 833.0,
+            "lock_aware_peak_kw": 980.0,
+            "lock_aware_savings_yuan": 12317.650206545368,
+            "bill_identity_residual_yuan": 0.0,
+            "peak_reduced_below_no_bess": false
+          },
+          {
+            "ratio": 0.88,
+            "target_cap_kw": 862.4,
+            "lock_aware_peak_kw": 980.0,
+            "lock_aware_savings_yuan": 12317.650206545368,
+            "bill_identity_residual_yuan": 0.0,
+            "peak_reduced_below_no_bess": false
+          },
+          {
+            "ratio": 0.9,
+            "target_cap_kw": 882.0,
+            "lock_aware_peak_kw": 980.0,
+            "lock_aware_savings_yuan": 12317.650206545368,
+            "bill_identity_residual_yuan": 0.0,
+            "peak_reduced_below_no_bess": false
+          },
+          {
+            "ratio": 0.92,
+            "target_cap_kw": 901.6,
+            "lock_aware_peak_kw": 980.0,
+            "lock_aware_savings_yuan": 12317.650206545368,
+            "bill_identity_residual_yuan": 0.0,
+            "peak_reduced_below_no_bess": false
+          },
+          {
+            "ratio": 0.95,
+            "target_cap_kw": 931.0,
+            "lock_aware_peak_kw": 980.0,
+            "lock_aware_savings_yuan": 12317.650206545368,
+            "bill_identity_residual_yuan": 0.0,
+            "peak_reduced_below_no_bess": false
+          },
+          {
+            "ratio": 1.0,
+            "target_cap_kw": 980.0,
+            "lock_aware_peak_kw": 980.0,
+            "lock_aware_savings_yuan": 12317.650206545368,
+            "bill_identity_residual_yuan": 0.0,
+            "peak_reduced_below_no_bess": false
+          }
+        ],
+        "best_reachable_ratio": 0.8,
+        "best_reachable_savings_yuan": 12317.650206545368,
+        "default_092_savings_yuan": 12317.650206545368,
+        "default_092_target_cap_kw": 901.6,
+        "savings_advantage_vs_default_yuan": 0.0,
+        "policy_max_savings_reachable": {
+          "policy_mode": "max_savings_reachable",
+          "selected_ratio": 0.8,
+          "selected_savings_yuan": 12317.650206545368,
+          "selected_target_cap_kw": 784.0,
+          "selected_lock_aware_peak_kw": 980.0,
+          "n_eligible": 7,
+          "reason": "OK"
+        },
+        "policy_verified_peak_reduction": {
+          "policy_mode": "verified_peak_reduction",
+          "selected_ratio": null,
+          "n_eligible": 0,
+          "reason": "该口径下无符合条件的物理可达候选"
+        }
+      }
+    }
+  },
+  "non_anticipation_audit": {
+    "checks": {
+      "v2_l12_d0": {
+        "max_abs_diff_kwh_before_cut": 0.0,
+        "cut_step": 240
+      }
+    },
+    "all_exact_zero": true
+  }
+}

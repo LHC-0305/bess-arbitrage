@@ -1,0 +1,412 @@
+{
+  "study_version": "2.0",
+  "is_smoke_run": false,
+  "generated_by_script": "scripts/run_blind_study_v2.py",
+  "data_source_note_cn": "全部价格路径由 generate_causal_price_process 生成的合成演示数据（模拟含均值回归、晚峰尖峰与午间深跌的实时现货价格过程），非真实电力交易中心结算数据；模型指标以实际运行为准。种子区间 910000..910191 与历史开发集 710000..710015、上一轮盲测集 830000..830047 完全不重叠，属于全新独立样本外盲测。",
+  "experiment_design": {
+    "seed_start": 910000,
+    "seed_end": 910191,
+    "n_paths_per_tier": 192,
+    "days_per_path": 28,
+    "strategies_run": [
+      "passive_da",
+      "parb_snap",
+      "deliver_safe",
+      "deliver_boost",
+      "deliver_safe_mfr"
+    ],
+    "tiers_vol": {
+      "8x": 8.0,
+      "12x": 12.0
+    },
+    "workers": 2,
+    "tiers_note_cn": "8x 为上一轮最高正式盲测波动档；12x 为超极端外推压力档（12 倍基准波动率），仅用于考察极端尾部韧性，不代表现实预期波动水平。"
+  },
+  "stress_ladder": {
+    "8x": {
+      "n_paths": 192,
+      "days_per_path": 28,
+      "n_pooled_days_per_strategy": 5376,
+      "n_bootstrap": 5000,
+      "strategies": {
+        "passive_da": {
+          "pooled_n_days": 5376,
+          "pooled_mean_yuan_per_day": 831.8227374495906,
+          "pooled_std_yuan": 29.95482941945937,
+          "pooled_p5_yuan": 783.3321267509807,
+          "pooled_b5pct_yuan": 770.3444920415259,
+          "pooled_min_day_yuan": 723.8663677865923,
+          "pooled_loss_day_ratio_pct": 0.0,
+          "mean_penalty_per_day_yuan": 0.0,
+          "path_mean_mean_yuan_per_day": 831.8227374495904,
+          "path_mean_std_mean": 5.580363708318813,
+          "path_mean_p5_mean_yuan": 787.4362742851439,
+          "mean_of_path_worst_day_yuan": 771.1369805330575,
+          "median_of_path_worst_day_yuan": 771.1989457103161,
+          "worst_path_min_day_yuan": 723.8663677865923,
+          "mean_decision_wall_s_per_path": 0.001568724177079872
+        },
+        "parb_snap": {
+          "pooled_n_days": 5376,
+          "pooled_mean_yuan_per_day": 904.4820899196621,
+          "pooled_std_yuan": 377.529323162581,
+          "pooled_p5_yuan": 484.3810884571926,
+          "pooled_b5pct_yuan": 107.38146391286898,
+          "pooled_min_day_yuan": -1829.922253019542,
+          "pooled_loss_day_ratio_pct": 1.3020833333333335,
+          "mean_penalty_per_day_yuan": 71.2372673102588,
+          "path_mean_mean_yuan_per_day": 904.482089919662,
+          "path_mean_std_mean": 61.507033257363204,
+          "path_mean_p5_mean_yuan": 521.564643332661,
+          "mean_of_path_worst_day_yuan": 112.7368508029585,
+          "median_of_path_worst_day_yuan": 226.43640919729833,
+          "worst_path_min_day_yuan": -1829.922253019542,
+          "mean_decision_wall_s_per_path": 1.3077280043020956
+        },
+        "deliver_safe": {
+          "pooled_n_days": 5376,
+          "pooled_mean_yuan_per_day": 849.3261012007126,
+          "pooled_std_yuan": 200.55773614931044,
+          "pooled_p5_yuan": 676.4332411252393,
+          "pooled_b5pct_yuan": 494.80028034388226,
+          "pooled_min_day_yuan": -997.6499887856993,
+          "pooled_loss_day_ratio_pct": 0.4092261904761905,
+          "mean_penalty_per_day_yuan": 17.275446527660076,
+          "path_mean_mean_yuan_per_day": 849.3261012007127,
+          "path_mean_std_mean": 33.59444188920666,
+          "path_mean_p5_mean_yuan": 679.7541790806716,
+          "mean_of_path_worst_day_yuan": 488.1920488734016,
+          "median_of_path_worst_day_yuan": 608.6450205864496,
+          "worst_path_min_day_yuan": -997.6499887856993,
+          "mean_decision_wall_s_per_path": 1.526754207744812
+        },
+        "deliver_boost": {
+          "pooled_n_days": 5376,
+          "pooled_mean_yuan_per_day": 909.7001901415549,
+          "pooled_std_yuan": 366.4225894788213,
+          "pooled_p5_yuan": 529.9961774877942,
+          "pooled_b5pct_yuan": 211.7092290007205,
+          "pooled_min_day_yuan": -2278.0738797255576,
+          "pooled_loss_day_ratio_pct": 0.9672619047619048,
+          "mean_penalty_per_day_yuan": 58.372317909386176,
+          "path_mean_mean_yuan_per_day": 909.7001901415548,
+          "path_mean_std_mean": 61.4586267786629,
+          "path_mean_p5_mean_yuan": 552.1931863004986,
+          "mean_of_path_worst_day_yuan": 217.83272779722753,
+          "median_of_path_worst_day_yuan": 356.3126871560883,
+          "worst_path_min_day_yuan": -2278.0738797255576,
+          "mean_decision_wall_s_per_path": 1.423923238203134
+        },
+        "deliver_safe_mfr": {
+          "pooled_n_days": 5376,
+          "pooled_mean_yuan_per_day": 847.460841750993,
+          "pooled_std_yuan": 184.74931225145312,
+          "pooled_p5_yuan": 691.9395897894017,
+          "pooled_b5pct_yuan": 530.6975405707279,
+          "pooled_min_day_yuan": -828.6796839047219,
+          "pooled_loss_day_ratio_pct": 0.27901785714285715,
+          "mean_penalty_per_day_yuan": 17.248956026659624,
+          "path_mean_mean_yuan_per_day": 847.460841750993,
+          "path_mean_std_mean": 31.76911451778053,
+          "path_mean_p5_mean_yuan": 698.4582308615472,
+          "mean_of_path_worst_day_yuan": 523.1860561155635,
+          "median_of_path_worst_day_yuan": 611.1739609530682,
+          "worst_path_min_day_yuan": -828.6796839047219,
+          "mean_decision_wall_s_per_path": 1.5659644683906226
+        }
+      },
+      "paired_comparisons": {
+        "vs_parb_snap": {
+          "passive_da": {
+            "paired_mean_diff_yuan_per_day": -72.65935247007154,
+            "paired_mean_diff_ci95_low": -81.4998484593044,
+            "paired_mean_diff_ci95_high": -63.79355000269621,
+            "paired_ttest_p_value": 1.5664286405332434e-37,
+            "paired_p5_diff_mean_yuan": 265.8716309524828,
+            "paired_p5_improved_path_ratio_pct": 98.95833333333334,
+            "mean_diff_significant_95pct": true
+          },
+          "deliver_safe": {
+            "paired_mean_diff_yuan_per_day": -55.155988718949345,
+            "paired_mean_diff_ci95_low": -62.7192227774246,
+            "paired_mean_diff_ci95_high": -47.619261182204845,
+            "paired_ttest_p_value": 5.494123381835547e-32,
+            "paired_p5_diff_mean_yuan": 158.18953574801057,
+            "paired_p5_improved_path_ratio_pct": 85.9375,
+            "mean_diff_significant_95pct": true
+          },
+          "deliver_boost": {
+            "paired_mean_diff_yuan_per_day": 5.218100221892747,
+            "paired_mean_diff_ci95_low": -4.18211298387551,
+            "paired_mean_diff_ci95_high": 14.569262161891002,
+            "paired_ttest_p_value": 0.2711956889348145,
+            "paired_p5_diff_mean_yuan": 30.628542967837603,
+            "paired_p5_improved_path_ratio_pct": 54.6875,
+            "mean_diff_significant_95pct": false
+          },
+          "deliver_safe_mfr": {
+            "paired_mean_diff_yuan_per_day": -57.02124816866898,
+            "paired_mean_diff_ci95_low": -64.7261041920273,
+            "paired_mean_diff_ci95_high": -49.1883615433968,
+            "paired_ttest_p_value": 1.797150626646037e-32,
+            "paired_p5_diff_mean_yuan": 176.89358752888617,
+            "paired_p5_improved_path_ratio_pct": 90.10416666666666,
+            "mean_diff_significant_95pct": true
+          }
+        },
+        "vs_deliver_safe": {
+          "passive_da": {
+            "paired_mean_diff_yuan_per_day": -17.5033637511222,
+            "paired_mean_diff_ci95_low": -22.34911785254635,
+            "paired_mean_diff_ci95_high": -12.718319762767349,
+            "paired_ttest_p_value": 1.4941188724866852e-11,
+            "paired_p5_diff_mean_yuan": 107.68209520447222,
+            "paired_p5_improved_path_ratio_pct": 97.39583333333334,
+            "mean_diff_significant_95pct": true
+          },
+          "parb_snap": {
+            "paired_mean_diff_yuan_per_day": 55.155988718949345,
+            "paired_mean_diff_ci95_low": 47.61926118220483,
+            "paired_mean_diff_ci95_high": 62.7192227774246,
+            "paired_ttest_p_value": 5.494123381835547e-32,
+            "paired_p5_diff_mean_yuan": -158.18953574801057,
+            "paired_p5_improved_path_ratio_pct": 14.0625,
+            "mean_diff_significant_95pct": true
+          },
+          "deliver_boost": {
+            "paired_mean_diff_yuan_per_day": 60.37408894084209,
+            "paired_mean_diff_ci95_low": 52.981278948566235,
+            "paired_mean_diff_ci95_high": 67.6434545198592,
+            "paired_ttest_p_value": 1.488201498248801e-37,
+            "paired_p5_diff_mean_yuan": -127.56099278017297,
+            "paired_p5_improved_path_ratio_pct": 13.020833333333334,
+            "mean_diff_significant_95pct": true
+          },
+          "deliver_safe_mfr": {
+            "paired_mean_diff_yuan_per_day": -1.86525944971964,
+            "paired_mean_diff_ci95_low": -3.2364163783899267,
+            "paired_mean_diff_ci95_high": -0.5232832093734774,
+            "paired_ttest_p_value": 0.007626728248023625,
+            "paired_p5_diff_mean_yuan": 18.70405178087559,
+            "paired_p5_improved_path_ratio_pct": 70.83333333333334,
+            "mean_diff_significant_95pct": true
+          }
+        }
+      },
+      "mfr_mechanism_stats_mean_per_path": {
+        "intervened_hours_per_28d": 13.380208333333334,
+        "intervened_hours_ratio_pct": 1.9911024305555556,
+        "mfr_added_discharge_kwh_per_28d": 1021.6753676230778,
+        "da_charge_shortfall_kwh": 1531.7297277773825
+      },
+      "wall_s_parallel_batch": 593.595
+    },
+    "12x": {
+      "n_paths": 192,
+      "days_per_path": 28,
+      "n_pooled_days_per_strategy": 5376,
+      "n_bootstrap": 5000,
+      "strategies": {
+        "passive_da": {
+          "pooled_n_days": 5376,
+          "pooled_mean_yuan_per_day": 831.8227374494616,
+          "pooled_std_yuan": 29.95482941942789,
+          "pooled_p5_yuan": 783.3321267510703,
+          "pooled_b5pct_yuan": 770.3444920414038,
+          "pooled_min_day_yuan": 723.8663677901227,
+          "pooled_loss_day_ratio_pct": 0.0,
+          "mean_penalty_per_day_yuan": 0.0,
+          "path_mean_mean_yuan_per_day": 831.8227374494617,
+          "path_mean_std_mean": 5.580363708284771,
+          "path_mean_p5_mean_yuan": 787.4362742850639,
+          "mean_of_path_worst_day_yuan": 771.1369805330352,
+          "median_of_path_worst_day_yuan": 771.1989457108291,
+          "worst_path_min_day_yuan": 723.8663677901227,
+          "mean_decision_wall_s_per_path": 0.0016509057708423331
+        },
+        "parb_snap": {
+          "pooled_n_days": 5376,
+          "pooled_mean_yuan_per_day": 1076.2241070566397,
+          "pooled_std_yuan": 858.9203389053993,
+          "pooled_p5_yuan": 26.170611309581645,
+          "pooled_b5pct_yuan": -806.116084739642,
+          "pooled_min_day_yuan": -4126.309860380657,
+          "pooled_loss_day_ratio_pct": 4.836309523809524,
+          "mean_penalty_per_day_yuan": 126.98858128863901,
+          "path_mean_mean_yuan_per_day": 1076.2241070566395,
+          "path_mean_std_mean": 129.52774500031788,
+          "path_mean_p5_mean_yuan": 111.8695413805198,
+          "mean_of_path_worst_day_yuan": -797.0552781409193,
+          "median_of_path_worst_day_yuan": -636.9044389773189,
+          "worst_path_min_day_yuan": -4126.309860380657,
+          "mean_decision_wall_s_per_path": 1.3374074636666553
+        },
+        "deliver_safe": {
+          "pooled_n_days": 5376,
+          "pooled_mean_yuan_per_day": 905.5835118888244,
+          "pooled_std_yuan": 424.2787773093084,
+          "pooled_p5_yuan": 532.4696481383795,
+          "pooled_b5pct_yuan": 176.95806604702412,
+          "pooled_min_day_yuan": -2125.747539723423,
+          "pooled_loss_day_ratio_pct": 1.0230654761904763,
+          "mean_penalty_per_day_yuan": 30.276380473669906,
+          "path_mean_mean_yuan_per_day": 905.5835118888244,
+          "path_mean_std_mean": 72.5401511959451,
+          "path_mean_p5_mean_yuan": 546.8812501147012,
+          "mean_of_path_worst_day_yuan": 161.3658633752403,
+          "median_of_path_worst_day_yuan": 374.1592419052792,
+          "worst_path_min_day_yuan": -2125.747539723423,
+          "mean_decision_wall_s_per_path": 1.3980364986354061
+        },
+        "deliver_boost": {
+          "pooled_n_days": 5376,
+          "pooled_mean_yuan_per_day": 1046.8310008732606,
+          "pooled_std_yuan": 734.4750706869694,
+          "pooled_p5_yuan": 179.74333437797347,
+          "pooled_b5pct_yuan": -364.3067076507324,
+          "pooled_min_day_yuan": -4193.7921104479465,
+          "pooled_loss_day_ratio_pct": 3.218005952380952,
+          "mean_penalty_per_day_yuan": 92.91799666594277,
+          "path_mean_mean_yuan_per_day": 1046.8310008732608,
+          "path_mean_std_mean": 122.73310083157155,
+          "path_mean_p5_mean_yuan": 262.28624042789954,
+          "mean_of_path_worst_day_yuan": -367.21047053395006,
+          "median_of_path_worst_day_yuan": -131.87395133139282,
+          "worst_path_min_day_yuan": -4193.7921104479465,
+          "mean_decision_wall_s_per_path": 1.2199848205312545
+        },
+        "deliver_safe_mfr": {
+          "pooled_n_days": 5376,
+          "pooled_mean_yuan_per_day": 901.7168500443814,
+          "pooled_std_yuan": 384.8614165509675,
+          "pooled_p5_yuan": 569.4442313298639,
+          "pooled_b5pct_yuan": 262.6431107468168,
+          "pooled_min_day_yuan": -1716.1443009784402,
+          "pooled_loss_day_ratio_pct": 0.7998511904761905,
+          "mean_penalty_per_day_yuan": 29.286398223644795,
+          "path_mean_mean_yuan_per_day": 901.7168500443817,
+          "path_mean_std_mean": 67.37309502214053,
+          "path_mean_p5_mean_yuan": 576.5252585066675,
+          "mean_of_path_worst_day_yuan": 257.4098409471971,
+          "median_of_path_worst_day_yuan": 381.6447147039828,
+          "worst_path_min_day_yuan": -1716.1443009784402,
+          "mean_decision_wall_s_per_path": 1.4473446871301974
+        }
+      },
+      "paired_comparisons": {
+        "vs_parb_snap": {
+          "passive_da": {
+            "paired_mean_diff_yuan_per_day": -244.4013696071779,
+            "paired_mean_diff_ci95_low": -262.5413002751384,
+            "paired_mean_diff_ci95_high": -226.28235206455528,
+            "paired_ttest_p_value": 1.0971714046425464e-64,
+            "paired_p5_diff_mean_yuan": 675.566732904544,
+            "paired_p5_improved_path_ratio_pct": 99.47916666666666,
+            "mean_diff_significant_95pct": true
+          },
+          "deliver_safe": {
+            "paired_mean_diff_yuan_per_day": -170.64059516781512,
+            "paired_mean_diff_ci95_low": -187.3295501778885,
+            "paired_mean_diff_ci95_high": -154.05800229674875,
+            "paired_ttest_p_value": 6.2660745063906394e-49,
+            "paired_p5_diff_mean_yuan": 435.0117087341814,
+            "paired_p5_improved_path_ratio_pct": 92.70833333333334,
+            "mean_diff_significant_95pct": true
+          },
+          "deliver_boost": {
+            "paired_mean_diff_yuan_per_day": -29.39310618337875,
+            "paired_mean_diff_ci95_low": -49.22974035219681,
+            "paired_mean_diff_ci95_high": -9.34933518171156,
+            "paired_ttest_p_value": 0.004124663723428431,
+            "paired_p5_diff_mean_yuan": 150.41669904737975,
+            "paired_p5_improved_path_ratio_pct": 65.10416666666666,
+            "mean_diff_significant_95pct": true
+          },
+          "deliver_safe_mfr": {
+            "paired_mean_diff_yuan_per_day": -174.50725701225792,
+            "paired_mean_diff_ci95_low": -191.34738137897477,
+            "paired_mean_diff_ci95_high": -157.63204042768788,
+            "paired_ttest_p_value": 5.996202266929315e-50,
+            "paired_p5_diff_mean_yuan": 464.6557171261477,
+            "paired_p5_improved_path_ratio_pct": 94.79166666666666,
+            "mean_diff_significant_95pct": true
+          }
+        },
+        "vs_deliver_safe": {
+          "passive_da": {
+            "paired_mean_diff_yuan_per_day": -73.76077443936282,
+            "paired_mean_diff_ci95_low": -84.24470594488068,
+            "paired_mean_diff_ci95_high": -63.81527731266877,
+            "paired_ttest_p_value": 5.178809031845795e-31,
+            "paired_p5_diff_mean_yuan": 240.5550241703626,
+            "paired_p5_improved_path_ratio_pct": 98.95833333333334,
+            "mean_diff_significant_95pct": true
+          },
+          "parb_snap": {
+            "paired_mean_diff_yuan_per_day": 170.64059516781512,
+            "paired_mean_diff_ci95_low": 154.05800229674873,
+            "paired_mean_diff_ci95_high": 187.3295501778885,
+            "paired_ttest_p_value": 6.2660745063906394e-49,
+            "paired_p5_diff_mean_yuan": -435.0117087341814,
+            "paired_p5_improved_path_ratio_pct": 7.291666666666667,
+            "mean_diff_significant_95pct": true
+          },
+          "deliver_boost": {
+            "paired_mean_diff_yuan_per_day": 141.24748898443633,
+            "paired_mean_diff_ci95_low": 126.69549086830631,
+            "paired_mean_diff_ci95_high": 155.53932775307544,
+            "paired_ttest_p_value": 9.730734377511918e-46,
+            "paired_p5_diff_mean_yuan": -284.59500968680163,
+            "paired_p5_improved_path_ratio_pct": 10.9375,
+            "mean_diff_significant_95pct": true
+          },
+          "deliver_safe_mfr": {
+            "paired_mean_diff_yuan_per_day": -3.866661844442833,
+            "paired_mean_diff_ci95_low": -6.785026481740915,
+            "paired_mean_diff_ci95_high": -0.7887238190277073,
+            "paired_ttest_p_value": 0.013171707526056656,
+            "paired_p5_diff_mean_yuan": 29.644008391966242,
+            "paired_p5_improved_path_ratio_pct": 66.66666666666666,
+            "mean_diff_significant_95pct": true
+          }
+        }
+      },
+      "mfr_mechanism_stats_mean_per_path": {
+        "intervened_hours_per_28d": 12.911458333333334,
+        "intervened_hours_ratio_pct": 1.9213479662698412,
+        "mfr_added_discharge_kwh_per_28d": 1489.5040285441094,
+        "da_charge_shortfall_kwh": 2440.740587259354
+      },
+      "wall_s_parallel_batch": 554.263
+    }
+  },
+  "non_anticipation_perturbation_audit": {
+    "seed": 910007,
+    "volatility": 8.0,
+    "cut_step": 49,
+    "deliver_safe_max_delta_kwh": {
+      "max_delta_c_real_kwh": 0.0,
+      "max_delta_d_real_kwh": 0.0
+    },
+    "deliver_safe_mfr_check": {
+      "cut_step": 49.0,
+      "max_delta_c_real_kwh": 0.0,
+      "max_delta_d_real_kwh": 0.0,
+      "max_abs_diff_kwh": 0.0
+    },
+    "all_exact_zero": true
+  },
+  "clean_single_process_wall_s": {
+    "n_sample_paths": 6,
+    "volatility_tier": "8x",
+    "note_cn": "全部并行盲测进程退出后由单一主进程顺序实测，避免多进程争抢污染墙钟；passive_da 为直接按日前执行结算微基准，parb_snap 含外层路径循环开销。",
+    "mean_decision_wall_s_per_path": {
+      "passive_da": 1.5423166511633706e-05,
+      "parb_snap": 1.217550337333326,
+      "deliver_safe": 1.386597542333296,
+      "deliver_boost": 1.2686477668334344,
+      "deliver_safe_mfr": 1.4152021495000706
+    }
+  },
+  "total_wall_s": 1185.33
+}

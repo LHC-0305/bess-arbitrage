@@ -1,0 +1,199 @@
+{
+  "benchmark_version": "closed-form-cvar-1.0",
+  "is_smoke_run": false,
+  "generated_by_script": "scripts/run_closed_form_benchmark.py",
+  "data_source_note_cn": "本基准中的价格序列为固定随机种子生成的正态叠加尖峰/负电价合成演示数据（非真实市场出清价），仅用于对比求解器精度与速度；精度对照真值为 HiGHS 线性规划精确解。",
+  "method_theorem_cn": "6 折点结构定理：成本函数 J(q) 为凸分段线性函数，折点仅来自所有场景共享的 H(q)，故全局精确最优解必在 clip({q_lo, q_hi, 0, q_da-band, q_da, q_da+band}, q_lo, q_hi) 的至多 6 个候选点中。",
+  "params_fixed": {
+    "q_lo": -500.0,
+    "q_hi": 500.0,
+    "band": 50.0,
+    "pen_rate": 0.15,
+    "fee": 0.02,
+    "lam": 0.3,
+    "alpha": 0.95
+  },
+  "accuracy_and_convexity_audit": {
+    "n_random_lp_problems": 500,
+    "max_abs_objective_diff_vs_lp_yuan": 2.1872304680371115e-12,
+    "max_abs_q_diff_vs_lp_kwh": 1.1368683772161603e-13,
+    "max_convexity_inequality_violation_yuan": 3.637978807091713e-12,
+    "pass_threshold_note_cn": "目标误差与决策误差均应 < 1e-7（实测机器精度 ~1e-13）；凸性不等式违背量应 <= 1e-9"
+  },
+  "throughput": {
+    "independent_scenarios": [
+      {
+        "B": 64,
+        "S": 256,
+        "closed_wall_s_median": 0.00033137200080091134,
+        "closed_us_per_prob": 5.17768751251424,
+        "lp_n_measured": 64,
+        "lp_wall_s_measured_full": 0.2536459069997363,
+        "lp_equiv_full_wall_s": 0.2536459069997363,
+        "speedup_vs_serial_lp": 765.4415774014868,
+        "max_abs_obj_err_vs_lp": 2.3003821070233244e-13,
+        "max_abs_q_err_kwh_vs_lp": 1.4210854715202004e-13,
+        "timing_basis": "全部 64 题串行 LP 实跑计时（零外推）"
+      },
+      {
+        "B": 256,
+        "S": 256,
+        "closed_wall_s_median": 0.0009501760014245519,
+        "closed_us_per_prob": 3.711625005564656,
+        "lp_n_measured": 256,
+        "lp_wall_s_measured_full": 1.0151970790011546,
+        "lp_equiv_full_wall_s": 1.0151970790011546,
+        "speedup_vs_serial_lp": 1068.4305617897314,
+        "max_abs_obj_err_vs_lp": 1.1546319456101628e-13,
+        "max_abs_q_err_kwh_vs_lp": 5.684341886080802e-14,
+        "timing_basis": "全部 256 题串行 LP 实跑计时（零外推）"
+      },
+      {
+        "B": 1024,
+        "S": 256,
+        "closed_wall_s_median": 0.00527740100005758,
+        "closed_us_per_prob": 5.15371191411873,
+        "lp_n_measured": 1024,
+        "lp_wall_s_measured_full": 4.0420119110003725,
+        "lp_equiv_full_wall_s": 4.0420119110003725,
+        "speedup_vs_serial_lp": 765.9095662725405,
+        "max_abs_obj_err_vs_lp": 5.879930314563588e-14,
+        "max_abs_q_err_kwh_vs_lp": 5.684341886080802e-14,
+        "timing_basis": "全部 1024 题串行 LP 实跑计时（零外推）"
+      },
+      {
+        "B": 1024,
+        "S": 1024,
+        "closed_wall_s_median": 0.020662893000917393,
+        "closed_us_per_prob": 20.17860644620839,
+        "lp_n_measured": 1024,
+        "lp_wall_s_measured_full": 28.658201141999598,
+        "lp_equiv_full_wall_s": 28.658201141999598,
+        "speedup_vs_serial_lp": 1386.9404028142249,
+        "max_abs_obj_err_vs_lp": 1.7364038600067307e-13,
+        "max_abs_q_err_kwh_vs_lp": 8.526512829121202e-14,
+        "timing_basis": "全部 1024 题串行 LP 实跑计时（零外推）"
+      },
+      {
+        "B": 4096,
+        "S": 256,
+        "closed_wall_s_median": 0.019651788999908604,
+        "closed_us_per_prob": 4.7978000488058115,
+        "lp_n_measured": 4096,
+        "lp_wall_s_measured_full": 16.101535327999954,
+        "lp_equiv_full_wall_s": 16.101535327999954,
+        "speedup_vs_serial_lp": 819.3419605754386,
+        "max_abs_obj_err_vs_lp": 1.305622276959184e-13,
+        "max_abs_q_err_kwh_vs_lp": 5.684341886080802e-14,
+        "timing_basis": "全部 4096 题串行 LP 实跑计时（零外推）"
+      }
+    ],
+    "shared_portfolio": [
+      {
+        "B": 64,
+        "S": 256,
+        "closed_wall_s_median": 8.868700024322607e-05,
+        "closed_us_per_prob": 1.3857343788004073,
+        "lp_n_measured": 64,
+        "lp_wall_s_measured": 0.2508073150002019,
+        "lp_equiv_full_wall_s": 0.2508073150002019,
+        "speedup_vs_serial_lp": 2828.005393263469,
+        "max_abs_obj_err_vs_lp": 9.50350909079134e-14,
+        "max_abs_q_err_kwh_vs_lp": 5.684341886080802e-14,
+        "timing_basis": "全部 64 题串行 LP 实跑计时（零外推）"
+      },
+      {
+        "B": 256,
+        "S": 256,
+        "closed_wall_s_median": 0.00010853799903998151,
+        "closed_us_per_prob": 0.4239765587499278,
+        "lp_n_measured": 256,
+        "lp_wall_s_measured": 1.0022686020001856,
+        "lp_equiv_full_wall_s": 1.0022686020001856,
+        "speedup_vs_serial_lp": 9234.264597332274,
+        "max_abs_obj_err_vs_lp": 9.293939242309801e-14,
+        "max_abs_q_err_kwh_vs_lp": 5.684341886080802e-14,
+        "timing_basis": "全部 256 题串行 LP 实跑计时（零外推）"
+      },
+      {
+        "B": 1024,
+        "S": 256,
+        "closed_wall_s_median": 0.0001809959994716337,
+        "closed_us_per_prob": 0.17675390573401728,
+        "lp_n_measured": 1024,
+        "lp_wall_s_measured": 3.995946064000236,
+        "lp_equiv_full_wall_s": 3.995946064000236,
+        "speedup_vs_serial_lp": 22077.538043190256,
+        "max_abs_obj_err_vs_lp": 2.9398705692074145e-13,
+        "max_abs_q_err_kwh_vs_lp": 1.7053025658242404e-13,
+        "timing_basis": "全部 1024 题串行 LP 实跑计时（零外推）"
+      },
+      {
+        "B": 1024,
+        "S": 1024,
+        "closed_wall_s_median": 0.00018712600103754085,
+        "closed_us_per_prob": 0.18274023538822348,
+        "lp_n_measured": 1024,
+        "lp_wall_s_measured": 29.324784565998925,
+        "lp_equiv_full_wall_s": 29.324784565998925,
+        "speedup_vs_serial_lp": 156711.43723162153,
+        "max_abs_obj_err_vs_lp": 1.0328362968978833e-13,
+        "max_abs_q_err_kwh_vs_lp": 1.1368683772161603e-13,
+        "timing_basis": "全部 1024 题串行 LP 实跑计时（零外推）"
+      },
+      {
+        "B": 16384,
+        "S": 256,
+        "closed_wall_s_median": 0.0021424149999802466,
+        "closed_us_per_prob": 0.1307626342761381,
+        "lp_n_measured": 256,
+        "lp_wall_s_measured": 1.0073099119999824,
+        "lp_equiv_full_wall_s": 64.46783436799888,
+        "speedup_vs_serial_lp": 30091.198189236577,
+        "max_abs_obj_err_vs_lp": 1.1457501614131615e-13,
+        "max_abs_q_err_kwh_vs_lp": 5.684341886080802e-14,
+        "timing_basis": "实跑 256 题 LP 串行墙钟 1.007s 得单题均时，按 B=16384 线性外推等效全量 LP 墙钟"
+      },
+      {
+        "B": 16384,
+        "S": 1024,
+        "closed_wall_s_median": 0.0021748210001533153,
+        "closed_us_per_prob": 0.13274053956013887,
+        "lp_n_measured": 256,
+        "lp_wall_s_measured": 7.379569880999043,
+        "lp_equiv_full_wall_s": 472.29247238393873,
+        "speedup_vs_serial_lp": 217163.83663328807,
+        "max_abs_obj_err_vs_lp": 1.8562928971732617e-13,
+        "max_abs_q_err_kwh_vs_lp": 1.1368683772161603e-13,
+        "timing_basis": "实跑 256 题 LP 串行墙钟 7.380s 得单题均时，按 B=16384 线性外推等效全量 LP 墙钟"
+      },
+      {
+        "B": 65536,
+        "S": 1024,
+        "closed_wall_s_median": 0.00993689499955508,
+        "closed_us_per_prob": 0.15162498473442199,
+        "lp_n_measured": 256,
+        "lp_wall_s_measured": 7.066593826000826,
+        "lp_equiv_full_wall_s": 1809.0480194562115,
+        "speedup_vs_serial_lp": 182053.65152164845,
+        "max_abs_obj_err_vs_lp": 1.1546319456101628e-13,
+        "max_abs_q_err_kwh_vs_lp": 1.1368683772161603e-13,
+        "timing_basis": "实跑 256 题 LP 串行墙钟 7.067s 得单题均时，按 B=65536 线性外推等效全量 LP 墙钟"
+      },
+      {
+        "B": 262144,
+        "S": 256,
+        "closed_wall_s_median": 0.06476174700037518,
+        "closed_us_per_prob": 0.24704645919942925,
+        "lp_n_measured": 256,
+        "lp_wall_s_measured": 1.0093311370001175,
+        "lp_equiv_full_wall_s": 1033.5550842881203,
+        "speedup_vs_serial_lp": 15959.345325908713,
+        "max_abs_obj_err_vs_lp": 9.378233684980567e-14,
+        "max_abs_q_err_kwh_vs_lp": 5.684341886080802e-14,
+        "timing_basis": "实跑 256 题 LP 串行墙钟 1.009s 得单题均时，按 B=262144 线性外推等效全量 LP 墙钟"
+      }
+    ]
+  },
+  "total_wall_s": 105.29225126799975
+}

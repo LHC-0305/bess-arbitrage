@@ -1,0 +1,771 @@
+{
+  "is_smoke_run": false,
+  "generated_note_cn": "MFR-Econ v2 独立盲测与全知 LP/自适应标定冻结结果（两档检查点顺序汇总，与脚本公式一致）；模型指标以实际运行为准。",
+  "mfr_econ_blind": {
+    "seed_start": 960000,
+    "seed_end": 960047,
+    "n_paths": 48,
+    "days_per_path": 28,
+    "is_smoke_run": false,
+    "data_note_cn": "合成现货价格过程（演示/合成实验数据，非真实市场结算记录）。",
+    "by_vol": {
+      "8x": {
+        "safe": {
+          "cross_path_mean_daily_yuan": 848.572250302434,
+          "mean_of_path_min_daily_yuan": 499.7681739536535,
+          "pooled_min_daily_yuan": -220.60464197235046,
+          "pooled_b5_mean_yuan": 512.9042522988328,
+          "pooled_loss_day_ratio_pct": 0.2976190476190476,
+          "mean_da_charge_shortfall_kwh": 1854.3310432690698,
+          "mean_intervened_hours_per_28d": 0.0,
+          "mean_limit_charge_hours_per_28d": 0.0,
+          "mean_pre_discharge_hours_per_28d": 0.0
+        },
+        "mfr_v1": {
+          "cross_path_mean_daily_yuan": 848.0019349071596,
+          "mean_of_path_min_daily_yuan": 527.1441835224682,
+          "pooled_min_daily_yuan": -47.74290670760365,
+          "pooled_b5_mean_yuan": 540.2332701381148,
+          "pooled_loss_day_ratio_pct": 0.2232142857142857,
+          "mean_da_charge_shortfall_kwh": 1532.0312975160625,
+          "mean_intervened_hours_per_28d": 12.5,
+          "mean_limit_charge_hours_per_28d": 0.0,
+          "mean_pre_discharge_hours_per_28d": 0.0
+        },
+        "mfr_econ_v2": {
+          "cross_path_mean_daily_yuan": 841.773379025835,
+          "mean_of_path_min_daily_yuan": 680.0516192051938,
+          "pooled_min_daily_yuan": -34.56880639404011,
+          "pooled_b5_mean_yuan": 696.9838049424665,
+          "pooled_loss_day_ratio_pct": 0.0744047619047619,
+          "mean_da_charge_shortfall_kwh": 707.6123435621557,
+          "mean_intervened_hours_per_28d": 93.20833333333333,
+          "mean_limit_charge_hours_per_28d": 69.54166666666667,
+          "mean_pre_discharge_hours_per_28d": 23.666666666666668
+        },
+        "paired_econ_v2_vs_safe": {
+          "mean_daily_diff_yuan": -6.79887127659904,
+          "mean_daily_diff_ci95": [
+            -12.924803157867396,
+            -0.7498457786353387
+          ],
+          "mean_min_day_diff_yuan": 180.28344525154034,
+          "mean_min_day_diff_ci95": [
+            125.53845716171936,
+            244.94041319289778
+          ],
+          "paths_shortfall_lower_than_v1_count": 48,
+          "path_p5_improved_share_pct": 95.83333333333334
+        },
+        "paired_econ_v2_vs_v1_mean_daily_diff_yuan": -6.228555881324735,
+        "paired_econ_v2_vs_v1_mean_daily_diff_ci95": [
+          -11.680973181134148,
+          -0.8877398566887575
+        ]
+      },
+      "12x": {
+        "safe": {
+          "cross_path_mean_daily_yuan": 915.8997315078295,
+          "mean_of_path_min_daily_yuan": 94.09418653696592,
+          "pooled_min_daily_yuan": -3143.5011138096434,
+          "pooled_b5_mean_yuan": 109.23946337320761,
+          "pooled_loss_day_ratio_pct": 1.3392857142857142,
+          "mean_da_charge_shortfall_kwh": 2814.267719241194,
+          "mean_intervened_hours_per_28d": 0.0,
+          "mean_limit_charge_hours_per_28d": 0.0,
+          "mean_pre_discharge_hours_per_28d": 0.0
+        },
+        "mfr_v1": {
+          "cross_path_mean_daily_yuan": 908.6847774798538,
+          "mean_of_path_min_daily_yuan": 168.69951324641343,
+          "pooled_min_daily_yuan": -3143.5011138096434,
+          "pooled_b5_mean_yuan": 190.72176288850125,
+          "pooled_loss_day_ratio_pct": 1.1160714285714286,
+          "mean_da_charge_shortfall_kwh": 2424.440070842687,
+          "mean_intervened_hours_per_28d": 13.541666666666666,
+          "mean_limit_charge_hours_per_28d": 0.0,
+          "mean_pre_discharge_hours_per_28d": 0.0
+        },
+        "mfr_econ_v2": {
+          "cross_path_mean_daily_yuan": 871.9026823154181,
+          "mean_of_path_min_daily_yuan": 592.1874431628293,
+          "pooled_min_daily_yuan": -356.8509863921391,
+          "pooled_b5_mean_yuan": 615.3589299380833,
+          "pooled_loss_day_ratio_pct": 0.0744047619047619,
+          "mean_da_charge_shortfall_kwh": 1163.3189844625288,
+          "mean_intervened_hours_per_28d": 110.0,
+          "mean_limit_charge_hours_per_28d": 80.79166666666667,
+          "mean_pre_discharge_hours_per_28d": 29.208333333333332
+        },
+        "paired_econ_v2_vs_safe": {
+          "mean_daily_diff_yuan": -43.99704919241143,
+          "mean_daily_diff_ci95": [
+            -63.128376479417334,
+            -24.71368350503168
+          ],
+          "mean_min_day_diff_yuan": 498.09325662586326,
+          "mean_min_day_diff_ci95": [
+            343.8722185940146,
+            681.8358737779625
+          ],
+          "paths_shortfall_lower_than_v1_count": 48,
+          "path_p5_improved_share_pct": 97.91666666666666
+        },
+        "paired_econ_v2_vs_v1_mean_daily_diff_yuan": -36.782095164435596,
+        "paired_econ_v2_vs_v1_mean_daily_diff_ci95": [
+          -53.06777595894803,
+          -20.065972501795866
+        ]
+      }
+    },
+    "non_anticipation": {
+      "all_exact_zero": true,
+      "max_abs_diff_kwh": 0.0
+    },
+    "clean_wall_clock_per_path": {
+      "mfr_v1_s": 1.4059476890000155,
+      "mfr_econ_v2_s": 1.584224638999956
+    }
+  },
+  "demand_oracle": {
+    "is_smoke_run": false,
+    "billing_note_cn": "负荷与电度电价为演示数据；需量电价 42 元/(kW·月) 为演示参数，默认未享受 526 九折（与需求盾冻结表口径一致）。",
+    "by_preset": {
+      "continuous_24h": {
+        "unmanaged_peak_kw": 1220.0,
+        "unmanaged_savings_yuan": 137.65020654542604,
+        "lock_aware_savings_yuan": 10714.818561744702,
+        "lock_aware_peak_kw": 930.0,
+        "lock_aware_bill_yuan": 431379.78143825533,
+        "oracle_eco_savings_yuan": 23337.860385987326,
+        "oracle_eco_bill_yuan": 418756.7396140127,
+        "oracle_eco_peak_kw": 934.6861236318437,
+        "optimality_gap_bill_yuan": 12623.041824242624,
+        "optimality_gap_savings_ratio_pct": 54.0882566587888,
+        "causal_to_oracle_savings_capture_pct": 45.9117433412112,
+        "physical_min_peak_kw": 870.9977827069815,
+        "physical_min_peak_basic_charge_yuan": 36581.906873693224,
+        "default_target_cap_kw": 855.6,
+        "is_default_target_physically_reachable": false,
+        "unreachable_target_gap_below_floor_kw": 15.397782706981502,
+        "margin_above_physical_floor_kw": -15.397782706981502,
+        "walkforward": {
+          "walkforward_total_bill_yuan": 431437.54847825534,
+          "walkforward_basic_charge_yuan": 39060.0,
+          "walkforward_energy_cost_yuan": 392377.54847825534,
+          "walkforward_peak_max_demand_kw": 930.0,
+          "walkforward_savings_vs_no_bess_yuan": 10657.051521744695,
+          "walkforward_bill_identity_residual_yuan": 0.0,
+          "fixed_ratio_savings_vs_no_bess_yuan": 10714.818561744702,
+          "fixed_ratio_peak_max_demand_kw": 930.0,
+          "fixed_ratio_total_bill_yuan": 431379.78143825533,
+          "no_bess_total_bill_yuan": 442094.60000000003,
+          "wf_advantage_vs_fixed_savings_yuan": -57.76704000000609,
+          "ratios_used": [
+            0.9,
+            0.95
+          ],
+          "block_count": 9,
+          "blocks": [
+            {
+              "block_start_idx": 0,
+              "block_end_idx": 168,
+              "target_cap_kw": 837.0,
+              "ratio": 0.9,
+              "phase": "warmup_fixed_initial"
+            },
+            {
+              "block_start_idx": 168,
+              "block_end_idx": 240,
+              "target_cap_kw": 883.5,
+              "ratio": 0.95,
+              "hist_ref_peak_kw": 930.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2242.4886804355483,
+                "0.8500": 2242.4886804355483,
+                "0.9000": 2282.4174804355425,
+                "0.9500": 2420.2000804355484
+              }
+            },
+            {
+              "block_start_idx": 240,
+              "block_end_idx": 312,
+              "target_cap_kw": 883.5,
+              "ratio": 0.95,
+              "hist_ref_peak_kw": 930.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2242.488680435563,
+                "0.8500": 2242.488680435563,
+                "0.9000": 2282.417480435557,
+                "0.9500": 2420.2000804355484
+              }
+            },
+            {
+              "block_start_idx": 312,
+              "block_end_idx": 384,
+              "target_cap_kw": 883.5,
+              "ratio": 0.95,
+              "hist_ref_peak_kw": 930.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 1960.8899402173702,
+                "0.8500": 2095.9851402173226,
+                "0.9000": 2276.2323402173206,
+                "0.9500": 2421.130080436051
+              }
+            },
+            {
+              "block_start_idx": 384,
+              "block_end_idx": 456,
+              "target_cap_kw": 883.5,
+              "ratio": 0.95,
+              "hist_ref_peak_kw": 930.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2242.4886804355483,
+                "0.8500": 2242.4886804355483,
+                "0.9000": 2282.417480435557,
+                "0.9500": 2420.2000804355484
+              }
+            },
+            {
+              "block_start_idx": 456,
+              "block_end_idx": 528,
+              "target_cap_kw": 883.5,
+              "ratio": 0.95,
+              "hist_ref_peak_kw": 930.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 1812.877599999163,
+                "0.8500": 1949.4815999991406,
+                "0.9000": 2270.0471999989095,
+                "0.9500": 2422.0600804360583
+              }
+            },
+            {
+              "block_start_idx": 528,
+              "block_end_idx": 600,
+              "target_cap_kw": 883.5,
+              "ratio": 0.95,
+              "hist_ref_peak_kw": 930.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2242.4886804355483,
+                "0.8500": 2242.4886804355483,
+                "0.9000": 2282.4174804355425,
+                "0.9500": 2420.2000804355484
+              }
+            },
+            {
+              "block_start_idx": 600,
+              "block_end_idx": 672,
+              "target_cap_kw": 883.5,
+              "ratio": 0.95,
+              "hist_ref_peak_kw": 930.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2242.4886804355483,
+                "0.8500": 2242.4886804355483,
+                "0.9000": 2282.4174804353243,
+                "0.9500": 2420.2000804355484
+              }
+            },
+            {
+              "block_start_idx": 672,
+              "block_end_idx": 720,
+              "target_cap_kw": 883.5,
+              "ratio": 0.95,
+              "hist_ref_peak_kw": 930.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2242.4886804355483,
+                "0.8500": 2242.4886804355483,
+                "0.9000": 2282.4174804355425,
+                "0.9500": 2420.2000804355484
+              }
+            }
+          ],
+          "calib_config": {
+            "candidates": [
+              0.8,
+              0.85,
+              0.9,
+              0.95
+            ],
+            "default_ratio": 0.9,
+            "warmup_days": 7.0,
+            "step_days": 3.0,
+            "lookback_days": 7.0
+          }
+        },
+        "oracle_eco_meta": {
+          "objective_mode": "total_bill",
+          "peak_max_demand_kw": 934.6861236318437,
+          "energy_cost_yuan": 379499.9224214753,
+          "basic_charge_yuan": 39256.81719253743,
+          "total_bill_yuan": 418756.7396140127,
+          "bill_identity_residual_yuan": 0.0,
+          "max_soc_violation_kwh": 0.0,
+          "max_simultaneous_cd_kwh": 0.0,
+          "peak_no_bess_kw": 930.0,
+          "no_bess_total_bill_yuan": 442094.60000000003,
+          "total_savings_vs_no_bess_yuan": 23337.860385987326,
+          "peak_reduction_vs_no_bess_kw": -4.686123631843657,
+          "demand_price_applied_yuan_per_kw": 42.0,
+          "demand_discount_526_applied": false,
+          "kwh_per_kva": 478.864,
+          "lp_solver_success": true,
+          "lp_iterations": 1000
+        },
+        "oracle_minp_meta": {
+          "objective_mode": "min_peak",
+          "peak_max_demand_kw": 870.9977827069815,
+          "energy_cost_yuan": 401178.0753423129,
+          "basic_charge_yuan": 36581.906873693224,
+          "total_bill_yuan": 437759.98221600614,
+          "bill_identity_residual_yuan": 0.0,
+          "max_soc_violation_kwh": 0.0,
+          "max_simultaneous_cd_kwh": 0.0,
+          "peak_no_bess_kw": 930.0,
+          "no_bess_total_bill_yuan": 442094.60000000003,
+          "total_savings_vs_no_bess_yuan": 4334.61778399389,
+          "peak_reduction_vs_no_bess_kw": 59.002217293018475,
+          "demand_price_applied_yuan_per_kw": 42.0,
+          "demand_discount_526_applied": false,
+          "kwh_per_kva": 478.864,
+          "lp_solver_success": true,
+          "lp_iterations": 514
+        },
+        "data_source_note_cn": "负荷与分时电度价格为演示数据；需量电价与容量电价为演示参数；全知 LP 仅为理想信息参考上界，不作为可实盘收益承诺。"
+      },
+      "daytime_factory": {
+        "unmanaged_peak_kw": 880.0,
+        "unmanaged_savings_yuan": 12922.343075568991,
+        "lock_aware_savings_yuan": 14823.847075568745,
+        "lock_aware_peak_kw": 809.6000000000058,
+        "lock_aware_bill_yuan": 215416.75292443126,
+        "oracle_eco_savings_yuan": 26090.343395265576,
+        "oracle_eco_bill_yuan": 204150.25660473443,
+        "oracle_eco_peak_kw": 844.4329896907439,
+        "optimality_gap_bill_yuan": 11266.496319696831,
+        "optimality_gap_savings_ratio_pct": 43.18262948482801,
+        "causal_to_oracle_savings_capture_pct": 56.81737051517199,
+        "physical_min_peak_kw": 720.1293925165664,
+        "physical_min_peak_basic_charge_yuan": 30245.43448569579,
+        "default_target_cap_kw": 809.6,
+        "is_default_target_physically_reachable": true,
+        "unreachable_target_gap_below_floor_kw": 0.0,
+        "margin_above_physical_floor_kw": 89.47060748343358,
+        "walkforward": {
+          "walkforward_total_bill_yuan": 217381.04958094092,
+          "walkforward_basic_charge_yuan": 36960.0,
+          "walkforward_energy_cost_yuan": 180421.04958094092,
+          "walkforward_peak_max_demand_kw": 880.0,
+          "walkforward_savings_vs_no_bess_yuan": 12859.550419059087,
+          "walkforward_bill_identity_residual_yuan": 0.0,
+          "fixed_ratio_savings_vs_no_bess_yuan": 14823.847075568745,
+          "fixed_ratio_peak_max_demand_kw": 809.6000000000058,
+          "fixed_ratio_total_bill_yuan": 215416.75292443126,
+          "no_bess_total_bill_yuan": 230240.6,
+          "wf_advantage_vs_fixed_savings_yuan": -1964.2966565096576,
+          "ratios_used": [
+            0.9,
+            0.95
+          ],
+          "block_count": 9,
+          "blocks": [
+            {
+              "block_start_idx": 0,
+              "block_end_idx": 168,
+              "target_cap_kw": 792.0,
+              "ratio": 0.9,
+              "phase": "warmup_fixed_initial"
+            },
+            {
+              "block_start_idx": 168,
+              "block_end_idx": 240,
+              "target_cap_kw": 836.0,
+              "ratio": 0.95,
+              "hist_ref_peak_kw": 880.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2986.104990154956,
+                "0.8500": 2956.548964037531,
+                "0.9000": 2962.498942273014,
+                "0.9500": 4754.89159878291
+              }
+            },
+            {
+              "block_start_idx": 240,
+              "block_end_idx": 312,
+              "target_cap_kw": 836.0,
+              "ratio": 0.95,
+              "hist_ref_peak_kw": 880.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2986.104990154956,
+                "0.8500": 2956.5489640375454,
+                "0.9000": 2962.498942273014,
+                "0.9500": 4754.89159878291
+              }
+            },
+            {
+              "block_start_idx": 312,
+              "block_end_idx": 384,
+              "target_cap_kw": 836.0,
+              "ratio": 0.95,
+              "hist_ref_peak_kw": 880.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2986.104990154956,
+                "0.8500": 2956.548964037531,
+                "0.9000": 2962.498942273014,
+                "0.9500": 4754.891598782895
+              }
+            },
+            {
+              "block_start_idx": 384,
+              "block_end_idx": 456,
+              "target_cap_kw": 836.0,
+              "ratio": 0.95,
+              "hist_ref_peak_kw": 880.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2986.104990154956,
+                "0.8500": 2956.548964037531,
+                "0.9000": 2962.498942273014,
+                "0.9500": 4754.89159878291
+              }
+            },
+            {
+              "block_start_idx": 456,
+              "block_end_idx": 528,
+              "target_cap_kw": 836.0,
+              "ratio": 0.95,
+              "hist_ref_peak_kw": 880.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2986.104990154883,
+                "0.8500": 2956.548964037531,
+                "0.9000": 2962.498942273014,
+                "0.9500": 4754.89159878291
+              }
+            },
+            {
+              "block_start_idx": 528,
+              "block_end_idx": 600,
+              "target_cap_kw": 836.0,
+              "ratio": 0.95,
+              "hist_ref_peak_kw": 880.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2986.104990154956,
+                "0.8500": 2956.548964037531,
+                "0.9000": 2962.498942273014,
+                "0.9500": 4754.89159878291
+              }
+            },
+            {
+              "block_start_idx": 600,
+              "block_end_idx": 672,
+              "target_cap_kw": 836.0,
+              "ratio": 0.95,
+              "hist_ref_peak_kw": 880.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2986.104990154956,
+                "0.8500": 2956.548964037531,
+                "0.9000": 2962.498942273014,
+                "0.9500": 4754.89159878291
+              }
+            },
+            {
+              "block_start_idx": 672,
+              "block_end_idx": 720,
+              "target_cap_kw": 836.0,
+              "ratio": 0.95,
+              "hist_ref_peak_kw": 880.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2986.104990154956,
+                "0.8500": 2956.548964037531,
+                "0.9000": 2962.498942273014,
+                "0.9500": 4754.89159878291
+              }
+            }
+          ],
+          "calib_config": {
+            "candidates": [
+              0.8,
+              0.85,
+              0.9,
+              0.95
+            ],
+            "default_ratio": 0.9,
+            "warmup_days": 7.0,
+            "step_days": 3.0,
+            "lookback_days": 7.0
+          }
+        },
+        "oracle_eco_meta": {
+          "objective_mode": "total_bill",
+          "peak_max_demand_kw": 844.4329896907439,
+          "energy_cost_yuan": 168684.0710377232,
+          "basic_charge_yuan": 35466.18556701124,
+          "total_bill_yuan": 204150.25660473443,
+          "bill_identity_residual_yuan": 0.0,
+          "max_soc_violation_kwh": 0.0,
+          "max_simultaneous_cd_kwh": 0.0,
+          "peak_no_bess_kw": 880.0,
+          "no_bess_total_bill_yuan": 230240.6,
+          "total_savings_vs_no_bess_yuan": 26090.343395265576,
+          "peak_reduction_vs_no_bess_kw": 35.56701030925615,
+          "demand_price_applied_yuan_per_kw": 42.0,
+          "demand_discount_526_applied": false,
+          "kwh_per_kva": 210.272,
+          "lp_solver_success": true,
+          "lp_iterations": 825
+        },
+        "oracle_minp_meta": {
+          "objective_mode": "min_peak",
+          "peak_max_demand_kw": 720.1293925165664,
+          "energy_cost_yuan": 192098.0773851989,
+          "basic_charge_yuan": 30245.43448569579,
+          "total_bill_yuan": 222343.5118708947,
+          "bill_identity_residual_yuan": 0.0,
+          "max_soc_violation_kwh": 0.0,
+          "max_simultaneous_cd_kwh": 0.0,
+          "peak_no_bess_kw": 880.0,
+          "no_bess_total_bill_yuan": 230240.6,
+          "total_savings_vs_no_bess_yuan": 7897.088129105308,
+          "peak_reduction_vs_no_bess_kw": 159.87060748343356,
+          "demand_price_applied_yuan_per_kw": 42.0,
+          "demand_discount_526_applied": false,
+          "kwh_per_kva": 210.272,
+          "lp_solver_success": true,
+          "lp_iterations": 370
+        },
+        "data_source_note_cn": "负荷与分时电度价格为演示数据；需量电价与容量电价为演示参数；全知 LP 仅为理想信息参考上界，不作为可实盘收益承诺。"
+      },
+      "commercial_evening": {
+        "unmanaged_peak_kw": 980.0,
+        "unmanaged_savings_yuan": 12317.650206545368,
+        "lock_aware_savings_yuan": 12317.650206545368,
+        "lock_aware_peak_kw": 980.0,
+        "lock_aware_bill_yuan": 341280.74979345466,
+        "oracle_eco_savings_yuan": 29771.82463942445,
+        "oracle_eco_bill_yuan": 323826.5753605756,
+        "oracle_eco_peak_kw": 860.0000000019209,
+        "optimality_gap_bill_yuan": 17454.17443287908,
+        "optimality_gap_savings_ratio_pct": 58.62648542463169,
+        "causal_to_oracle_savings_capture_pct": 41.37351457536831,
+        "physical_min_peak_kw": 783.2555797399255,
+        "physical_min_peak_basic_charge_yuan": 32896.73434907687,
+        "default_target_cap_kw": 901.6,
+        "is_default_target_physically_reachable": true,
+        "unreachable_target_gap_below_floor_kw": 0.0,
+        "margin_above_physical_floor_kw": 118.34442026007457,
+        "walkforward": {
+          "walkforward_total_bill_yuan": 341280.74979345466,
+          "walkforward_basic_charge_yuan": 41160.0,
+          "walkforward_energy_cost_yuan": 300120.74979345466,
+          "walkforward_peak_max_demand_kw": 980.0,
+          "walkforward_savings_vs_no_bess_yuan": 12317.650206545368,
+          "walkforward_bill_identity_residual_yuan": 0.0,
+          "fixed_ratio_savings_vs_no_bess_yuan": 12317.650206545368,
+          "fixed_ratio_peak_max_demand_kw": 980.0,
+          "fixed_ratio_total_bill_yuan": 341280.74979345466,
+          "no_bess_total_bill_yuan": 353598.4,
+          "wf_advantage_vs_fixed_savings_yuan": 0.0,
+          "ratios_used": [
+            0.8,
+            0.85,
+            0.9
+          ],
+          "block_count": 9,
+          "blocks": [
+            {
+              "block_start_idx": 0,
+              "block_end_idx": 168,
+              "target_cap_kw": 882.0,
+              "ratio": 0.9,
+              "phase": "warmup_fixed_initial"
+            },
+            {
+              "block_start_idx": 168,
+              "block_end_idx": 240,
+              "target_cap_kw": 784.0,
+              "ratio": 0.8,
+              "hist_ref_peak_kw": 980.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2874.1183815270197,
+                "0.8500": 2874.1183815270197,
+                "0.9000": 2874.1183815270197,
+                "0.9500": 2874.1183815270197
+              }
+            },
+            {
+              "block_start_idx": 240,
+              "block_end_idx": 312,
+              "target_cap_kw": 784.0,
+              "ratio": 0.8,
+              "hist_ref_peak_kw": 980.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2874.1183815270197,
+                "0.8500": 2874.1183815270197,
+                "0.9000": 2874.1183815270197,
+                "0.9500": 2874.1183815270197
+              }
+            },
+            {
+              "block_start_idx": 312,
+              "block_end_idx": 384,
+              "target_cap_kw": 833.0,
+              "ratio": 0.85,
+              "hist_ref_peak_kw": 980.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2864.5583815270074,
+                "0.8500": 2874.1183815270197,
+                "0.9000": 2874.1183815270197,
+                "0.9500": 2874.1183815270197
+              }
+            },
+            {
+              "block_start_idx": 384,
+              "block_end_idx": 456,
+              "target_cap_kw": 784.0,
+              "ratio": 0.8,
+              "hist_ref_peak_kw": 980.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2874.1183815270197,
+                "0.8500": 2874.1183815270197,
+                "0.9000": 2874.1183815270197,
+                "0.9500": 2874.1183815270197
+              }
+            },
+            {
+              "block_start_idx": 456,
+              "block_end_idx": 528,
+              "target_cap_kw": 833.0,
+              "ratio": 0.85,
+              "hist_ref_peak_kw": 980.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2864.5583815270074,
+                "0.8500": 2874.118381527005,
+                "0.9000": 2874.118381527005,
+                "0.9500": 2874.118381527005
+              }
+            },
+            {
+              "block_start_idx": 528,
+              "block_end_idx": 600,
+              "target_cap_kw": 784.0,
+              "ratio": 0.8,
+              "hist_ref_peak_kw": 980.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2874.1183815270197,
+                "0.8500": 2874.1183815270197,
+                "0.9000": 2874.1183815270197,
+                "0.9500": 2874.1183815270197
+              }
+            },
+            {
+              "block_start_idx": 600,
+              "block_end_idx": 672,
+              "target_cap_kw": 784.0,
+              "ratio": 0.8,
+              "hist_ref_peak_kw": 980.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2874.118381527005,
+                "0.8500": 2874.118381527005,
+                "0.9000": 2874.118381527005,
+                "0.9500": 2874.118381527005
+              }
+            },
+            {
+              "block_start_idx": 672,
+              "block_end_idx": 720,
+              "target_cap_kw": 784.0,
+              "ratio": 0.8,
+              "hist_ref_peak_kw": 980.0,
+              "phase": "walkforward_selected",
+              "history_savings_by_ratio": {
+                "0.8000": 2874.1183815270197,
+                "0.8500": 2874.1183815270197,
+                "0.9000": 2874.1183815270197,
+                "0.9500": 2874.1183815270197
+              }
+            }
+          ],
+          "calib_config": {
+            "candidates": [
+              0.8,
+              0.85,
+              0.9,
+              0.95
+            ],
+            "default_ratio": 0.9,
+            "warmup_days": 7.0,
+            "step_days": 3.0,
+            "lookback_days": 7.0
+          }
+        },
+        "oracle_eco_meta": {
+          "objective_mode": "total_bill",
+          "peak_max_demand_kw": 860.0000000019209,
+          "energy_cost_yuan": 287706.5753604949,
+          "basic_charge_yuan": 36120.000000080676,
+          "total_bill_yuan": 323826.5753605756,
+          "bill_identity_residual_yuan": 0.0,
+          "max_soc_violation_kwh": 0.0,
+          "max_simultaneous_cd_kwh": 0.0,
+          "peak_no_bess_kw": 980.0,
+          "no_bess_total_bill_yuan": 353598.4,
+          "total_savings_vs_no_bess_yuan": 29771.82463942445,
+          "peak_reduction_vs_no_bess_kw": 119.99999999807915,
+          "demand_price_applied_yuan_per_kw": 42.0,
+          "demand_discount_526_applied": false,
+          "kwh_per_kva": 311.104,
+          "lp_solver_success": true,
+          "lp_iterations": 893
+        },
+        "oracle_minp_meta": {
+          "objective_mode": "min_peak",
+          "peak_max_demand_kw": 783.2555797399255,
+          "energy_cost_yuan": 299490.63915652654,
+          "basic_charge_yuan": 32896.73434907687,
+          "total_bill_yuan": 332387.3735056034,
+          "bill_identity_residual_yuan": 0.0,
+          "max_soc_violation_kwh": 0.0,
+          "max_simultaneous_cd_kwh": 0.0,
+          "peak_no_bess_kw": 980.0,
+          "no_bess_total_bill_yuan": 353598.4,
+          "total_savings_vs_no_bess_yuan": 21211.026494396618,
+          "peak_reduction_vs_no_bess_kw": 196.74442026007455,
+          "demand_price_applied_yuan_per_kw": 42.0,
+          "demand_discount_526_applied": false,
+          "kwh_per_kva": 311.104,
+          "lp_solver_success": true,
+          "lp_iterations": 423
+        },
+        "data_source_note_cn": "负荷与分时电度价格为演示数据；需量电价与容量电价为演示参数；全知 LP 仅为理想信息参考上界，不作为可实盘收益承诺。"
+      }
+    },
+    "walkforward_non_anticipation": {
+      "cut_step": 240.0,
+      "max_delta_cap_kw": 0.0,
+      "max_delta_c_kw": 0.0,
+      "max_delta_d_kw": 0.0,
+      "max_abs_diff": 0.0
+    }
+  }
+}

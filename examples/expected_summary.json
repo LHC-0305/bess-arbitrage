@@ -1,0 +1,66 @@
+{
+  "demo_two_charge_two_discharge.json": {
+    "capex_total_yuan": 1050000.0,
+    "irr": 0.2890350537,
+    "npv_yuan": 1119051.050013,
+    "static_payback_years": 3.1003326322,
+    "first_year_gross_arbitrage_yuan": 362072.806967,
+    "first_year_equivalent_cycles": 584.0
+  },
+  "demo_cross_midnight.json": {
+    "capex_total_yuan": 850000.0,
+    "irr": 0.1576290193,
+    "npv_yuan": 357290.894259,
+    "static_payback_years": 5.1020978726,
+    "first_year_gross_arbitrage_yuan": 186888.336746,
+    "first_year_equivalent_cycles": 292.0
+  },
+  "demo_weekday_weekend.json": {
+    "capex_total_yuan": 850000.0,
+    "irr": 0.2246719049,
+    "npv_yuan": 702221.654615,
+    "static_payback_years": 3.9510081136,
+    "first_year_gross_arbitrage_yuan": 231128.679314,
+    "first_year_equivalent_cycles": 391.5
+  },
+  "hand_check_case.json": {
+    "capex_total_yuan": 5000.0,
+    "irr": 0.3359,
+    "npv_yuan": 1072.272727,
+    "static_payback_years": 0.7485590239,
+    "first_year_gross_arbitrage_yuan": 6679.5,
+    "first_year_equivalent_cycles": 98.55
+  },
+  "demo_daytime_anti_export_demand.json": {
+    "capex_total_yuan": 850000.0,
+    "irr": 0.2993833441,
+    "npv_yuan": 973232.2303846499,
+    "static_payback_years": 3.0477872895,
+    "first_year_gross_arbitrage_yuan": 315230.5459141412,
+    "first_year_equivalent_cycles": 573.3882958648
+  },
+  "demo_spot_negative_price.json": {
+    "capex_total_yuan": 1000000.0,
+    "irr": 0.4051546314,
+    "npv_yuan": 1731660.5652963025,
+    "static_payback_years": 2.3223859477,
+    "first_year_gross_arbitrage_yuan": 451968.4626165855,
+    "first_year_equivalent_cycles": 584.0
+  },
+  "demo_commercial_export_demand.json": {
+    "capex_total_yuan": 850000.0,
+    "irr": 0.3846105971,
+    "npv_yuan": 1393227.0847627525,
+    "static_payback_years": 2.4544714254,
+    "first_year_gross_arbitrage_yuan": 310133.459919964,
+    "first_year_equivalent_cycles": 562.536657483
+  },
+  "demo_daytime_surplus_export.json": {
+    "capex_total_yuan": 2550000.0,
+    "irr": 0.1573777369,
+    "npv_yuan": 949608.4417210253,
+    "static_payback_years": 4.8492877047,
+    "first_year_gross_arbitrage_yuan": 664567.1589493086,
+    "first_year_equivalent_cycles": 501.4333175638
+  }
+}

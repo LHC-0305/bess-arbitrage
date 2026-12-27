@@ -1,0 +1,110 @@
+"""README 数字一致性、结果图片有效性、运行命令与合规自检测试。"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import pytest
+
+from bess_arbitrage.hand_check import build_hand_check_config
+from bess_arbitrage.readme_tables import compute_auto_tables
+from bess_arbitrage.simulation import simulate_project
+
+ROOT = Path(__file__).resolve().parents[1]
+README_PATH = ROOT / "README.md"
+
+
+def _extract_block(text: str, begin_tag: str, end_tag: str) -> str:
+    start = text.find(begin_tag)
+    end = text.find(end_tag)
+    assert start != -1, f"README 缺少开始标记 {begin_tag}"
+    assert end != -1 and end > start, f"README 缺少或顺序错误的结束标记 {end_tag}"
+    return text[start + len(begin_tag) : end].strip()
+
+
+@pytest.fixture(scope="module")
+def live_auto_tables() -> dict[str, str]:
+    """整个模块只计算一次实时自动表，避免重复跑全量敏感性拖慢测试套件。"""
+    return compute_auto_tables()
+
+
+def test_readme_all_auto_tables_match_live_simulation(live_auto_tables: dict[str, str]) -> None:
+    """README 全部 36 个自动结果区块必须与实时引擎计算逐字符一致（禁止手抄漂移）。"""
+    text = README_PATH.read_text(encoding="utf-8")
+    assert len(live_auto_tables) == 36
+    for tag, expected_md in live_auto_tables.items():
+        actual_md = _extract_block(text, f"<!-- BEGIN:{tag} -->", f"<!-- END:{tag} -->")
+        assert actual_md == expected_md, (
+            f"README 自动表 {tag} 与引擎实际运行输出不一致，"
+            "请运行 python scripts/export_readme_charts.py --update-readme-only 更新"
+        )
+
+
+def test_readme_embedded_images_exist_and_are_valid_png() -> None:
+    """README 引用的所有本地图片必须存在、非空，且是真实 PNG 图像文件。"""
+    text = README_PATH.read_text(encoding="utf-8")
+    img_refs = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", text)
+    assert len(img_refs) >= 4, "README 至少应嵌入 4 张结果图/界面截图，便于读者直观查看结果"
+    for ref in img_refs:
+        if ref.startswith("http://") or ref.startswith("https://"):
+            continue
+        img_path = ROOT / ref
+        assert img_path.is_file(), f"README 引用的图片不存在：{ref}"
+        data = img_path.read_bytes()
+        if img_path.suffix.lower() == ".png":
+            assert data.startswith(b"\x89PNG\r\n\x1a\n"), f"{ref} 不是有效 PNG 文件"
+            assert len(data) > 20_000, f"{ref} 文件过小（{len(data)} B），疑似空白图"
+
+
+def test_readme_has_required_sections_commands_and_disclaimer() -> None:
+    """README 包含方案要求的章节、干净安装运行命令、“演示数据”标注与无密钥/个人信息声明。"""
+    text = README_PATH.read_text(encoding="utf-8")
+    for required in [
+        "pip install -r requirements.txt",
+        "streamlit run app.py",
+        "pytest",
+        "演示数据",
+        "模型指标以实际运行为准",
+        "## 背景",
+        "## 方法",
+        "## 功能",
+        "## 数据来源与边界",
+        "## 运行方式",
+    ]:
+        assert required in text, f"README 缺少必备内容：{required}"
+
+    home_literal = "/" + "home" + "/" + "user" + "/"
+    for forbidden in [home_literal, "sk-", "AKIA", "密码="]:
+        assert forbidden not in text, f"README 包含不应出现的字符串：{forbidden}"
+
+
+def test_hand_check_closed_form_irr_npv_and_payback() -> None:
+    """手算算例（1 年期现金流 [-C0, CF]）的 IRR、NPV、静/动态回收期闭式公式独立复算。"""
+    res = simulate_project(build_hand_check_config("lp"), keep_hourly=False)
+    m = res.metrics
+    r = res.config.financial.discount_rate
+    c0 = m["capex_total_yuan"]
+    cf1 = m["first_year_net_cash_flow_yuan"]
+    assert (c0, cf1) == pytest.approx((5000.0, 6679.5))
+    assert c0 < cf1 / (1.0 + r)
+    assert m["irr"] == pytest.approx(cf1 / c0 - 1.0, abs=1e-12)
+    assert m["static_payback_years"] == pytest.approx(c0 / cf1, abs=1e-12)
+    assert m["discounted_payback_years"] is not None
+    assert m["discounted_payback_years"] == pytest.approx(c0 * (1.0 + r) / cf1, abs=1e-12)
+    assert m["npv_yuan"] == pytest.approx(-c0 + cf1 / (1.0 + r), abs=1e-9)
+
+
+def test_all_markdown_files_free_of_latex_escape_control_chars() -> None:
+    """防止非 raw 字符串写入 LaTeX（如 \\times / \\approx / \\frac）时把控制字符带进 Markdown。"""
+    root = Path(__file__).resolve().parent.parent
+    offenders: list[str] = []
+    for md in root.rglob("*.md"):
+        if any(part in {".git", ".pytest_cache", ".ruff_cache", "outputs"} for part in md.parts):
+            continue
+        text = md.read_text(encoding="utf-8")
+        for lineno, line in enumerate(text.splitlines(keepends=True), 1):
+            for ch in line:
+                if (ord(ch) < 32 and ch not in ("\n", "\r")) or ord(ch) == 127:
+                    offenders.append(f"{md.relative_to(root)}:{lineno} U+{ord(ch):04X}")
+    assert not offenders, "Markdown 存在隐藏控制字符：" + ", ".join(offenders)

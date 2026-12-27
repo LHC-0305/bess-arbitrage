@@ -1,0 +1,79 @@
+{
+  "battery": {
+    "nominal_capacity_kwh": 1000.0,
+    "power_kw": 500.0,
+    "round_trip_efficiency": 0.88,
+    "min_soc": 0.1,
+    "max_soc": 0.9,
+    "initial_soc": 0.1,
+    "annual_degradation_rate": 0.02,
+    "min_soh": 0.0,
+    "cycle_life": 6000,
+    "enable_cycle_life_limit": false
+  },
+  "financial": {
+    "unit_cost_yuan_per_wh": 0.85,
+    "project_years": 12,
+    "additional_capex_yuan": 0.0,
+    "annual_om_rate": 0.015,
+    "om_escalation_rate": 0.0,
+    "tariff_escalation_rate": 0.0,
+    "discount_rate": 0.08,
+    "residual_value_rate": 0.05,
+    "auxiliary_power_kw": 0.0,
+    "revenue_share": 1.0,
+    "wear_cost_yuan_per_kwh": 0.0
+  },
+  "dispatch": {
+    "strategy": "lp",
+    "max_cycles_per_day": 1.0,
+    "min_spread_threshold": 0.0,
+    "charge_labels": [
+      "谷"
+    ],
+    "discharge_labels": [
+      "峰",
+      "尖峰"
+    ],
+    "lookahead_hours": 12,
+    "interval_minutes": 60,
+    "calendar_year": 2025
+  },
+  "tariff_rules": [
+    {
+      "period_type": "谷",
+      "start": "23:00",
+      "end": "07:00",
+      "price": 0.35,
+      "months": "all",
+      "days": "all"
+    },
+    {
+      "period_type": "平",
+      "start": "07:00",
+      "end": "10:00",
+      "price": 0.68,
+      "months": "all",
+      "days": "all"
+    },
+    {
+      "period_type": "峰",
+      "start": "10:00",
+      "end": "15:00",
+      "price": 1.08,
+      "months": "all",
+      "days": "all"
+    },
+    {
+      "period_type": "平",
+      "start": "15:00",
+      "end": "23:00",
+      "price": 0.68,
+      "months": "all",
+      "days": "all"
+    }
+  ],
+  "project_name": "跨午夜谷段 · 一充一放示例（示例）",
+  "tariff_source_note": "教学演示电价（演示数据，非特定地区官方现行电价），跨午夜时段用于边界测试",
+  "tariff_is_official": false
+}

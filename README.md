@@ -4,7 +4,7 @@
 [![CI](https://github.com/LHC-0305/bess-arbitrage/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LHC-0305/bess-arbitrage/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![pytest](https://img.shields.io/badge/pytest-645%20passed-brightgreen)](tests/)
-[![release](https://img.shields.io/badge/release-v0.6.0-blue)](CHANGELOG.md)
+[![release](https://img.shields.io/badge/release-v0.1.0-blue)](CHANGELOG.md)
 
 <!-- BEGIN:QUICK_PITCH_60S -->
 > **⚡ 60 秒导览：最新硬核增量——真实公开电价 × 中长期—日前—实时三层结算 × 最小方差对冲闭式解**
@@ -18,7 +18,7 @@
 > **最新强化（联合投标 MILP）**：新增两阶段随机 MILP 把中长期合约头寸内生纳入 CVaR 寻优——在官方负基差下模型主动拒锁（合约量=0），样本外盲测实现日收益波动 -44.3% 且日均收益不降反微升；议价 92 折消融下联合策略日均收益跃升至 372.56 元/日（详见下方联合投标专章）。\n<!-- END:COOPT_QUICK_NOTE -->
 
 >
-> **一句话定位**：面向工商业储能电站规划、运营与电力交易场景的纯 Python 测算工具——用 **HiGHS 全局线性规划（LP）** 与规则双策略做全年逐时（8760 / 8784 / 15/30 分钟）充放电仿真，支持 **企业负荷曲线、防逆流、余电上网拆分、两部制需量电费协同、容量 × 时长配比寻优**；v0.3.0 在此基础上独立扩展了 **月度电费账单拆解与 14 行现金流对账桥、按需量/按容量计费比选、银行贷款杠杆与企业所得税（三免三减半 + 资本金 IRR / DSCR）、山东/浙江/广东/江苏 4 省官方分时政策比例模板（附原文链接）、雨流循环寿命（ASTM E1049 + Miner 损伤）以及完全离线的单文件交互 HTML 报告**，v0.4.0 进一步突破“纯 kWh 计价”和“自投自用单一视角”，新增 **电池容量 × PCS 功率独立计价二维全 LP 寻优、EMC 合同能源管理三模式双主体现金流与守恒对账、增值税 VAT 留抵滚动抵扣与贷款宽限期（含 12% 附加与不含税折旧）、拉丁超立方（LHS）不确定性传播与复合压力测试（附 SRC/Spearman 与 Sobol 式一阶方差对照）、月度浮动基数 $B_m/C_m$ 与法定节假日深谷最小干预覆盖 + 计划停产负荷日历（带 SHA-256 快照精确重放与 CLI `verify` 原生快照核验）**，v0.5.0 再进一步深入 **电力现货与项目融资核心战场**，新增 **独立储能现货双结算与滚动 MPC（0-1 MILP 硬互斥）、峰谷套利 + 需求响应 DR 多市场收益叠加 MILP 与盈亏平衡补贴二分、DSCR 偿债塑形与最大可贷额度二分（单遍精确结税免迭代）、电芯增容时点×比例全 LP 寻优与报价盈亏平衡闭式解、高斯 Copula 尾部不利共振风险与 CRN 受控实验**，并提供 Streamlit 可视化界面（11 大标签页）、17 子命令 CLI 和可复现核验包（支持 v0.5 快照 SHA-256 精确重放与篡改拦截）；同版本后向兼容深度强化再增 **自适应重调度策略包络引擎（`adaptive_envelope.py`）**——在电价形态剧变（价差压缩、午间光伏深谷加深、峰段平移、尖峰脉冲）下以物理可行保守下界实现自适应重排，同粒度预建矩阵 LP 基线下百万情景重排实测加速比 **`18,269.66×`**，重排灵活性带来 15 年 NPV 均值增益 **`+97.23` 万元**。同版本进一步叠加 **片段重组束搜索精调引擎（`beam_recompose.py`）**——把 28 根精选柱按时间切块后跨块物理拼接并做纯包络严格保底，样本外常规缺口中位数从 `1.22%` 压至 **`0.103%`**、在紧凑 K=28 片段表示下大幅逼近（冻结 N=200 集上低于）全候选池整柱照搬的平均缺口，且数学上恒满足 `0 ≤ V_env ≤ V_beam ≤ V_MILP` 双侧夹逼，在线零求解器调用。
+> **一句话定位**：面向工商业储能电站规划、运营与电力交易场景的纯 Python 测算工具——用 **HiGHS 全局线性规划（LP）** 与规则双策略做全年逐时（8760 / 8784 / 15/30 分钟）充放电仿真，支持 **企业负荷曲线、防逆流、余电上网拆分、两部制需量电费协同、容量 × 时长配比寻优**；v0.1.0 在此基础上独立扩展了 **月度电费账单拆解与 14 行现金流对账桥、按需量/按容量计费比选、银行贷款杠杆与企业所得税（三免三减半 + 资本金 IRR / DSCR）、山东/浙江/广东/江苏 4 省官方分时政策比例模板（附原文链接）、雨流循环寿命（ASTM E1049 + Miner 损伤）以及完全离线的单文件交互 HTML 报告**，v0.1.0 进一步突破“纯 kWh 计价”和“自投自用单一视角”，新增 **电池容量 × PCS 功率独立计价二维全 LP 寻优、EMC 合同能源管理三模式双主体现金流与守恒对账、增值税 VAT 留抵滚动抵扣与贷款宽限期（含 12% 附加与不含税折旧）、拉丁超立方（LHS）不确定性传播与复合压力测试（附 SRC/Spearman 与 Sobol 式一阶方差对照）、月度浮动基数 $B_m/C_m$ 与法定节假日深谷最小干预覆盖 + 计划停产负荷日历（带 SHA-256 快照精确重放与 CLI `verify` 原生快照核验）**，v0.1.0 再进一步深入 **电力现货与项目融资核心战场**，新增 **独立储能现货双结算与滚动 MPC（0-1 MILP 硬互斥）、峰谷套利 + 需求响应 DR 多市场收益叠加 MILP 与盈亏平衡补贴二分、DSCR 偿债塑形与最大可贷额度二分（单遍精确结税免迭代）、电芯增容时点×比例全 LP 寻优与报价盈亏平衡闭式解、高斯 Copula 尾部不利共振风险与 CRN 受控实验**，并提供 Streamlit 可视化界面（11 大标签页）、17 子命令 CLI 和可复现核验包（支持 v0.1 快照 SHA-256 精确重放与篡改拦截）；同版本后向兼容深度强化再增 **自适应重调度策略包络引擎（`adaptive_envelope.py`）**——在电价形态剧变（价差压缩、午间光伏深谷加深、峰段平移、尖峰脉冲）下以物理可行保守下界实现自适应重排，同粒度预建矩阵 LP 基线下百万情景重排实测加速比 **`18,269.66×`**，重排灵活性带来 15 年 NPV 均值增益 **`+97.23` 万元**。同版本进一步叠加 **片段重组束搜索精调引擎（`beam_recompose.py`）**——把 28 根精选柱按时间切块后跨块物理拼接并做纯包络严格保底，样本外常规缺口中位数从 `1.22%` 压至 **`0.103%`**、在紧凑 K=28 片段表示下大幅逼近（冻结 N=200 集上低于）全候选池整柱照搬的平均缺口，且数学上恒满足 `0 ≤ V_env ≤ V_beam ≤ V_MILP` 双侧夹逼，在线零求解器调用。
 >
 > **数据与结果声明**：除明确标注文号与原文链接的官方时段划分和浮动比例系数外，仓库内置演示电价预设、参与浮动的演示基数 B / 固定分量 C、负荷模板、贷款利率与税率参数均为**演示参数（非官方当月代理购电价、非真实企业实测负荷）**，已在配置、图表角标和界面中显式标注；文中全部指标数字均来自本地真实代码运行输出，**模型指标以实际运行为准**，不构成任何投资建议。
 
@@ -37,33 +37,33 @@
 - **双策略对照**：全局最优 LP（SciPy HiGHS 稀疏求解） vs 工程常用规则策略（时段标签 + 前瞻/历史价差门槛），直接量化“优化算法比经验规则多赚多少钱”。
 - **每个数字都能对账**：逐行 SOC 能量守恒、年末 SOC 闭合、现金流逐项对账、两个闭式手算算例（纯套利算例 + 防逆流机会成本算例）、复现 ZIP 包哈希核验。
 - **反“PPT 造数”机制**：README 中 **36 个**实测结果表全部由 `src/bess_arbitrage/readme_tables.py` 实时调用模型生成，`pytest` 逐字符比对，文档改数不改码会立即测试失败。
-- **v0.3.0 从“套利测算”走向“电费单 + 资本预算 + 电芯寿命”全链路（独立后处理模块，主模型口径不被动篡改）**：
+- **v0.1.0 从“套利测算”走向“电费单 + 资本预算 + 电芯寿命”全链路（独立后处理模块，主模型口径不被动篡改）**：
   - **💳 电费账单与对账桥**：按实际分时电价、最大需量/变压器容量、合同核定需量分段、260 kWh/kVA 需量折扣（发改价格〔2023〕526号规则开关）算出企业配储前后真实月度账单，并用 14 行对账桥把“账单节省 → 引擎毛收益 → 业主分成 → 扣除辅助用电与运维 → 首年净现金流”逐分钱闭合（浮点残差 `0.00e+00`）。同时提供“按需量 vs 按容量”各自重跑 LP 的精确比选。
   - **🏦 投融资与税务**：支持贷款比例、等额本息/等额本金、所得税率、**“三免三减半”一键预设**、直线折旧末年补提至账面净值=残值、FIFO 亏损结转，同时给出**全投资税后 IRR** 与**资本金 IRR / NPV / DSCR**，会计大恒等式闭合残差为 0。主模型 29.94% 税前 IRR 在默认演示融资参数下对应全投资税后 23.29%、资本金 IRR 56.09%（日间工厂示例，详见实测表）。
   - **🏛️ 4 省官方分时政策比例库**：内置山东（2026-10-01 起）、浙江（2026-07-01 起）、广东（不含深圳）、江苏 4 套**带政府原文链接、文号与执行日期**的时段划分与浮动系数，一键载入网页、CLI 或 Python API，自动处理 30 分钟半点时段对齐。
   - **🔋 雨流循环寿命**：按四点雨流法提取整/半循环（与 `(n_rev−1)/2` 守恒），按 $N(\text{DOD}) = N_{\text{ref}} \cdot \text{DOD}^{-k}$ 与 Miner 线性累积损伤评估单年寿命消耗，并对比引擎 EFC 口径。
   - **📄 单文件离线 HTML 报告**：内联完整 Plotly 运行时（无网络 CDN 依赖），双击浏览器即可交互查看并可用浏览器“打印 → 另存为 PDF”（内置 `@media print` 防跨页截断规则）。
-- **v0.4.0 从“算准一块表”升级到“投委会与银行风控视角”（全部独立核心模块组合原生引擎，不篡改 `SimulationConfig` 指纹）**：
+- **v0.1.0 从“算准一块表”升级到“投委会与银行风控视角”（全部独立核心模块组合原生引擎，不篡改 `SimulationConfig` 指纹）**：
   - **📐 PCS 功率独立计价与二维寻优（`advanced_sizing.py`）**：CAPEX 拆成电池（元/Wh）+ PCS（元/W）+ 固定场站（万元），对每个 `(E, P)` 真实重跑逐年 LP。在两充两放演示基准锚定 105.00 万元口径下，纯 kWh 计价选出 `(2000 kWh, 1000 kW)`，但 PCS 分离真实最优是 `(2000 kWh, 750 kW)`（NPV 245.89 万 vs 239.97 万）——**按纯线性表采购将损失 59,205.27 元（5.92 万元）NPV 机会成本**，且 `(2000, 1000)` 根本不在 CAPEX–NPV Pareto 有效前沿上。
   - **🤝 EMC 合同能源管理三模式双主体（`emc.py`）**：85 折电价（需量独享/共享）、90% 分成、固定租金四份合同同台对比。分配蛋糕直接取电表侧 `compute_monthly_bill` 真实账单节省（不受 `revenue_share` 二次折减），四种合同下业主+投资方全周期净收益合计完全相同（185.79 万元），守恒残差仅 `2.33e-10` 元；叠加 70% 贷款后投资方资本金 IRR 达 42.85%–47.43%。
   - **🧾 增值税留抵与贷款宽限期（`tax_vat.py`）**：含税 105 万投资中设备进项留抵池精确为 **12.0796 万元**（手算 `105 − 105/1.13`），折旧按不含税原值计提，附加税费按实缴 VAT 的 12% 征收，利息进项依法不抵扣。实测揭示信贷核心权衡：宽限期 0→1→2 年使资本金 IRR 从 53.03% 升至 60.94%、67.35%，但利息总额从 15.65 万升至 18.62 万、**最小 DSCR 从 1.95 压缩到 1.53**。会计勾稽残差仅 `4.66e-10` 元。
   - **🎲 LHS 风险量化与复合压力测试（`uncertainty.py`）**：N=24（seed=42）每个样本真实重跑全年 LP 和 SOH 寿命衰减。税前 IRR 的 P10/P50/P90 = **19.01% / 27.08% / 36.86%**，箱体样本亏损概率为 0%，但“价差 −50% + 循环预算 −40% + 造价 +15% + 折现率 +3pct”复合生存压力下，LP 主动减少无效循环（首年 EFC 584→438 次），税前 IRR 仍跌至 **-0.27%**、最小 DSCR 跌至 **0.87（偿债违约）**。多元 SRC 还能剥离伪相关（造价 Spearman `+0.0913` vs SRC `-0.1879`；折现率偏移对 IRR 的 SRC≈0，因为 IRR 数学上不依赖折现率！）。
   - **📅 月度基数与节假日深谷日历（`market_calendar.py`）**：受控 A/B/C 实验把“季节基数波动”与“节假日深谷覆盖”拆开归因——江苏情景 A（常数 B）→ B（月度 B_m 均值仍为 0.60）→ C（叠加春节/五一/国庆 20 天 11:00–15:00 深谷，官方系数 0.3348），IRR 依次为 **25.30% → 25.57% → 26.29%**；浙江严格按浙发改价格〔2026〕112 号只给**假期前三天** 9:00–15:00 深谷，第 4 天起自动列入跳过审计表且原分时价格一分不动。全量快照 SHA-256 重放 NPV 差 `0.00` 元，CLI `verify` 可直接对日历导出目录做快照重放核验并拦截篡改（实测退出码 3）。
 
-- **v0.5.0 从“自发自用固定电价”跨越到“电力现货交易 + 银行信贷评审 + 全周期资产管理”前沿战场（5 大独立核心模块，同样不改 `SimulationConfig` 指纹）**：
+- **v0.1.0 从“自发自用固定电价”跨越到“电力现货交易 + 银行信贷评审 + 全周期资产管理”前沿战场（5 大独立核心模块，同样不改 `SimulationConfig` 指纹）**：
   - **⚡ 独立储能现货双结算与滚动 MPC（`spot_mpc.py`）**：中长期 CfD + 日前 + 实时偏差三层账户结算 + 对称免考带宽（默认 10%）偏差考核（0.15 元/kWh），三策略同台对比（静态日前刚性执行、滚动 MPC 窗口 6h/每 1h 重解、完美预见全局 MILP 上界）。默认 3 天合成现货下 MPC 净结算 **2,473.90 元** vs 静态日前 **2,309.65 元**（净增 **+164.24 元**、捕获完美预见改善空间 **92.96%**）。经深度审计把纯 LP 升级为 **0-1 MILP 硬互斥**，根治了“满充边界同时充放烧损耗规避考核”的非物理漏洞（最大单时段同时充放精确 `0.0`）。
   - **💹 多市场收益叠加（`revenue_stacking.py`）**：普通峰谷套利 + 需求响应 DR（中标天数上限、窗口功率承诺、最低完成度 60%、响应不足考核 6.0 元/kWh、SOC 预留）放进同一个 **MILP** 联合优化，杜绝同一度放电双重计价；支持 `subsidy_only`（保守只拿补贴）与 `price_plus_subsidy` 双口径，用 18 次二分跨整数台阶求解盈亏平衡临界补贴 $s^*$。默认 30 天演示叠加净收益 **35,789.41** vs 纯套利 **29,759.41** 元（净增 **+6,030.00 元**，其中 DR 毛补贴 11,250 元被挤占的 5,220 元峰时套利收入抵消大半）。
   - **🏦 DSCR 偿债塑形（`debt_sculpting.py`）**：按 $\text{DS\_budget}_t = \text{CFADS}_t / \text{DSCR}^*$ 反推每年还本 $P_t = \min(B_{t-1}, \max(0, \text{DS\_budget}_t - I_t))$，与原生 FIFO 亏损池和所得税优惠严格对齐（**单遍 O(T) 无迭代精确结税，本金不可抵税**）。支持「同本金公平对比」与「各自最大可贷本金 $L_{\max}$ 二分」双表；压力情景下揭示反直觉结论：宽限期 1 年在“到期禁气球款”定义下反而**压缩**可贷额（因为还本年度从 8 年缩成 7 年）。
   - **🔋 电芯增容寻优（`augmentation.py`）**：新旧电芯簇加性并联模型（PCS 功率不变、可用能量扩容、新旧 SOH 分开衰减再合成簇群 SOH），对增容起始年 × 比例网格逐年真实重跑全生命周期 LP；利用 NPV 对增容报价 $c_{\text{aug}}$ 的严格仿射性**解析闭式求出盈亏平衡报价 $c_{\text{aug}}^*$**（零额外 LP 仿真，反代残差 $< 10^{-9}$ 元）。默认报价 1.05 元/Wh 下最优 `第4年初增容60%` ΔNPV **+30.03 万元**，但 IRR 因边际资金回报率稀释微降 0.98 个百分点。
-  - **🧬 高斯 Copula 尾部不利共振风险（`copula_risk.py`）**：在 v0.4 独立 LHS 之上引入 Cholesky 高斯 Copula 相关着色 + **按列秩次重排分层分位点** + 公共随机数（CRN）共享冲击，保证不同相关矩阵方案的四因子边际样本多重集**逐点完全相同**（误差 $10^{-16}$ 机器精度），差异 100% 归因于相关结构。默认 `N=96/方案、α=0.05（最差 k=5 样本）` 全样本重跑全生命周期 LP，输出 NPV/VaR/CVaR/IRR 左尾指标与最差尾部样本四因子偏离归因。
+  - **🧬 高斯 Copula 尾部不利共振风险（`copula_risk.py`）**：在 v0.1 独立 LHS 之上引入 Cholesky 高斯 Copula 相关着色 + **按列秩次重排分层分位点** + 公共随机数（CRN）共享冲击，保证不同相关矩阵方案的四因子边际样本多重集**逐点完全相同**（误差 $10^{-16}$ 机器精度），差异 100% 归因于相关结构。默认 `N=96/方案、α=0.05（最差 k=5 样本）` 全样本重跑全生命周期 LP，输出 NPV/VaR/CVaR/IRR 左尾指标与最差尾部样本四因子偏离归因。
 
-- **🧠 自适应重调度策略包络（`adaptive_envelope.py`，v0.6.0 后向兼容深度强化）**：
-  - **为什么需要它**：v0.6 向量引擎假设“首年充放电排班固定、只缩放电价水平”。一旦电价**形状**变了（午间光伏深谷加深、价差压缩、晚峰前移、尖峰脉冲），死守旧排班会产生灾难性偏差——实测固定轨迹日收益相对严格互斥 MILP 真值的平均误差（MAPE）高达 **42.28%（常规）/ 59.84%（压力）**。
+- **🧠 自适应重调度策略包络（`adaptive_envelope.py`，v0.1.0 后向兼容深度强化）**：
+  - **为什么需要它**：v0.1 向量引擎假设“首年充放电排班固定、只缩放电价水平”。一旦电价**形状**变了（午间光伏深谷加深、价差压缩、晚峰前移、尖峰脉冲），死守旧排班会产生灾难性偏差——实测固定轨迹日收益相对严格互斥 MILP 真值的平均误差（MAPE）高达 **42.28%（常规）/ 59.84%（压力）**。
   - **真·同粒度万倍加速，不靠挑慢基线**：离线挖掘 LP 多面体极点并用子模归一化覆盖贪心精选出 K=28 个物理可行支柱策略（含全零闲置保底），在线只做一次矩阵乘法 `P @ W^T`。对照基线选用**已预建稀疏矩阵、仅换目标向量的 HiGHS LP**（4 代表日单情景 `16.997 ms`），完成 **1,000,000** 情景重排实测仅 **`0.9304` 秒** vs LP 串行外推 **`4.7215` 小时**，实测加速比 **`18,269.66×`**。
   - **绝不虚报盈利能力（保守下界 + MILP 金标准）**：所有包络策略严格满足 SOC/功率/日循环预算/首尾闭合且 0 同时充放，包络收益数学上恒为严格互斥全局最优（无正则 `solve_milp_exact`）的**保守下界**——宁可保守少报，绝不高估。样本外实测下界违例 **0** 次，物理最大残差 **`2.84×10⁻¹³`**。
   - **双层风控既快又不误杀**：15 年 10 万情景合成形态压力演示下，自适应重排 NPV 均值 **`125.86` 万元**（CVaR95 `+67.35` 万） vs 固定轨迹 **`28.62` 万元**（CVaR95 `-60.0` 万，亏损概率 `24.90%` vs 重排 `0.00%`），灵活性增益 **`+97.23` 万元**。通过“包络亚微秒粗筛 + 临界 LP 精算”双层保本认证，**99.95%** 情景免 LP 直接拿证，剩余临界样本经 LP 复核再救回 **60.0%** 真保本机会且误保本 0 次。
 
-- **🚀 片段重组束搜索精调（`beam_recompose.py`，v0.6.0 后向兼容深度强化第二波）**：
+- **🚀 片段重组束搜索精调（`beam_recompose.py`，v0.1.0 后向兼容深度强化第二波）**：
   - **打破整柱覆盖高原，用 28 柱紧凑片段库大幅逼近大候选池精度**：发现纯包络卡死在 3.11% 缺口的根因是“只有整柱、没有局部片段”——固定柱集合在凸包内插值实测几乎无效（仅降到 3.07%），而把时间切成 8 块、允许跨块拼接不同支柱的片段后，样本外常规缺口均值从 `3.1078%` 压到 **`1.2006%`**、中位数从 `1.2228%` 压到 **`0.1033%`**（冻结 N=200 集上低于约 370 根全候选柱整柱照搬的 `1.4648%`；全候选池信息量约为 K=28 的 13 倍，在部分小样本子集上也可优于束搜索，详见专题第 1 节诚实对照）。
   - **三段式数学保证，绝不拿上界冒充下界**：利用“同一柱片段天然互斥 + 跨块 SOC/日预算/末态闭合硬过滤 + 纯包络显式点积严格保底”，严格证明 `0 ≤ V_env(p) ≤ V_beam(p) ≤ V_MILP(p)`。400 条独立样本对账实测下界违例 **0**、低于包络 **0** 次，物理最大残差 **`2.84×10⁻¹³`**，单代表日在线实测 **`0.666 ms`**（较 MILP 加速 **`19.91×`**，在线零 LP/MILP 调用）。
   - **配对 NPV 增益不靠烧寿命**：10,000 条同电价情景配对下，15 年 NPV 均值较纯包络再增 **`+5.46` 万元**（CVaR95 再增 `+4.89` 万元），日均 EFC 反而从 `1.6463` 微降至 `1.6445` 次/日（仅合成演示参数下结论）。
@@ -108,28 +108,28 @@ python -m bess_arbitrage run --config examples/demo_two_charge_two_discharge.jso
 | 双调度策略 `dispatch.py` | `lp`：全年稀疏线性规划（SciPy `linprog` HiGHS），无负荷 3n 变量 / 含负荷与需量 4n + m 变量；`rule`：时段标签 + 前瞻/历史价差门槛 + 日循环预算 + 年末库存结算 |
 | 负荷与关口约束 `load_profile.py` | 3 套典型负荷模板（日间单班工厂、连续 24h 生产、商业综合体晚高峰）、典型日（工作日/周末 24 点）CSV 导入、全年负荷 CSV（15/30/60 分钟）导入与模板下载、确定性演示全年负荷一键生成（支持闰年 8784 点） |
 | 防逆流与余电上网 | 自用放电 ≤ 企业实时负荷；可选允许余电上网，按固定上网电价结算 `de_t`，附“自用优先上网保护”（仅 `电价 ≥ 上网电价` 时段允许上网，防同刻低价买电转售套利） |
-| 需量电费协同 | 月最大需量辅助变量 $M_m$ 直接进入 LP 目标函数；基线与配储后月最大净需量、逐月需量节省明细表与汇总表严格对账（v0.3.0 另提供账单层按需量/按容量计费比选与需量附加规则重算） |
+| 需量电费协同 | 月最大需量辅助变量 $M_m$ 直接进入 LP 目标函数；基线与配储后月最大净需量、逐月需量节省明细表与汇总表严格对账（v0.1.0 另提供账单层按需量/按容量计费比选与需量附加规则重算） |
 | 多年寿命与衰减 | SOH 按 $(1-d)^{y-1}$ 衰减、最低 SOH 退役阈值、循环寿命（等效循环 EFC 累计）截断最后部分运行年并按运行比例折算收益与运维 |
 | 财务评价 `simulation.py` | 全投资税前口径：IRR（非等距折现时点与多次变号现金流稳健求解）、NPV、静态/动态回收期、盈利指数 PI、首年及全周期指标、逐年现金流表 |
 | 敏感性与寻优 `sensitivity.py` `sizing.py` | 价差、系统单价、年衰减率、往返效率、日循环次数 5 个因素的单因素 / 双因素热力图 / 龙卷风图；容量 × 时长笛卡尔网格逐组全周期重算寻优（不线性外推） |
 | 导出与复现 `export.py` | 多 Sheet Excel（含逐时明细、年度汇总、月度需量、敏感性表、参数与来源说明）、UTF-8 BOM CSV、Markdown 投资简报、JSON 配置、含 `manifest.json`（配置哈希 + 指标哈希）的可复现 ZIP 包 |
 | 在线复现核验 | `verify` 子命令与网页「导出与复算说明」页支持对历史保存结果重新仿真并比对配置哈希、NPV、IRR 等 30 项核心指标是否漂移 |
-| **月度账单与对账桥 `billing.py`（v0.3.0）** | 12 个月配储前/后电费账单（电度购电、上网收入、基本电费），支持按需量 / 按变压器容量、合同核定需量超限倍率、260 kWh/kVA 需量折扣开关；14 行现金流对账桥显式列示期末 SOC 库存价值与运行比例折算桥接项；`compare_basic_charge_modes` 对两种计费方式各自重跑 LP 精确比选 |
-| **投融资与税务 `financing.py`（v0.3.0）** | 贷款比例、年利率、期限、等额本息/等额本金还款、提前退役或末年结清尾差；直线折旧（末年补提使账面净值=残值）、FIFO 亏损弥补（默认 5 年结转上限）、免征/减半优惠（含“三免三减半”预设）；全投资税后 FCFF 与资本金双口径 IRR/NPV/静动态回收期、最小/平均 DSCR、会计大恒等式对账 |
-| **官方政策比例库 `policy_tariffs.py`（v0.3.0）** | 山东、浙江、广东（不含深圳）、江苏 4 套现行官方分时政策（文号、执行日期、效力状态、适用范围、浮动基数官方口径、静态简化披露、原文 URL），按 $P_t = B \times k_t + C$ 生成电价规则与配置，支持半点时段自动对齐 30 分钟步长与政策时段校验 |
-| **雨流循环寿命 `degradation_life.py`（v0.3.0）** | 忽略平台点的严格交替峰谷反转点提取、四点雨流法整/半循环计数（`range`、`mean`、`count`、`dod`）、10 档 DOD 分箱分布、幂律 S-N 寿命 $N(\text{DOD})$ 与 Miner 损伤 $D$、外推参考寿命年数与引擎 EFC 对比 |
-| **离线 HTML 报告与扩展导出 `html_report.py` / `analytics_summary.py`（v0.3.0）** | 完全离线自包含单文件 HTML 报告（内嵌完整 `plotly.js`，后续图复用运行时，打印/PDF 分页友好）；CLI `run` 与网页导出页自动附带扩展 Excel Sheet、投融资/月度账单/雨流明细 CSV 与 HTML 报告 |
-| **PCS 功率独立计价二维寻优 `advanced_sizing.py`（v0.4.0）** | $\text{CAPEX}(E,P)=1000 c_{\text{bat}}E + 1000 c_{\text{pcs}}P + I_{\text{fix}}$；`anchor_power_capex_to_config` 反解电池单价锚定基准总投资；对每个候选做物理 LP（`run_physical_simulation`）与财务（`run_project_from_physical`）解耦双口径复算，输出 Pareto 前沿、最优点迁移标记与错配机会成本（元） |
-| **EMC 双主体合同 `emc.py`（v0.4.0）** | 折扣电价、收益分成、固定租金三模式；基于电表侧真实账单节省 $S_{\text{bill}}$ 分配，不受 `revenue_share` 二次折减；`compute_emc_investor_financing` 把投资方现金流接入原生融资引擎算资本金 IRR/DSCR；逐年与全周期守恒对账 |
-| **增值税与宽限期 `tax_vat.py`（v0.4.0）** | 含税/不含税固定资产拆分、设备进项留抵池滚动抵扣、12% 附加税费、利息进项不抵扣；宽限期 $g$ 年内只付息、后续 $N_d-g$ 年重摊本金（等额本息/等额本金均支持）；增值税全生命周期恒等式与现金-权责双口径勾稽 |
-| **风险量化 `uncertainty.py`（v0.4.0）** | 四维因子 LHS 分层抽样（价差、循环预算、造价、折现率偏移），逐样本真实重跑 LP + SOH + 财务；输出 IRR/NPV/回收期/DSCR 的 P10/P50/P90、亏损概率、S 型超越概率曲线、SRC 与 Spearman 对比、R² 拟合优度与 5 组复合压力测试 |
-| **月度基数与日历 `market_calendar.py`（v0.4.0）** | $p_{m,t}=\text{round}(B_m k_t + C_m, 6)$（与原生 `build_price_series` 常数展开最大差 `0.0` 元/kWh）；官方节假日深谷最小干预覆盖（江苏全假期 11:00–15:00、浙江仅前三天 9:00–15:00，山东/广东防误配拒绝）；跳过日期审计表；计划停产保安负荷日历；快照指纹重放 |
+| **月度账单与对账桥 `billing.py`** | 12 个月配储前/后电费账单（电度购电、上网收入、基本电费），支持按需量 / 按变压器容量、合同核定需量超限倍率、260 kWh/kVA 需量折扣开关；14 行现金流对账桥显式列示期末 SOC 库存价值与运行比例折算桥接项；`compare_basic_charge_modes` 对两种计费方式各自重跑 LP 精确比选 |
+| **投融资与税务 `financing.py`** | 贷款比例、年利率、期限、等额本息/等额本金还款、提前退役或末年结清尾差；直线折旧（末年补提使账面净值=残值）、FIFO 亏损弥补（默认 5 年结转上限）、免征/减半优惠（含“三免三减半”预设）；全投资税后 FCFF 与资本金双口径 IRR/NPV/静动态回收期、最小/平均 DSCR、会计大恒等式对账 |
+| **官方政策比例库 `policy_tariffs.py`** | 山东、浙江、广东（不含深圳）、江苏 4 套现行官方分时政策（文号、执行日期、效力状态、适用范围、浮动基数官方口径、静态简化披露、原文 URL），按 $P_t = B \times k_t + C$ 生成电价规则与配置，支持半点时段自动对齐 30 分钟步长与政策时段校验 |
+| **雨流循环寿命 `degradation_life.py`** | 忽略平台点的严格交替峰谷反转点提取、四点雨流法整/半循环计数（`range`、`mean`、`count`、`dod`）、10 档 DOD 分箱分布、幂律 S-N 寿命 $N(\text{DOD})$ 与 Miner 损伤 $D$、外推参考寿命年数与引擎 EFC 对比 |
+| **离线 HTML 报告与扩展导出 `html_report.py` / `analytics_summary.py`** | 完全离线自包含单文件 HTML 报告（内嵌完整 `plotly.js`，后续图复用运行时，打印/PDF 分页友好）；CLI `run` 与网页导出页自动附带扩展 Excel Sheet、投融资/月度账单/雨流明细 CSV 与 HTML 报告 |
+| **PCS 功率独立计价二维寻优 `advanced_sizing.py`** | $\text{CAPEX}(E,P)=1000 c_{\text{bat}}E + 1000 c_{\text{pcs}}P + I_{\text{fix}}$；`anchor_power_capex_to_config` 反解电池单价锚定基准总投资；对每个候选做物理 LP（`run_physical_simulation`）与财务（`run_project_from_physical`）解耦双口径复算，输出 Pareto 前沿、最优点迁移标记与错配机会成本（元） |
+| **EMC 双主体合同 `emc.py`** | 折扣电价、收益分成、固定租金三模式；基于电表侧真实账单节省 $S_{\text{bill}}$ 分配，不受 `revenue_share` 二次折减；`compute_emc_investor_financing` 把投资方现金流接入原生融资引擎算资本金 IRR/DSCR；逐年与全周期守恒对账 |
+| **增值税与宽限期 `tax_vat.py`** | 含税/不含税固定资产拆分、设备进项留抵池滚动抵扣、12% 附加税费、利息进项不抵扣；宽限期 $g$ 年内只付息、后续 $N_d-g$ 年重摊本金（等额本息/等额本金均支持）；增值税全生命周期恒等式与现金-权责双口径勾稽 |
+| **风险量化 `uncertainty.py`** | 四维因子 LHS 分层抽样（价差、循环预算、造价、折现率偏移），逐样本真实重跑 LP + SOH + 财务；输出 IRR/NPV/回收期/DSCR 的 P10/P50/P90、亏损概率、S 型超越概率曲线、SRC 与 Spearman 对比、R² 拟合优度与 5 组复合压力测试 |
+| **月度基数与日历 `market_calendar.py`** | $p_{m,t}=\text{round}(B_m k_t + C_m, 6)$（与原生 `build_price_series` 常数展开最大差 `0.0` 元/kWh）；官方节假日深谷最小干预覆盖（江苏全假期 11:00–15:00、浙江仅前三天 9:00–15:00，山东/广东防误配拒绝）；跳过日期审计表；计划停产保安负荷日历；快照指纹重放 |
 
-| **现货双结算与滚动 MPC `spot_mpc.py`（v0.5.0）** | 中长期 CfD + 日前 + 实时偏差三层账户结算与代数等价交叉对账、10% 对称免考带宽与 0.15 元/kWh 考核、滚动 MPC（窗口 6h/每 1h 重解/首 1h 已知实时价/末端储电机会价值）、静态日前/滚动 MPC/完美预见三策略 **MILP 0-1 硬互斥**求解 |
-| **多市场收益叠加 `revenue_stacking.py`（v0.5.0）** | 峰谷套利与需求响应 DR 联合 MILP（同电量互斥不重复计价、`max_dr_days` 中标天数上限、功率承诺 `dr_power_fraction`、最低完成度 `dr_min_completion_ratio` 与缺额罚款、DR 前 SOC 预留、可显式 `fixed_dr_days` 强制参与）、`subsidy_only`/`price_plus_subsidy` 双结算口径、18 次二分非光滑盈亏平衡补贴 $s^*$ |
-| **DSCR 偿债塑形 `debt_sculpting.py`（v0.5.0）** | 按目标 DSCR 预算精确反推还本（单遍 O(T) 无迭代复用原生 `_LossCarryforwardPool` 所得税与亏损池）、宽限期 `ICR` 底线、`ltv_cap_ratio` 抵押上限内 50 次二分最大可贷 `L_max`（塑形禁用超额气球款）、同本金三还款方式对比与原生融资平价逐元校验 |
-| **电芯增容寻优 `augmentation.py`（v0.5.0）** | 新旧电池簇加性并联 SOH 与可用容量模型（PCS 功率不变、日吞吐预算随铭牌同步缩放）、增容起始年 × 比例网格逐年真实 LP 重算 + 增容资产 CAPEX/运维/残值叠加、NPV 仿射解析闭式盈亏平衡报价 `c_aug*`（残差 `<1e-9` 元） |
-| **高斯 Copula 尾部风险 `copula_risk.py`（v0.5.0）** | 四因子（价差/循环/造价/折现率偏移）均匀边际下 Cholesky 着色 + 分层均匀分位点秩重排（边际多重集严格不变）、CRN 公共随机数共享冲击受控实验、正定相关矩阵校验与自定义相关矩阵支持、全样本全生命周期 NPV/IRR 重算、P5/VaR（相对均值与相对零）/CVaR（最差 $k=\lceil\alpha N\rceil$ 样本）与尾部偏离因子归因 |
+| **现货双结算与滚动 MPC `spot_mpc.py`** | 中长期 CfD + 日前 + 实时偏差三层账户结算与代数等价交叉对账、10% 对称免考带宽与 0.15 元/kWh 考核、滚动 MPC（窗口 6h/每 1h 重解/首 1h 已知实时价/末端储电机会价值）、静态日前/滚动 MPC/完美预见三策略 **MILP 0-1 硬互斥**求解 |
+| **多市场收益叠加 `revenue_stacking.py`** | 峰谷套利与需求响应 DR 联合 MILP（同电量互斥不重复计价、`max_dr_days` 中标天数上限、功率承诺 `dr_power_fraction`、最低完成度 `dr_min_completion_ratio` 与缺额罚款、DR 前 SOC 预留、可显式 `fixed_dr_days` 强制参与）、`subsidy_only`/`price_plus_subsidy` 双结算口径、18 次二分非光滑盈亏平衡补贴 $s^*$ |
+| **DSCR 偿债塑形 `debt_sculpting.py`** | 按目标 DSCR 预算精确反推还本（单遍 O(T) 无迭代复用原生 `_LossCarryforwardPool` 所得税与亏损池）、宽限期 `ICR` 底线、`ltv_cap_ratio` 抵押上限内 50 次二分最大可贷 `L_max`（塑形禁用超额气球款）、同本金三还款方式对比与原生融资平价逐元校验 |
+| **电芯增容寻优 `augmentation.py`** | 新旧电池簇加性并联 SOH 与可用容量模型（PCS 功率不变、日吞吐预算随铭牌同步缩放）、增容起始年 × 比例网格逐年真实 LP 重算 + 增容资产 CAPEX/运维/残值叠加、NPV 仿射解析闭式盈亏平衡报价 `c_aug*`（残差 `<1e-9` 元） |
+| **高斯 Copula 尾部风险 `copula_risk.py`** | 四因子（价差/循环/造价/折现率偏移）均匀边际下 Cholesky 着色 + 分层均匀分位点秩重排（边际多重集严格不变）、CRN 公共随机数共享冲击受控实验、正定相关矩阵校验与自定义相关矩阵支持、全样本全生命周期 NPV/IRR 重算、P5/VaR（相对均值与相对零）/CVaR（最差 $k=\lceil\alpha N\rceil$ 样本）与尾部偏离因子归因 |
 
 ### 2. Streamlit 网页端 11 大标签页
 
@@ -142,11 +142,11 @@ python -m bess_arbitrage run --config examples/demo_two_charge_two_discharge.jso
 | 🏭 负荷与容量寻优 | 负荷开关、3 套模板、典型工作日/周末 24 点编辑器与实时预览、全年 CSV 导入、防逆流开关、余电上网电价、关口最大功率上限、需量电价；底部为容量 × 时长寻优网格与并行度设置 |
 | 🛠️ 高级参数与策略对比 | 系统单价、附加投资、运维费率与递增、折现率、残值率、电价递增率、辅助功率、收益分成、寿命阈值、日循环上限、最小价差门槛、磨损成本；LP 目标明细与价差矩阵预览、一键运行 LP vs 规则同口径对比 |
 | 📦 导出与复算说明 | 下载 Excel 全量工作簿（自动并入账单、投融资、雨流、政策等扩展 Sheet）、CSV（年度/逐时/月度需量/扩展表）、Markdown 报告、**离线交互报告 HTML（点击时才延迟生成，页面秒开不受影响）**、当前参数 JSON、一键复现 ZIP 包；上传历史 JSON 结果在线复算核验一致性 |
-| 💳 账单·投融资·寿命 | v0.3.0 新增扩展分析页，内部用单选切换 4 个子面板（避免嵌套标签页）：① 🏦 投融资杠杆与税务（滑块调贷款比例/利率/期限/还款方式/所得税/折旧，“三免三减半”预设按钮，股权 J 曲线与逐年还本付息表）；② 💳 月度账单与计费比选（需启用负荷，逐月账单前后对比图、14 行对账桥、按需量 vs 按容量比选按钮）；③ 🔋 雨流循环寿命（选运行年与幂指数 k，DOD 分布与寿命损伤图、循环明细下载）；④ 🏛️ 官方政策比例库（4 省系数与年小时横评、单省系数电价表、政策详情与原文链接、一键载入当前测算） |
-| 🧭 进阶决策实验室（v0.4.0） | v0.4.0 新增，内部用横向单选切换 5 个子面板：① 📐 二维容量功率寻优（快速 2×2 / 标准 3×3 / README 完整 4×4 网格、PCS 单价与固定投资可调、锚定开关，重任务按钮触发并缓存，可下载 CSV）；② 🤝 EMC 双主体合同（三种合同模式条款滑块、业主零投入 IRR 说明、守恒对账卡片、四合同横评与逐年明细 CSV）；③ 🧾 增值税留抵与宽限期（税率/附加/宽限期/期末留抵退税开关实时计算、双联图与四情景对比、逐年税务摊还明细 CSV）；④ 🎲 风险量化与压力测试（默认 N=24、seed=42 与 README 完全同参，样本数/种子/价差区间可调，四联风险图与全套 CSV 下载）；⑤ 📅 月度基数与节假日历（12 个月 B_m/C_m 文本编辑或 CSV 上传与模板下载、节假日分组日期、停产保安负荷日历开关，覆盖/跳过审计表与快照 JSON 下载、页面实时指纹重放核验） |
-| ⚡ v0.6 极速推演 | **第 11 页「百万向量推演、肥尾共振与 CVaR 随机投标实验室」**：① 极速向量引擎（8 因子全指标、与原版 `evaluate_financials` 10 项指标实时对账 PASS、可调 N 与种子）；② Student-t 肥尾 Copula（同 Kendall τ、CRN、分层秩重排、理论 λ∞ 与有限 q 精确理论对账，一键运行百万样本 R=40 的 10,000× 尾部扩容实证）；③ Mean-CVaR 两阶段随机 MILP 现货投标（0-1 互斥、RU 恒等式、样本外独立回测），每个子面板均支持 Excel/CSV/JSON/HTML 导出 |
+| 💳 账单·投融资·寿命 | v0.1.0 新增扩展分析页，内部用单选切换 4 个子面板（避免嵌套标签页）：① 🏦 投融资杠杆与税务（滑块调贷款比例/利率/期限/还款方式/所得税/折旧，“三免三减半”预设按钮，股权 J 曲线与逐年还本付息表）；② 💳 月度账单与计费比选（需启用负荷，逐月账单前后对比图、14 行对账桥、按需量 vs 按容量比选按钮）；③ 🔋 雨流循环寿命（选运行年与幂指数 k，DOD 分布与寿命损伤图、循环明细下载）；④ 🏛️ 官方政策比例库（4 省系数与年小时横评、单省系数电价表、政策详情与原文链接、一键载入当前测算） |
+| 🧭 进阶决策实验室 | v0.1.0 新增，内部用横向单选切换 5 个子面板：① 📐 二维容量功率寻优（快速 2×2 / 标准 3×3 / README 完整 4×4 网格、PCS 单价与固定投资可调、锚定开关，重任务按钮触发并缓存，可下载 CSV）；② 🤝 EMC 双主体合同（三种合同模式条款滑块、业主零投入 IRR 说明、守恒对账卡片、四合同横评与逐年明细 CSV）；③ 🧾 增值税留抵与宽限期（税率/附加/宽限期/期末留抵退税开关实时计算、双联图与四情景对比、逐年税务摊还明细 CSV）；④ 🎲 风险量化与压力测试（默认 N=24、seed=42 与 README 完全同参，样本数/种子/价差区间可调，四联风险图与全套 CSV 下载）；⑤ 📅 月度基数与节假日历（12 个月 B_m/C_m 文本编辑或 CSV 上传与模板下载、节假日分组日期、停产保安负荷日历开关，覆盖/跳过审计表与快照 JSON 下载、页面实时指纹重放核验） |
+| ⚡ v0.1 极速推演 | **第 11 页「百万向量推演、肥尾共振与 CVaR 随机投标实验室」**：① 极速向量引擎（8 因子全指标、与原版 `evaluate_financials` 10 项指标实时对账 PASS、可调 N 与种子）；② Student-t 肥尾 Copula（同 Kendall τ、CRN、分层秩重排、理论 λ∞ 与有限 q 精确理论对账，一键运行百万样本 R=40 的 10,000× 尾部扩容实证）；③ Mean-CVaR 两阶段随机 MILP 现货投标（0-1 互斥、RU 恒等式、样本外独立回测），每个子面板均支持 Excel/CSV/JSON/HTML 导出 |
 
-| 🛰️ 前沿市场与风控（v0.5.0） | v0.5.0 新增第 10 页，内部用横向单选切换 5 个子面板（`v5_view_selector`）：① ⚡ 现货双结算与 MPC（日前/实时价格序列参数、窗口/带宽/考核单价可调，轻量自动实跑出三策略 KPI、偏差罚款与同时充放 MILP 互斥校验卡片）；② 💹 多市场收益叠加（DR 窗口/补贴/中标天数/结算模式可调，按钮实跑收益分项对账与补贴曲线）；③ 🏦 DSCR 偿债塑形（目标 DSCR/宽限期/利差倍数实时可调，自动出同本金公平对比与最大可贷额度表）；④ 🔋 电芯增容寻优（增容比例/起始年列表与报价可调，按钮实跑全网格最优方案与 `c_aug*`）；⑤ 🧬 Copula 尾部风险（样本数 N/置信水平 α/种子滑块可调，支持 4×4 自定义相关矩阵输入与非正定 `st.error` 友好拦截，按钮实跑四联图与尾部归因表）；所有已运行模块的缓存结果自动并入导出页的 Excel/CSV/HTML 下载（配置指纹一致才并入，绝不偷跑重型 LP） |
+| 🛰️ 前沿市场与风控 | v0.1.0 新增第 10 页，内部用横向单选切换 5 个子面板（`v5_view_selector`）：① ⚡ 现货双结算与 MPC（日前/实时价格序列参数、窗口/带宽/考核单价可调，轻量自动实跑出三策略 KPI、偏差罚款与同时充放 MILP 互斥校验卡片）；② 💹 多市场收益叠加（DR 窗口/补贴/中标天数/结算模式可调，按钮实跑收益分项对账与补贴曲线）；③ 🏦 DSCR 偿债塑形（目标 DSCR/宽限期/利差倍数实时可调，自动出同本金公平对比与最大可贷额度表）；④ 🔋 电芯增容寻优（增容比例/起始年列表与报价可调，按钮实跑全网格最优方案与 `c_aug*`）；⑤ 🧬 Copula 尾部风险（样本数 N/置信水平 α/种子滑块可调，支持 4×4 自定义相关矩阵输入与非正定 `st.error` 友好拦截，按钮实跑四联图与尾部归因表）；所有已运行模块的缓存结果自动并入导出页的 Excel/CSV/HTML 下载（配置指纹一致才并入，绝不偷跑重型 LP） |
 
 左侧边栏还内置 **4 个一键组合场景按钮**（唯一真源在 `src/bess_arbitrage/scenarios.py`，命令行与网页共用）：
 - 🏭 日间工厂防逆流与需量协同
@@ -166,21 +166,21 @@ python -m bess_arbitrage run --config examples/demo_two_charge_two_discharge.jso
 | `init` | `python -m bess_arbitrage init --output my_config.json --preset two_charge_two_discharge` | 生成完整参数模板 JSON |
 | `run` | `python -m bess_arbitrage run --config examples/demo_two_charge_two_discharge.json --output-dir outputs/run1 --sensitivity` | 运行测算并导出 JSON/Excel/Markdown + **离线 HTML 报告 + 投融资/雨流 CSV**（启用负荷时再加月度账单与对账桥 CSV），可加 `--sensitivity` 导出敏感性表；支持 `--loan-ratio`、`--loan-rate`、`--tax-free-years` 等投融资参数调整 |
 | `sensitivity` | `python -m bess_arbitrage sensitivity --config examples/demo_two_charge_two_discharge.json --factor spread --values 0.6,0.8,1.0,1.2,1.4 --output outputs/sens_spread.csv` | 单独运行指定因素单因素（或 `--two-way` 双因素）敏感性分析，`--output` 为 CSV 文件路径 |
-| `sizing` | `python -m bess_arbitrage sizing --config examples/demo_two_charge_two_discharge.json --capacities 500,1000,1500 --durations 1,2 --output outputs/sizing`<br>二维模式：`python -m bess_arbitrage sizing --capacities 1000,2000 --powers 500,750,1000 -o outputs/sizing2d` | 默认做容量 × 时长配比寻优；**v0.4.0 传入 `--powers` 后自动切换为容量(kWh) × PCS 功率(kW) 二维独立计价全 LP 寻优**，输出 `sizing_2d_capacity_power.csv`、汇总 JSON 与多 Sheet Excel |
-| `verify` | `python -m bess_arbitrage verify --input-dir outputs/run1` | 读取输出目录的 `config.json`/`metrics.json`/`manifest.json` 重跑仿真，逐项比对 30 项指标与指纹；**v0.4.0 若目录内含 `calendar_snapshot.json`（日历模式导出），自动切换为快照重放核验并比对日历输入指纹**，任何指标篡改返回退出码 3；**v0.5.0 若目录内含 `v050_snapshot.json / v060_snapshot.json`（五个前沿子命令默认导出），自动切换为配置 SHA-256 + 标量容差 + DataFrame 规范化哈希的全量快照重放核验** |
+| `sizing` | `python -m bess_arbitrage sizing --config examples/demo_two_charge_two_discharge.json --capacities 500,1000,1500 --durations 1,2 --output outputs/sizing`<br>二维模式：`python -m bess_arbitrage sizing --capacities 1000,2000 --powers 500,750,1000 -o outputs/sizing2d` | 默认做容量 × 时长配比寻优；**v0.1.0 传入 `--powers` 后自动切换为容量(kWh) × PCS 功率(kW) 二维独立计价全 LP 寻优**，输出 `sizing_2d_capacity_power.csv`、汇总 JSON 与多 Sheet Excel |
+| `verify` | `python -m bess_arbitrage verify --input-dir outputs/run1` | 读取输出目录的 `config.json`/`metrics.json`/`manifest.json` 重跑仿真，逐项比对 30 项指标与指纹；**v0.1.0 若目录内含 `calendar_snapshot.json`（日历模式导出），自动切换为快照重放核验并比对日历输入指纹**，任何指标篡改返回退出码 3；**v0.1.0 若目录内含 `v050_snapshot.json / v060_snapshot.json`（五个前沿子命令默认导出），自动切换为配置 SHA-256 + 标量容差 + DataFrame 规范化哈希的全量快照重放核验** |
 | `policies` | `python -m bess_arbitrage policies` / `python -m bess_arbitrage policies --key js_2024_574 --base-price 0.60 --fixed-price 0.10 --run --output-dir outputs/policy_js` | 查询 4 省官方分时政策比例总览与原文链接（`-o overview.csv` 导出 CSV）；指定 `--key` 导出政策配置 JSON；加 `--run` 直接以该政策比例模板跑完整测算并导出全部报告与 CSV（支持 `--loan-*` 参数） |
-| `policies` | 常规：`python -m bess_arbitrage policies --key js_2024_574 --run -o outputs/policy_js`<br>日历：`python -m bess_arbitrage policies --key js_2024_574 --monthly-base-csv examples/monthly_base_price_demo.csv --holiday-csv examples/holiday_dates_demo.csv -o outputs/cal_js` | 查询/导出 4 省政策比例；加 `--run` 静态测算；**v0.4.0 传入 `--monthly-base-csv` / `--holiday-csv`（`假期组,日期` 列）/ `--holiday-text` / `--shutdown-dates` 任一项即进入日历扩展模式**，按官方规则生成深谷覆盖与跳过审计，导出 `calendar_snapshot.json`、覆盖/跳过 CSV、Excel 报告与可重放复算包 |
-| `risk`（v0.4.0 新增） | `python -m bess_arbitrage risk --samples 24 --seed 42 -o outputs/risk` | 执行 LHS 拉丁超立方风险量化与 5 组复合压力测试（`--spread-low/--spread-high` 等可调抽样区间），导出 `risk_samples.csv`、`risk_quantiles.csv`、`risk_factors.csv`、`risk_stress.csv`、`risk_summary.json`、多 Sheet `report.xlsx` 与单文件离线交互图 `risk_dashboard.html`；同时写入基准 `config.json`/`metrics.json` 可直接 `verify` 复算 |
+| `policies` | 常规：`python -m bess_arbitrage policies --key js_2024_574 --run -o outputs/policy_js`<br>日历：`python -m bess_arbitrage policies --key js_2024_574 --monthly-base-csv examples/monthly_base_price_demo.csv --holiday-csv examples/holiday_dates_demo.csv -o outputs/cal_js` | 查询/导出 4 省政策比例；加 `--run` 静态测算；**v0.1.0 传入 `--monthly-base-csv` / `--holiday-csv`（`假期组,日期` 列）/ `--holiday-text` / `--shutdown-dates` 任一项即进入日历扩展模式**，按官方规则生成深谷覆盖与跳过审计，导出 `calendar_snapshot.json`、覆盖/跳过 CSV、Excel 报告与可重放复算包 |
+| `risk` | `python -m bess_arbitrage risk --samples 24 --seed 42 -o outputs/risk` | 执行 LHS 拉丁超立方风险量化与 5 组复合压力测试（`--spread-low/--spread-high` 等可调抽样区间），导出 `risk_samples.csv`、`risk_quantiles.csv`、`risk_factors.csv`、`risk_stress.csv`、`risk_summary.json`、多 Sheet `report.xlsx` 与单文件离线交互图 `risk_dashboard.html`；同时写入基准 `config.json`/`metrics.json` 可直接 `verify` 复算 |
 | `ensemble` | `python -m bess_arbitrage ensemble --samples 100000 -o outputs/ensemble` | 极速向量化情景推演（8 因子 LHS/iid，与原版 10 项指标对账，支持 `--benchmark` 吞吐基准与快照导出） |
 | `tcopula` | `python -m bess_arbitrage tcopula --samples 50000 -o outputs/tcopula` | Student-t 肥尾 Copula 尾部共振与 CVaR 10,000× 扩容实验（默认全网格统一 `--resolution-r-small 40 --resolution-r-large 40`，`--no-resolution` 可关闭扩容加速） |
 | `cvar-bid` | `python -m bess_arbitrage cvar-bid --train-scenarios 20 --oos-scenarios 20 -o outputs/cvar_bid` | Mean-CVaR 两阶段随机 MILP 投标与独立样本外回测（`--w-grid`、`--tail-alpha`、`--dev-penalty`、`--mip-gap`、`--time-limit` 可调） |
 | `adaptive-reopt`（深度强化新增） | `python -m bess_arbitrage adaptive-reopt -o outputs/adaptive_envelope` | 自适应重调度策略包络引擎（离线极点 LP 建库 + 子模精选 + 百万级矩阵吞吐基准 + 独立 MILP 真值对账 + 10 万情景 15 年财务映射 + 双层保本筛查），支持 `--group-mode season/month`、`--k-keep`、`--n-train`、`--n-samples`、`--n-test-per-group`、`--n-scen-throughput`、`--n-lp-reps`、`--seed`；导出 **5 个 UTF-8-SIG CSV + `adaptive_envelope_report.xlsx`（5 Sheet）+ `adaptive_envelope_summary.json`**（仅支持 `load.enabled=False` 纯套利口径）<br>**可选开关 `--beam-recompose`**（默认关闭，开启时额外独立导出 4 个束搜索 CSV + `adaptive_beam_recompose_report.xlsx`（4 Sheet）+ `adaptive_beam_recompose_summary.json`，原产物 0 变化）：`python -m bess_arbitrage adaptive-reopt --beam-recompose --n-test-per-group 20 --beam-npv-samples 10000 -o outputs/beam_run`；可调 `--beam-n-blocks`（默认 8）、`--beam-n-buckets`（默认 128）、`--beam-k-per-bucket`（默认 1）、`--beam-npv-samples`（默认 10000）、`--beam-skip-npv` |
 
-| `spot`（v0.5.0 新增） | `python -m bess_arbitrage spot --days 3 --seed 42 --dev-band-pct 10 --dev-penalty 0.15 -o outputs/spot` | 现货双结算与滚动 MPC 三策略对比（MILP 硬互斥），导出 `spot_hourly_detail.csv`、`spot_strategy_compare.csv`、`spot_summary.json`（或同级摘要文件）、多 Sheet `report.xlsx`、交互图 HTML 与 `v050_snapshot.json` |
-| `stacking`（v0.5.0 新增） | `python -m bess_arbitrage stacking --days 30 --dr-subsidy 2.5 --max-dr-days 6 -o outputs/stacking` | 峰谷套利 + DR 多市场收益叠加 MILP 与盈亏平衡补贴二分，导出收益分项对账表、补贴-收益曲线、逐时/逐日调度明细、Excel/HTML 报告与快照 |
-| `sculpting`（v0.5.0 新增） | `python -m bess_arbitrage sculpting --spread-multiplier 0.55 --target-dscr 1.3 --grace-years 1 -o outputs/sculpt` | DSCR 偿债塑形同本金对比与各自 `L_max` 最大可贷额度（支持宽限期、`--target-dscr`、`--ltv-cap`、`--loan-ratio` 等），导出三方案还款计划与逐年 CFADS/DSCR 明细；快照 `verify` 与经典 `verify` 均支持 |
-| `augmentation`（v0.5.0 新增） | `python -m bess_arbitrage augmentation --boost-ratios 0.2,0.4,0.6 --aug-years 4,6,8 --aug-cost 1.05 -o outputs/aug` | 电芯增容时点 × 比例组合全 LP 寻优与 `c_aug*` 盈亏平衡报价，导出候选对比表、增容前后逐年 SOH/容量/现金流、报价盈亏平衡曲线、Excel/HTML 报告与快照 |
-| `copula`（v0.5.0 新增） | `python -m bess_arbitrage copula --samples 96 --alpha 0.05 --seed 42 -o outputs/copula` | 高斯 Copula 尾部相关风险（默认 `independent` vs `adverse_tail` 两组 CRN 受控对比，支持 `--spread-low` 等边际区间参数），导出因子样本表、方案风险指标对比表、因子相关收敛表、最差尾部样本偏离归因表与 Excel/HTML 报告、快照 |
+| `spot` | `python -m bess_arbitrage spot --days 3 --seed 42 --dev-band-pct 10 --dev-penalty 0.15 -o outputs/spot` | 现货双结算与滚动 MPC 三策略对比（MILP 硬互斥），导出 `spot_hourly_detail.csv`、`spot_strategy_compare.csv`、`spot_summary.json`（或同级摘要文件）、多 Sheet `report.xlsx`、交互图 HTML 与 `v050_snapshot.json` |
+| `stacking` | `python -m bess_arbitrage stacking --days 30 --dr-subsidy 2.5 --max-dr-days 6 -o outputs/stacking` | 峰谷套利 + DR 多市场收益叠加 MILP 与盈亏平衡补贴二分，导出收益分项对账表、补贴-收益曲线、逐时/逐日调度明细、Excel/HTML 报告与快照 |
+| `sculpting` | `python -m bess_arbitrage sculpting --spread-multiplier 0.55 --target-dscr 1.3 --grace-years 1 -o outputs/sculpt` | DSCR 偿债塑形同本金对比与各自 `L_max` 最大可贷额度（支持宽限期、`--target-dscr`、`--ltv-cap`、`--loan-ratio` 等），导出三方案还款计划与逐年 CFADS/DSCR 明细；快照 `verify` 与经典 `verify` 均支持 |
+| `augmentation` | `python -m bess_arbitrage augmentation --boost-ratios 0.2,0.4,0.6 --aug-years 4,6,8 --aug-cost 1.05 -o outputs/aug` | 电芯增容时点 × 比例组合全 LP 寻优与 `c_aug*` 盈亏平衡报价，导出候选对比表、增容前后逐年 SOH/容量/现金流、报价盈亏平衡曲线、Excel/HTML 报告与快照 |
+| `copula` | `python -m bess_arbitrage copula --samples 96 --alpha 0.05 --seed 42 -o outputs/copula` | 高斯 Copula 尾部相关风险（默认 `independent` vs `adverse_tail` 两组 CRN 受控对比，支持 `--spread-low` 等边际区间参数），导出因子样本表、方案风险指标对比表、因子相关收敛表、最差尾部样本偏离归因表与 Excel/HTML 报告、快照 |
 
 > 具体参数名以 `python -m bess_arbitrage <子命令> --help` 实时输出为准。
 
@@ -203,7 +203,7 @@ y1 = res_load.yearly.iloc[0]
 print(f"首年电量毛收益 {y1['gross_arbitrage_yuan']:,.2f} 元，需量节省 {y1['demand_savings_yuan']:,.2f} 元")
 ```
 
-v0.4.0 五大进阶模块直接调用（纯 Python，全部输入显式可复现）：
+v0.1.0 五大进阶模块直接调用（纯 Python，全部输入显式可复现）：
 
 ```python
 from bess_arbitrage import (
@@ -242,7 +242,7 @@ mc = run_monthly_policy_calendar_simulation(
 
 完整可运行脚本见 `examples/demo_v040_modules.py`（运行 `PYTHONPATH=src python examples/demo_v040_modules.py`）。
 
-v0.3.0 五大扩展模块直接调用示例（全部为纯函数/纯计算类，不依赖 Streamlit）：
+v0.1.0 五大扩展模块直接调用示例（全部为纯函数/纯计算类，不依赖 Streamlit）：
 
 ```python
 from bess_arbitrage import (
@@ -397,7 +397,7 @@ $$\frac{\Delta Z}{\delta c} = -(\lambda_t + 10^{-6}) - f_s RTE(p_{\text{pen}} - 
 
 ---
 
-### 6. 月度电费账单拆解、基本电费附加规则与 14 行对账桥（v0.3.0 `billing.py`）
+### 6. 月度电费账单拆解、基本电费附加规则与 14 行对账桥（v0.1.0 `billing.py`）
 
 账单模块是**独立后处理层**：它直接读取主引擎逐时明细中的企业原始负荷 $L_t$、关口购电功率 $P^{imp}_t$、关口上网电量与逐时电价 $\lambda_t$，按真实电费单口径计算月度费用，而不改动引擎内部现金流行。
 
@@ -420,7 +420,7 @@ $$
 
 其中 $G_{\text{engine}}$ 为本年引擎总毛收益（电能量毛收益 + 需量节省），$s_{\text{owner}}$ 为业主收益分成比例。第 4、5 项桥接调节显式列示**期末 SOC 库存价值结算**（`soc_settlement_yuan`，防止跨日库存电量造成虚假收益差）与**部分运行年运行比例** $\text{frac}$ 折算、以及合同分段/折扣导致的账单基本电费与调度需量口径差异，保证第 6 项回到引擎毛收益、第 12 项与 `yearly.net_cash_flow_yuan` 精确相等（残差在浮点精度内为 0，且由测试强制断言）。
 
-### 7. 全投资税后（FCFF）与资本金（股东权益）双口径财务模型（v0.3.0 `financing.py`）
+### 7. 全投资税后（FCFF）与资本金（股东权益）双口径财务模型（v0.1.0 `financing.py`）
 
 主模型保持**全投资税前**口径（不含杠杆与所得税，方便人工手算复核）；`financing.py` 在同一 `ProjectResult.yearly` 基础上并行计算税后与股东口径，令税前经营现金流 $CF^{\text{op}}_y$ 与主模型扣除残值后的净现金流严格一致：
 
@@ -449,7 +449,7 @@ $$
 
 代码在每次计算后显式计算该式左右残差（`equity_profit_bridge_residual_yuan`），正常为 `0.00e+00` 量级。
 
-### 8. 官方分时电价政策比例模板与浮动基数（v0.3.0 `policy_tariffs.py`）
+### 8. 官方分时电价政策比例模板与浮动基数（v0.1.0 `policy_tariffs.py`）
 
 各省分时电价政策给出的主要是**时段划分表**与**浮动比例系数 $k$**，而绝对电价取决于浮动基数口径。本模块严格按官方浮动机制写为：
 
@@ -465,7 +465,7 @@ $$
 - 静态展开仅使用政策常规时段表，**不展开**需按国家放假安排确定的节假日深谷（如江苏春节/五一/国庆 11:00–15:00 深谷系数 0.3348 虽保留在比例参考中，但静态规则表不映射到具体公历日期）或电网提前公告的临时时段调整；
 - 为保证半点时段边界（如江苏尖峰 19:30–21:30）不被整数小时网格切碎，载入政策时自动将仿真步长对齐为政策的 `slot_minutes`（江苏 30 分钟、其余 3 省 60 分钟），规则策略的充放电时段标签同步更新。
 
-### 9. 雨流循环计数（四点法）与 Miner 累积损伤寿命模型（v0.3.0 `degradation_life.py`）
+### 9. 雨流循环计数（四点法）与 Miner 累积损伤寿命模型（v0.1.0 `degradation_life.py`）
 
 **反转点提取**：扫描 SOC（百分数 0–100）序列，忽略所有平台段（与前一个不同值相等的连续点），对同向单调延伸段只保留最极端峰/谷，得到严格交替峰谷反转点序列（首个数据点作为起始锚点保留）。若反转点数为 $N_{\text{rev}} \ge 2$，四点雨流算法共提取的半/整循环合计严格满足**循环守恒恒等式**：
 
@@ -486,14 +486,14 @@ $$
 
 **方向性与边界（关键方向性辨析，务必注意）**：由于 $\text{DOD} \le 1$，当 $k > 1$ 时幂律曲线比线性更陡，对于平均放电深度小于 100% 的序列（如本仓库示例加权 DOD 约 78.55%），$k$ 增大反而会**减小单年损伤、增大外推循环寿命年数**——这对应电池领域常说的“浅充浅放非线性延寿”效应；若电芯实测数据表明高 DOD 有额外加速老化，应通过电芯实测 S-N 数据校准 $k$（或扩展分段 S-N 模型）。雨流寿命分析是**独立诊断视图**：不包含日历老化、温度和倍率耦合，也**不回写**主模型按年 SOH 衰减参数。
 
-### 10. 完全离线单文件 HTML 报告（v0.3.0 `html_report.py`）
+### 10. 完全离线单文件 HTML 报告（v0.1.0 `html_report.py`）
 
 报告生成器输出单一 `.html` 文件：全部 CSS 内联，第 1 张 Plotly 图通过 `include_plotlyjs="inline"` 内嵌完整 `plotly.js` 运行时，后续图表均以 `include_plotlyjs=False` 复用同一运行时——因此**断网环境、直接双击或邮件发送给同事均可正常交互缩放与悬停**。报告包含项目概览与免责说明、核心指标卡、多年现金流、投融资与还本付息明细、月度账单与 14 行对账桥、雨流寿命分箱等区块，并内置 `@media print` 规则（去阴影、避免卡片和表格跨页截断），在浏览器中使用“打印 → 另存为 PDF”即可得到整洁 PDF 版报告。为保持页面流畅，Streamlit 导出页采用 `st.download_button` 的延迟可调用对象，仅在用户点击下载时才在后台生成 HTML。
 
 ---
 
 
-### 11. PCS 功率独立计价与容量×功率二维寻优（v0.4.0 `advanced_sizing.py`）
+### 11. PCS 功率独立计价与容量×功率二维寻优（v0.1.0 `advanced_sizing.py`）
 
 传统配比寻优把总投资写成 $\text{CAPEX}=1000\cdot u\cdot E$，功率 $P=E/\tau$ 完全由时长 $\tau$ 决定，等价于“加功率不花钱”。工业现场电池舱/电芯按容量计价、PCS 按额定功率计价、并网柜与土建为固定投资，故拆分为：
 
@@ -509,7 +509,7 @@ $$\text{CAPEX}_{\text{pcs}}(E, P) = 1000\,c_{\text{bat}}\,E + 1000\,c_{\text{pcs
   $$\Delta_{\text{mismatch}} = \max_{(E,P)}\text{NPV}_{\text{pcs}}(E,P) - \text{NPV}_{\text{pcs}}\big(A_{\text{lin}}^\star\big)$$
   CAPEX–NPV 有效前沿采用非支配排序定义：不存在另一候选 $j$ 同时满足 $I_j \le I_i$ 且 $\text{NPV}_j \ge \text{NPV}_i$（至少一个严格不等号）。
 
-### 12. EMC 合同能源管理三模式与双主体现金流守恒（v0.4.0 `emc.py`）
+### 12. EMC 合同能源管理三模式与双主体现金流守恒（v0.1.0 `emc.py`）
 
 记运行年 $y$ 的电表侧真实总账单节省（配储前电网账单 − 配储后电网账单，含电度与基本电费变化，按运行比例 $\text{frac}_y$ 折算）为 $S_{\text{bill},y}$，拆分为电度账单节省 $S_{\text{energy},y}$ 与基本电费节省 $S_{\text{basic},y}$。设分享基数 $S_{\text{base},y} = S_{\text{energy},y} + \mathbb{1}_{\text{share\_demand}}\cdot S_{\text{basic},y}$。记业主按合同向投资方支付的净结算款为 $P_y$：
 
@@ -532,7 +532,7 @@ $$\Longrightarrow \quad \text{OwnerNet}_y + \text{InvOpCF}_y = S_{\text{bill},y}
 - 分配蛋糕取电表侧未乘 `financial.revenue_share` 的真实账单节省（EMC 合同参数本身就是分成规则，再乘一次主模型分成属于双重折减；已做不变性测试）；
 - 业主额外投入为 0 且净收益恒正时，业主 IRR 在数学上无有限实根，按行业惯例返回 `None` 并在界面提示“零投入纯收益，请看 NPV 与累计净收益”，绝不编造 `100%` 或 `inf`。业主侧指标为税前净收益口径；投资方税后杠杆指标由 `compute_emc_investor_financing` 将投资方现金流接入原生 `compute_financing_report` 计算（贷款摊还、所得税、亏损弥补、DSCR 逻辑 100% 复用主引擎）。
 
-### 13. 增值税 VAT 留抵滚动抵扣、附加税费与贷款宽限期（v0.4.0 `tax_vat.py`）
+### 13. 增值税 VAT 留抵滚动抵扣、附加税费与贷款宽限期（v0.1.0 `tax_vat.py`）
 
 中国储能项目 EPC 报价通常为含增值税价。一般纳税人取得 13% 设备专票时，不含税固定资产原值与期初设备进项留抵池为：
 
@@ -553,7 +553,7 @@ $$\text{VAT}^{\text{paid}}_t = \max(0,\; O_t - A_t), \qquad L_t = \max(0,\; A_t 
 $$A_{\text{pay}} = \frac{L\cdot r_{\text{loan}}}{1-(1+r_{\text{loan}})^{-N_{\text{amort}}}}\;(\text{等额本息}), \qquad \text{年还本金} = \frac{L}{N_{\text{amort}}}\;(\text{等额本金})$$
 末年或实际退役年强制结清剩余本金。**信贷经济直觉**：宽限期延后本金流出抬高股东早期自由现金流，从而提高资本金 IRR；但资金占用更久使利息总额上升，且进入集中还本期后年度本息增加会压低最小 DSCR——本模块把这笔账算清，而不是只讲好听的 IRR。
 
-### 14. 拉丁超立方抽样（LHS）与 SRC/Spearman 风险归因（v0.4.0 `uncertainty.py`）
+### 14. 拉丁超立方抽样（LHS）与 SRC/Spearman 风险归因（v0.1.0 `uncertainty.py`）
 
 - **LHS 分层抽样**：对第 $j$ 个因子生成独立随机排列 $\pi_j$ 与均匀数 $v_{i,j}\sim U(0,1)$，构造分层均匀分位
   $$u_{i,j} = \frac{\pi_j(i) - 1 + v_{i,j}}{N}, \qquad i = 1,\dots,N$$
@@ -564,7 +564,7 @@ $$A_{\text{pay}} = \frac{L\cdot r_{\text{loan}}}{1-(1+r_{\text{loan}})^{-N_{\tex
   - 多元标准化线性回归 $\tilde Y = \sum_{j=1}^4 \text{SRC}_j\,\tilde X_j + \varepsilon$（变量均标准化为均值 0、标准差 1）的回归系数 $\text{SRC}_j$ 度量**控制其他三个因子后** $X_j$ 每变动 1 个标准差引起 $Y$ 变动的标准差数，$R^2$ 衡量四因子线性组合的解释力。SRC 与 Spearman 背离时，说明存在混杂配对噪声，SRC 的方向更接近真实因果弹性方向。
   - **数学性质验证**：由于 LP 目标函数与全投资税前自由现金流均不含折现率 $r$（折现率只用于财务评价折算现值），当**仅**扰动折现率时各样本税前 IRR 应与基准严格相等（实测最大差 `< 10^{-12}`），且折现率对 IRR 的 $|\text{SRC}|<10^{-6}$——这条不变量已写入单元测试，证明模型没有把折现率错误地塞进物理 LP。
 
-### 15. 月度浮动基数 $B_m/C_m$、节假日深谷最小干预覆盖与快照重放（v0.4.0 `market_calendar.py`）
+### 15. 月度浮动基数 $B_m/C_m$、节假日深谷最小干预覆盖与快照重放（v0.1.0 `market_calendar.py`）
 
 代理购电工商业用户的月度到户电价由“参与浮动部分（基数 $B_m$ × 浮动系数 $k_t$）+ 不参与浮动固定分量 $C_m$（如政府性基金及附加等固定项）”组成。模型按政策原生步长展开：
 
@@ -579,7 +579,7 @@ $$p_{m, t} = \text{round}(B_m \cdot k_{m,t} + C_m,\; 6)$$
 - **计划停产负荷日历**：在指定停产日期把原始负荷乘以保安负荷保留系数 $\eta_{\text{sd}}\in(0,1]$（默认 `0.15`），再送入原生防逆流/关口 LP 求解——储能充电/自用放电仍受停产后的低负荷严格约束，停机日收益自动缩水，不会按满负荷虚增自用消纳。基础配置未开负荷时，显式透明地附加所选演示负荷模板（界面与命令行均有提示）。
 - **SHA-256 快照与原生 `verify` 重放**：每次运行的全部输入（12 个月 $B_m, C_m$、官方政策 key、窗口覆盖清单、停产日期与系数、调度设置）写入 `snapshot` 并计算 SHA-256 `input_fingerprint`。`replay_market_calendar_simulation(snapshot, base_config)` 仅凭快照精确重建并重跑。CLI `policies` 日历模式导出 `calendar_snapshot.json` 与 `calendar_base_config.json` 后，`bess-arbitrage verify --input-dir <目录>` 自动识别并执行**快照重放核验**（比对全部 30 项指标 + 日历输入指纹），不拿静态电价冒充动态覆盖结果，任何指标篡改均返回非零退出码。
 
-### 16. 独立储能现货双结算与滚动 MPC（v0.5.0 `spot_mpc.py`）
+### 16. 独立储能现货双结算与滚动 MPC（v0.1.0 `spot_mpc.py`）
 
 **结算账户（中长期差价合约 CfD + 日前 + 实时偏差 + 免考带宽考核）**：
 记 $q_t = d_t - c_t$ 为净放电电量（放电正、充电负），$d^{\text{DA}}_t, c^{\text{DA}}_t$ 为日前中标充/放电量，$d_t, c_t$ 为实际执行充/放电量，$f$ 为充电附加费（默认 0），$e^{\text{LT}}_t$ 为中长期合约分解电量（默认 `lt_contract_ratio=0` 纯现货）。三层结算账户与免考带宽考核为：
@@ -601,7 +601,7 @@ $$R_{\text{DA}} + R_{\text{dev}} + R_{\text{LT}} \equiv \sum_t \Big[ (q_t - q^{\
 每隔 `reopt_hours`（默认 1 h）在当前时刻 $t_0$ 以真实状态 $e_{t_0}$ 为起点，向前看窗口 $H = \text{horizon\_hours}$（默认 6 h）重解一次优化；窗口内前 `known_rt_hours`（默认 1 h，即紧邻的当前时段）使用**已出清已知的实时价格** $P^{\text{RT}}_t$，窗口其余部分使用预测价格 $\hat{P}^{\text{RT}}_{t|t_0}$；只执行首段重优化时段的实际动作并推进 SOC，下一小时滚动前移。
 为消除窗口末端“把电留到预测窗外”的短视截断偏差，目标函数加入窗口末储电机会价值项 $-\lambda_{\text{term}} e_{\text{end}}$，其中 $\lambda_{\text{term}} = \overline{\hat{P}^{\text{RT}}_{\text{窗口}}} \cdot \eta_d$（源码 `term_val = mean(pred_price) * η_d`，在最小化成本目标中对窗口末内部电量变量赋予负系数 `-term_val` 即奖励保留末电量；内部电量平衡为 $e_t = e_{t-1} + \eta_c c_t - d_t / \eta_d$，其中 $c_t, d_t$ 为时段充/放电量 kWh，受单时段功率上限 $P_{\text{rated}} \Delta t$ 约束）。MPC 在重解目标中包含超免考带宽惩罚的线性化近似项（`mpc_consider_dev_penalty=True`），最终损益**严格按实际发生的逐时偏差与上述真实三层账户事后结算**，不以目标函数估计值冒充实收。
 
-**三策略对照与 MILP 0-1 硬互斥（v0.5 深度审计后的物理红线）**：
+**三策略对照与 MILP 0-1 硬互斥（v0.1 深度审计后的物理红线）**：
 1. **静态日前（`da_static`）**：先用全天已知日前曲线解一次日前最优计划，随后刚性执行日前充放电申报（$c_t = c^{\text{DA}}_t,\; d_t = d^{\text{DA}}_t$），因此实际与申报偏差恒为 0、考核罚款恒为 0，完全放弃实时市场偏差收益与风险。
 2. **滚动 MPC（`mpc`）**：只能使用当前及历史真实信息 + 窗口内不完美预测做在线决策。
 3. **完美预见（`perfect`）**：一次性看到全窗口真实实时价格与日前中标计划，做全局优化（实时偏离部分同样承担真实考核罚款），构成**因果可实现策略的理论收益上界**。
@@ -612,7 +612,7 @@ $$0 \le c_t \le P_{\text{slot}}\, u_t, \qquad 0 \le d_t \le P_{\text{slot}}\,(1 
 
 求解容差 `mip_rel_gap = 1e-9`，从物理机制上杜绝任何“同时充放烧电损规避考核罚款”的非物理空转（下面实测章节的工程审计专栏详述为什么纯 LP + 微正则在这里会失效）。
 
-### 17. 多市场收益叠加与 DR 盈亏平衡补贴（v0.5.0 `revenue_stacking.py`）
+### 17. 多市场收益叠加与 DR 盈亏平衡补贴（v0.1.0 `revenue_stacking.py`）
 
 将普通峰谷套利（放电 $d^{\text{arb}}_{d,t}$、充电 $c_{d,t}$）、需求响应 DR 响应放电（$d^{\text{DR}}_{d,t}$）与 DR 参与 0-1 决策（$u_{d} \in \{0, 1\}$，第 $d$ 天是否中标/承诺参与 DR）放进**同一个 MILP**联合优化：
 
@@ -632,7 +632,7 @@ $$V(s^*) - V_{\text{base}} = \Delta_{\text{target}}, \qquad \Delta_{\text{target
 
   这里阈值 $\Delta_{\text{target}}$ 取正数（默认算例 $\Delta_{\text{target}} \approx 2.98$ 元）而非严格 0，是为了跨过“$u_d$ 从 0 跳到 1 时收益离散跃升”的整数台阶，避免二分卡在跳变沿抖动；因此打印出的 $s^*$（如 $1.16085$ 元/kWh）是“参与 DR 的边际净吸引力刚好跨过近零阈值”的临界补贴单价。
 
-### 18. DSCR 偿债塑形与最大可贷额度 $L_{\max}$（v0.5.0 `debt_sculpting.py`）
+### 18. DSCR 偿债塑形与最大可贷额度 $L_{\max}$（v0.1.0 `debt_sculpting.py`）
 
 **从银行视角看项目**：银行第一还款来源是项目可用于偿债的现金流 CFADS（Cash Flow Available for Debt Service），核心风控红线为偿债备付率 $\text{DSCR}_t = \text{CFADS}_t / \text{DS}_t \ge \text{DSCR}^*$（默认目标 $\text{DSCR}^* = 1.30$）。传统等额本息/等额本金还本额固定或机械递减，与储能前期 SOH 高、后期衰减的现金流曲线错配。
 
@@ -653,7 +653,7 @@ $$DS_{\text{budget},t} = \frac{\text{CFADS}_t}{\text{DSCR}^*}, \qquad P_t = \min
   - **DSCR 塑形**：在 `force_payoff_at_end=False`（**严禁期末超额气球兜底**）且期末计划还本年 `sculpt_end_year`（默认取合同期限 `loan_term_years` 与运行年数较小者，默认即第 8 年）届满时本金自然还清（期末余额 $\le 10^{-3}$ 元）、宽限期 $ICR \ge 1.05$ 的最大 $L$；
   - **等额本息 / 等额本金**：按固定还款计划（含末年强制结清）下所有有本息支出年份均满足 $\text{DSCR}_t \ge \text{DSCR}^*$ 的最大 $L$。
 
-### 19. 电芯增容时点×比例寻优与盈亏平衡报价闭式解（v0.5.0 `augmentation.py`）
+### 19. 电芯增容时点×比例寻优与盈亏平衡报价闭式解（v0.1.0 `augmentation.py`）
 
 **新旧电池簇加性并联模型（功率不变、能量扩容）**：
 原电池簇铭牌 $E_0$ 按原年衰减率 $d_{\text{old}}$ 继续衰减；若在第 $k$ 运行年年初（现金流时点 $t = k - 1$，即第 $k$ 个运行年开始前）按初始铭牌比例 $b = \text{boost\_ratio}$ 追加新电芯簇（新增铭牌 $E_0 b$），则第 $y$ 运行年：
@@ -677,9 +677,9 @@ $$c_{\text{aug}}^* = \frac{\text{NPV}_{\text{base}} - \text{NPV}(0)}{m} \quad (\
 
 含义一目了然：$c_{\text{aug}}^*$ 是业主愿意为这次增容支付的**最高电芯单价（元/Wh）**——当市场报价 $c_{\text{aug}} < c_{\text{aug}}^*$ 时增容相对不增容创造正 ΔNPV（如报价 1.05 元/Wh 时若 $c_{\text{aug}}^* = 1.6510$ 元/Wh，说明报价每低 0.60 元/Wh 留出巨大安全边际）；若 $c_{\text{aug}} > c_{\text{aug}}^*$ 则增容反而毁损 NPV。若斜率 $m \ge 0$（异常数值情形）则返回 `None` 而不强行编造数值。
 
-### 20. 高斯 Copula 尾部相关风险量化与 CRN 受控实验（v0.5.0 `copula_risk.py`）
+### 20. 高斯 Copula 尾部相关风险量化与 CRN 受控实验（v0.1.0 `copula_risk.py`）
 
-v0.4 的 LHS 风险模块假设四因子**独立**抽样；真实电力市场中，价差崩塌往往伴随调度循环空间受限、供应链/造价超支或融资成本上行同时发生（“逆风因子同向共振”）。本模块在不改变任何因子**边际分布**的前提下，用高斯 Copula 刻画尾部相依结构，把“边际风险”与“相关结构风险”干净剥离。
+v0.1 的 LHS 风险模块假设四因子**独立**抽样；真实电力市场中，价差崩塌往往伴随调度循环空间受限、供应链/造价超支或融资成本上行同时发生（“逆风因子同向共振”）。本模块在不改变任何因子**边际分布**的前提下，用高斯 Copula 刻画尾部相依结构，把“边际风险”与“相关结构风险”干净剥离。
 
 **受控四因子与演示区间（沿用 `RiskBounds` 均匀边际）**：
 四因子依次为：① 价差倍数 `spread_mult`（默认 $[0.70, 1.25]$）、② 循环预算倍数 `cycle_budget_mult`（默认 $[0.70, 1.10]$）、③ 初始造价倍数 `unit_cost_mult`（默认 $[0.90, 1.12]$）、④ 折现率偏移 `discount_rate_shift`（默认 $[-2\%, +3\%]$，加到基准折现率上且要求折现率 $>0.5\%$）。**全部为演示设定区间**。
@@ -705,7 +705,7 @@ $$R = a a^{\top} + \operatorname{diag}\big(1 - a_1^2,\; 1 - a_2^2,\; 1 - a_3^2,\
 
 $$q_{\alpha} = \text{Quantile}_{\alpha}(\{x_i\}) \quad (\text{NumPy 线性插值分位数}),\qquad \text{下行VaR}_{\alpha} = \bar{x} - q_{\alpha}, \qquad \text{CVaR}_{\alpha} = \frac{1}{k} \sum_{j=1}^{k} x_{(j)}$$
 
-其中 $x_{(1)} \le x_{(2)} \le \dots$ 为升序排列后的 NPV；同时报告 `P5分位NPV左尾门槛`（$q_{\alpha}$）、`CVaR_95平均最差NPV`（最差 $k$ 个样本均值）、`下行CVaR_95相对均值`（$\bar{x} - \text{CVaR}_{\alpha}$）及 `NPV亏损VaR_95相对零`（$\max(0, -q_{\alpha})$，衡量左尾门槛跌破零轴的深度）等指标——注意表中的 `下行VaR_95相对均值` 是**相对均值的最大期望损失尺度**，并非 VaR 左尾分位点本身。 IRR 指标口径与 v0.4 `uncertainty.py` 一致：单个样本 IRR 本身只取决于物理与造价现金流（数学上不依赖折现率参数），而 `IRR低于折现率概率(含无解)` 的比较门槛是**该样本自身的扰动后折现率** $\text{disc}_{\text{base}} + \Delta r_{\text{shift},i}$（IRR 无解即全周期未回本样本计为不达标并单独计入 `IRR无解样本数`），`IRR均值/P5` 仅在 IRR 有解样本上统计。
+其中 $x_{(1)} \le x_{(2)} \le \dots$ 为升序排列后的 NPV；同时报告 `P5分位NPV左尾门槛`（$q_{\alpha}$）、`CVaR_95平均最差NPV`（最差 $k$ 个样本均值）、`下行CVaR_95相对均值`（$\bar{x} - \text{CVaR}_{\alpha}$）及 `NPV亏损VaR_95相对零`（$\max(0, -q_{\alpha})$，衡量左尾门槛跌破零轴的深度）等指标——注意表中的 `下行VaR_95相对均值` 是**相对均值的最大期望损失尺度**，并非 VaR 左尾分位点本身。 IRR 指标口径与 v0.1 `uncertainty.py` 一致：单个样本 IRR 本身只取决于物理与造价现金流（数学上不依赖折现率参数），而 `IRR低于折现率概率(含无解)` 的比较门槛是**该样本自身的扰动后折现率** $\text{disc}_{\text{base}} + \Delta r_{\text{shift},i}$（IRR 无解即全周期未回本样本计为不达标并单独计入 `IRR无解样本数`），`IRR均值/P5` 仅在 IRR 有解样本上统计。
 
 
 ### 21. 极速向量化情景推演引擎（模块 21，`fast_ensemble.py`）
@@ -1010,7 +1010,7 @@ df_cyc = one_way_sensitivity(cfg, "cycles_per_day", None)       # 日循环次�
 
 ---
 
-## v0.3.0 深度测算实测（账单对账、基本电费比选、投融资税务、官方政策与寿命）
+## 深度测算实测（账单对账、基本电费比选、投融资税务、官方政策与寿命）
 
 > 本节全部表格均为 **16 个 README 自动表区块**的一部分，由 `readme_tables.py` 实时计算并经 `pytest` 逐字符比对。
 > 特别提醒口径：本节中凡涉及**绝对电价**的横评，其官方时段划分和浮动系数 $k$ 来自政府公开文件，但参与浮动基数 $B=0.60$ 元/kWh 与固定分量 $C=0.10$ 元/kWh 是**演示基数（非官方当月代理购电价）**；凡涉及贷款、所得税、寿命幂指数 $k$ 的参数也均为**演示默认参数**。所有结果模型指标以实际运行为准。
@@ -1199,7 +1199,7 @@ df_cyc = one_way_sensitivity(cfg, "cycles_per_day", None)       # 日循环次�
 ---
 
 
-## v0.4.0 进阶决策实验室实测（二维寻优、EMC、VAT 宽限期、风险量化与节假日历）
+## 进阶决策实验室实测（二维寻优、EMC、VAT 宽限期、风险量化与节假日历）
 
 > 本节 8 个实测表与 5 张引擎图全部由 `src/bess_arbitrage/readme_tables.py` 实时调用模型生成（与 `get_v040_chart_inputs()` 共享同源对象），`pytest tests/test_readme_consistency.py` 会把全篇 **36 个自动表区块**（含本节 8 个）与实时计算输出逐字符比对。界面截图来自 Playwright 对真实运行的 Streamlit 页面按按钮计算后截取。除官方文号对应的时段比例与浮动系数外，所有成本单价、月度基数 $B_m$、放假日期、贷款利率均为**演示数据**，模型指标以实际运行为准。
 
@@ -1343,13 +1343,13 @@ df_cyc = one_way_sensitivity(cfg, "cycles_per_day", None)       # 日循环次�
 - 江苏省发展改革委《关于进一步完善分时电价政策的通知》（苏发改价格发〔2024〕574号，春节/五一/国庆节 11:00–15:00 深谷系数）：<http://fzggw.jiangsu.gov.cn/art/2024/6/9/art_84097_11276252.html>
 - 浙江省发展改革委关于分时电价政策有关规定（浙发改价格〔2026〕112号，春节/劳动节/国庆前三天 9:00–15:00 深谷系数）：<https://fzggw.zj.gov.cn/col/col1229123351/art/2026/art_8282044c7b1b469c82f5fd9d2c27a41d.html>
 
-## v0.5.0 前沿市场、融资塑形与尾部风控实测（现货 MILP / 收益叠加 / DSCR 塑形 / 电芯增容 / Copula）
+## 前沿市场、融资塑形与尾部风控实测（现货 MILP / 收益叠加 / DSCR 塑形 / 电芯增容 / Copula）
 
 > 本节 6 个实测表全部由 `src/bess_arbitrage/readme_tables.py` 实时调用模型生成（与图 30–34 共用 `get_v050_chart_inputs()` 同一批仿真对象，默认参数源 `default_v050_options` 与 CLI 不带参数默认值逐字段一致，`test_v050_integration.py` 有专门同源断言），`pytest` 会把全篇 **36 个自动表区块**与实时计算输出逐字符比对。5 张界面截图来自 Playwright 操作真实运行的 Streamlit 第 10 标签页按按钮计算后截取。现货价格、DR 补贴、增容报价、Copula 区间与相关载荷均为**合成/演示设定数据**（非交易所真实出清实录、非电网官方 DR 补贴文件、非电芯厂报价单、非历史统计拟合相关系数），**模型指标以实际运行为准**。
 >
 > **复现方式（全部在项目根目录执行；未 `pip install -e .` 时在命令前加 `PYTHONPATH=src`）**：以下每条命令默认就复现对应自动表（含表 A、表 B 与全部要点 bullet）的全部数字，并把结果导出到对应目录（CSV 明细 + 多 Sheet `report.xlsx` + `report.md` + `*_dashboard.html` 交互图 + `v050_snapshot.json` 快照）。`sculpting` 子命令的 `--spread-multiplier` 会先调用 `simulate_project(config, spread_multiplier=spread)` 缩放分时电价价差得到新的运营现金流与 CFADS，再进入同本金对比与最大可贷额度二分，因此基准表必须用默认 `1.0`，0.55× 压力表必须用 `--spread-multiplier 0.55` 复现。
 
-### 0. 一页速览：v0.5 五模块默认算例核心数字与复现命令
+### 0. 一页速览：v0.1 五模块默认算例核心数字与复现命令
 
 | 模块与实测子表 | 一句话核心结论（均来自下方真实自动表） | 精确复现命令（默认 `--preset two_charge_two_discharge`） | 复现快照核验命令 |
 | --- | --- | --- | --- |
@@ -1393,7 +1393,7 @@ df_cyc = one_way_sensitivity(cfg, "cycles_per_day", None)       # 日循环次�
 
 #### 🔬 深度工程审计实录：一个只测“效率=1.0”漏掉的物理建模漏洞（典型物理建模审计案例）
 
-本模块最初版本和许多开源 LP 项目一样，采用纯 LP + 极小反同时充放惩罚（微正则），并用 `round_trip_efficiency = 1.0` 的测试用例断言“没有同时充放”。**在 v0.5 发布前逐表对账审计中，我们换用真实默认电池参数（往返效率 `0.88`，单边效率 $\eta_c = \eta_d = \sqrt{0.88} \approx 0.9381$）做 3 天滚动 MPC，抓到了一个反直觉的非物理漏洞**：
+本模块最初版本和许多开源 LP 项目一样，采用纯 LP + 极小反同时充放惩罚（微正则），并用 `round_trip_efficiency = 1.0` 的测试用例断言“没有同时充放”。**在 v0.1 发布前逐表对账审计中，我们换用真实默认电池参数（往返效率 `0.88`，单边效率 $\eta_c = \eta_d = \sqrt{0.88} \approx 0.9381$）做 3 天滚动 MPC，抓到了一个反直觉的非物理漏洞**：
 
 - **现象**：默认参数第 61 时段（第 3 天 13:00），模型同时出现了充电 `500` kWh、放电 `106.09` kWh（同一时刻一边满功率充、一边向外放 106 kWh）。
 - **根因（不是求解器误差，是建模激励）**：该时刻电池已逼近 `max_soc` 上限（`900` kWh 内部电量顶格）。模型一方面想多充电拿实时价收益/缩小相对日前充电申报的偏差敞口，另一方面电已经装不进去了。如果让它**在同一时刻既充又放**，电芯在闭环内“空转烧掉”往返热损耗 $1 - \eta_c \eta_d = 1 - 0.88 = 12\%$（大约 106 kWh 放电对应约 14.5 kWh 的热损耗空间），就能在 **SOC 死死卡在 900 kWh 不越上限的前提下，制造额外的净充电流量**！LP 微正则给出的单位惩罚权重，抵不过“规避偏差考核罚款 + 窗口末端储电估值”带来的边际收益，于是求解器**理性地选择了非物理的空转作弊**。原注释写“微正则数学上已保证不同时充放”是错误假设——它只在边际电价差和考核规避收益不超过微正则权重时成立，在满充硬边界 + 偏差罚款耦合下必然失效；而旧测试设 `效率=1.0` 时没有热损耗可“烧”，恰好把这个洞盖住了！
@@ -1567,10 +1567,10 @@ df_cyc = one_way_sensitivity(cfg, "cycles_per_day", None)       # 日循环次�
 
 ### 6. 快照级精确复现与篡改拦截：五个新模块全部原生接入 `verify`
 
-v0.5 的五个模块都不改写 `SimulationConfig` 主配置，而是靠各自的独立 `Params` / `bounds` / 情景倍数控制计算。为了让你跑出来的报告和代码重跑结果可交叉核验，CLI 每个新子命令都会额外写出一个 **`v050_snapshot.json`**：
+v0.1 的五个模块都不改写 `SimulationConfig` 主配置，而是靠各自的独立 `Params` / `bounds` / 情景倍数控制计算。为了让你跑出来的报告和代码重跑结果可交叉核验，CLI 每个新子命令都会额外写出一个 **`v050_snapshot.json`**：
 
 - 快照内记录：`module`（模块键）、`config_sha256`（主配置 SHA-256 指纹）、`options`（该次运行完整参数快照，含价差倍数、DR 参数、塑形/宽限期参数、增容网格、Copula N/α/seed/相关矩阵等全部输入）、`verify_metrics`（需核验的关键标量指标与容差）以及全部核心结果 DataFrame 的**规范化 SHA-256 哈希表** `table_sha256`（对列名、行序、浮点表示规范化后哈希，对调两行或改一个小数都会被识别！）。
-- 执行 `python -m bess_arbitrage verify --input-dir outputs/v5_spot`（目录内有 `v050_snapshot.json` 且未显式传 `--config` 时自动进入 v0.5 快照核验模式）：
+- 执行 `python -m bess_arbitrage verify --input-dir outputs/v5_spot`（目录内有 `v050_snapshot.json` 且未显式传 `--config` 时自动进入 v0.1 快照核验模式）：
   - 逐项检查主配置指纹一致、快照 `options` 重跑模型、打印每一个关键标量指标的「存档值 / 重算值 / 绝对误差 / PASS」对照表，并逐张比对 DataFrame 规范化 SHA-256；
   - 全部一致返回退出码 **`0`**（输出含 `PASS` 结论）；任意篡改 `v050_snapshot.json` 内标量、篡改对应 CSV 数据表哈希、或修改同目录 `config.json` 的电池容量（触发配置指纹不一致），均返回退出码 **`3`**；目录或快照文件缺失/解析失败返回退出码 **`1`**。
 - 对 `sculpting` 目录，除快照核验外还同时兼容经典的 30 项财务指标核验：
@@ -1580,11 +1580,11 @@ v0.5 的五个模块都不改写 `SimulationConfig` 主配置，而是靠各自�
 
 ---
 
-## v0.6.0 百万向量推演、肥尾尾部共振与随机投标实测
+## 百万向量推演、肥尾尾部共振与随机投标实测
 
 > 本章全部结果基于**演示数据 / 合成现货价格与设定相关载荷**（非官方电价、非历史拟合相关系数、非电力交易中心真实出清价），模型指标以实际运行为准。
 > 三种运行方式共享同一核心模块与同一参数中枢 `v060_service.run_v060_module`：
-> - **网页**：`streamlit run app.py` → 顶部第 11 个标签页「⚡ v0.6 极速推演」；
+> - **网页**：`streamlit run app.py` → 顶部第 11 个标签页「⚡ v0.1 极速推演」；
 > - **CLI**：`python -m bess_arbitrage ensemble` / `tcopula` / `cvar-bid` 导出结果与 `v060_snapshot.json`，再用 `python -m bess_arbitrage verify --input-dir <输出目录>` 做防篡改重放核验；
 > - **Python 示例**：`PYTHONPATH=src python examples/demo_v060_modules.py`（加 `--with-resolution` 追加百万样本扩容实验；示例中模块 23 的参数与下方 `AUTO_CVAR_BID_FRONTIER` 完全一致，可直接对账！）。
 
@@ -1769,7 +1769,7 @@ v0.5 的五个模块都不改写 `SimulationConfig` 主配置，而是靠各自�
 
 ## 自适应重调度策略包络引擎实测（真·万倍级形态重排、MILP 保守下界与双层保本认证）
 
-> 本节为 v0.6.0 同版本后向兼容深度强化成果（版本号保持 `0.6.0`，未改 `SimulationConfig` 字段，未新增 `requirements.txt` 依赖，原有 36 个 `AUTO_*` 自动表区块逐字未动）。
+> 本节为 v0.1.0 同版本后向兼容深度强化成果（版本号保持 `0.6.0`，未改 `SimulationConfig` 字段，未新增 `requirements.txt` 依赖，原有 36 个 `AUTO_*` 自动表区块逐字未动）。
 > **数据来源与计时口径先讲清**：本节表格与图 46、图 47 统一引用离线冻结基准文件 [`docs/adaptive_envelope_benchmark.json`](docs/adaptive_envelope_benchmark.json)（由 `python scripts/export_adaptive_envelope_charts.py` 在 Python 3.12.11、4 逻辑 CPU 环境下独占 CPU 实跑生成）。价格形态扰动全部为**合成演示参数**（非电力交易中心实录价格、非统计预测分布）；基准算例预设为 `two_charge_two_discharge`（1,000 kWh / 500 kW，演示电价，`load.enabled=False`）。模型指标以实际运行为准。
 
 ### 1. 核心结果 1 分钟速览
@@ -1907,7 +1907,7 @@ $$V_{\text{env}}(p) = \max_{1 \le j \le K} p^\top w_j = \max\!\big(p\, W^\top\bi
 
 ### 6. 真实网页端运行效果（图 48：Streamlit 第 11 页扩展专区实跑截图）
 
-Streamlit 保持 **11 个顶层标签页**与原有第 11 页 **3 个子面板单选不变**，在 `⚡ v0.6 极速推演与CVaR` 页底部新增默认收起的扩展专区「🧠 自适应 LP 重调度策略包络引擎」。参数（支柱数 K、年度情景数、季节/月度代表日分组）可调，点击按钮后才执行计算（不偷跑重任务），结果存入会话缓存并支持 CSV / 多 Sheet Excel 下载，同时自动并入「导出」页的 `v6包络*` 扩展表（表名严格以 `v6` 开头且长度 ≤ 31）。
+Streamlit 保持 **11 个顶层标签页**与原有第 11 页 **3 个子面板单选不变**，在 `⚡ v0.1 极速推演与CVaR` 页底部新增默认收起的扩展专区「🧠 自适应 LP 重调度策略包络引擎」。参数（支柱数 K、年度情景数、季节/月度代表日分组）可调，点击按钮后才执行计算（不偷跑重任务），结果存入会话缓存并支持 CSV / 多 Sheet Excel 下载，同时自动并入「导出」页的 `v6包络*` 扩展表（表名严格以 `v6` 开头且长度 ≤ 31）。
 
 ![图48 Streamlit第11页自适应策略包络引擎专区真实浏览器实跑截图](docs/assets/48_streamlit_adaptive_envelope.png)
 
@@ -2392,7 +2392,7 @@ PYTHONPATH=src python scripts/capture_causal_screenshot.py
 
 
 <!-- BEGIN:MASSIVE_MC_SECTION -->
-### 8. 大规模因果蒙特卡洛与极限压力测试（v0.6 深度强化：万级路径、因子消融与吞吐压测）
+### 8. 大规模因果蒙特卡洛与极限压力测试（v0.1 深度强化：万级路径、因子消融与吞吐压测）
 
 > **数学推导索引**：本节 Student-t 区间与标度律、2×2 双差分交互恒等式、含充电附加费的双结算被动波动免疫定理（定理 16.3）及跨路径向量化等价性证明，已完整写入 [`docs/methodology.md`](docs/methodology.md) 第 16 章。
 
@@ -3085,7 +3085,7 @@ pytest -q tests/test_snap_guard_webapp_and_charts.py -k "readme"
 <!-- END:CF_DELIVER_GUARD_SECTION -->
 
 <!-- BEGIN:INCREMENTAL_DEMAND_MFR_SECTION -->
-## 月度最大需量电费盾与 MFR 交割保全、4 倍样本独立盲测实测（v0.6.0 增量强化）
+## 月度最大需量电费盾与 MFR 交割保全、4 倍样本独立盲测实测（v0.1.0 增量强化）
 
 ### 1. 工业机理与业务痛点：为什么只做“峰谷套利”还不够？
 
@@ -3685,12 +3685,12 @@ Streamlit 二级实验面板「合约—现货联合投标 CVaR 寻优与样本�
 
 1. **内置电价预设与绝对电价基数的性质分层**：
    - `PRESET_TARIFFS` 中的 4 个电价预设（两充两放午间低谷、跨午夜谷、工作日/周末差异、现货午间负电价）以及 `examples/tariff_template.csv`、`examples/*.json` 中的价格曲线，是开发者根据行业常见分时结构**人为构造的教学演示电价**，不是任何省份发改委发布的现行官方分时电价，也不对应任何特定月份的电力现货出清结果；
-   - v0.3.0 `policy_tariffs.py` 内置的 4 省政策模板（山东鲁发改价格函〔2026〕68号、浙江浙发改价格〔2026〕112号、广东粤发改价格〔2021〕331号、江苏苏发改价格发〔2024〕574号）的**时段划分、浮动系数 $k$、执行日期和政策文号来自政府公开文件并附官方原文链接**；但模型生成绝对电价所用的参与浮动基数 $B$（默认 0.60 元/kWh）与固定分量 $C$（默认 0.10 元/kWh）是**用户可调的演示参数，不是官方当月代理购电价**，所以载入政策后的配置仍明确标注“官方时段与浮动比例 + 演示基数”（`tariff_is_official=False`），正式工程测算须填入当地当月官方公告电价构成。
+   - v0.1.0 `policy_tariffs.py` 内置的 4 省政策模板（山东鲁发改价格函〔2026〕68号、浙江浙发改价格〔2026〕112号、广东粤发改价格〔2021〕331号、江苏苏发改价格发〔2024〕574号）的**时段划分、浮动系数 $k$、执行日期和政策文号来自政府公开文件并附官方原文链接**；但模型生成绝对电价所用的参与浮动基数 $B$（默认 0.60 元/kWh）与固定分量 $C$（默认 0.10 元/kWh）是**用户可调的演示参数，不是官方当月代理购电价**，所以载入政策后的配置仍明确标注“官方时段与浮动比例 + 演示基数”（`tariff_is_official=False`），正式工程测算须填入当地当月官方公告电价构成。
 2. **内置负荷模板与全年演示负荷均为演示数据**：`daytime_factory`、`continuous_24h`、`commercial_evening` 三个负荷模板是根据工厂/商业体典型作息规律构造的**演示负荷曲线**；全年负荷曲线由固定数学公式（季节正弦系数 + 确定性日型因子）生成，不含任何随机种子漂移，也不来自任何真实企业电表数据。
 3. **公开/真实数据的接入方式**：若所在省市属于内置 4 省政策覆盖范围，可直接在侧边栏「官方分时电价政策模板」或第 8 页「官方政策比例库」一键载入官方时段与比例，并填入当地当月官方购电价构成对应的 $B$、$C$；其他省份可自行通过「💰 电价时段配置」页的 CSV 模板整理官方时段电价导入，并**手动勾选“官方来源确认”开关**、填写政策文号或来源链接（代码强制未勾选时一律标“演示数据”）。企业实际负荷可通过全年 CSV（含时间戳与负荷 kW 两列）导入。
 4. **指标真实性承诺**：本文、示例快照与图表中的所有 IRR、NPV、收益数字均为上述模型在**演示数据**上的真实运行输出，未手工修饰；实际项目收益以当地最新电价政策、实际负荷曲线与真实运行结算为准，模型指标以实际运行为准。
 
-5. **v0.5.0 新增五模块的数据来源性质（全部显式标注演示/合成，严禁误认官方实录）**：
+5. **v0.1.0 新增五模块的数据来源性质（全部显式标注演示/合成，严禁误认官方实录）**：
    - 现货模块的日前/实时电价序列 `make_demo_spot_prices` 由确定性日内分时骨架 + 固定种子（默认 `seed=42`）伪随机扰动叠加生成（含午间低谷与偶发负电价形态），是**合成演示现货价格，不是山东/山西/广东电力现货市场真实出清价格**；用户可通过 `run_spot_trading_analysis(config, p_da=..., p_rt=...)` 传入自备真实价格序列（此时来源标注自动切换为“用户传入现货价格序列”）。
    - 需求响应 DR 的补贴 `2.5` 元/kWh、响应窗口 `18:00–21:00`、功率系数 `0.5`、最低完成度 `0.6`、缺额罚款 `6.0` 元/kWh 均为**教学演示参数**，未对应某省 2026 年真实 DR 邀约文件；`subsidy_only` 默认口径刻意保守（DR 放电不再叠加分时电费），做具体省份测算时务必按当地需求响应实施细则修改。
    - DSCR 塑形沿用 `FinancingParams` 默认演示贷款参数（年利率 `4.5%`、期限 `8` 年、所得税与“三免三减半”开关），基准利率和期限非任何银行真实授信承诺；`ltv_cap_ratio=0.80` 为演示抵押率上限（储能项目实际银行 LTV 常见 70%–80%，以各行授信政策为准）。
@@ -3711,20 +3711,20 @@ Streamlit 二级实验面板「合约—现货联合投标 CVaR 寻优与样本�
 | 往返效率拆分 | 对称拆分为 $\eta_c = \eta_d = \sqrt{RTE}$ | 行业最通用的单参数等效处理，避免在缺乏单体充/放效率数据时额外造参数 |
 | 自用优先上网保护 | 允许余电上网时，仅当时段购电价 $\lambda_t \ge p_{\text{feed}}$ 才允许该时段向电网上网放电（`de_t > 0`） | 模拟真实 EMS 防“低买高卖”保护逻辑：若上网价 0.30 元高于某时段购电价（如负电价或深谷 0.20 元），不限制会出现“同刻从电网买电转手卖给电网”或极低买价时段冲满电转售的扭曲行为；开启该保护后，上网电价提高仍严格满足 LP 总毛收益单调不减 |
 | 上网电量与自用消纳 | 自用放电优先满足 `min(负荷, PCS功率)`，超出负荷部分在满足上网保护时才计为上网电量 | LP 直接优化 `d_self` 与 `d_exp` 分配（受约束上限与目标价格差驱动），不再做事后启发式重拆 |
-| 基本电费口径 | 主引擎内置 LP 与主 KPI 以**按最大需量计费**（需量电价元/(kW·月)）建模；v0.3.0 独立账单层支持按需量/按容量/合同核定分段/260 折扣重算，并提供两种计费方式各自 LP 最优重调度的比选（不自动改写主配置） | 兼顾主模型的简洁可手算性与工程账单精细核算；月度需量按仿真步长取自然月内最大关口正向净负荷（倒送电不计负需量） |
+| 基本电费口径 | 主引擎内置 LP 与主 KPI 以**按最大需量计费**（需量电价元/(kW·月)）建模；v0.1.0 独立账单层支持按需量/按容量/合同核定分段/260 折扣重算，并提供两种计费方式各自 LP 最优重调度的比选（不自动改写主配置） | 兼顾主模型的简洁可手算性与工程账单精细核算；月度需量按仿真步长取自然月内最大关口正向净负荷（倒送电不计负需量） |
 | 需量电价与目标函数 | 需量电价 $p_{\text{demand}}$ 进入 LP 月最大需量变量 $M_m$ 的目标系数，因此改变需量电价**会改变物理充放电曲线** | 这正是两部制电价优化的核心——若需量电价只在事后算账不进 LP 目标，LP 就会为省几毛谷电费把需量顶爆 |
 | 电价递增率 | `tariff_escalation_rate` 按 `(1+g)^(y-1)` 缩放第 $y$ 年逐时购电价格（默认 0%），并进入 LP 目标与结算 | 电价年涨幅会改变后期充放电经济性，因此该参数属于影响物理调度的参数，不放入纯财务缓存白名单 |
 | 收益分成口径 | `revenue_share` 默认 1.0（业主自投自用全享）；若设为如 0.9 代表 EMC 投资方只拿 90% 节能收益 | 目前简化为按总毛收益线性分成，未区分业主固定租金模式 |
 | 运维与附加投资 | 年运维费 = 初始总投资 CAPEX（含附加投资）× `annual_om_rate`（默认 1.5%）× `(1+om_escalation)^(y-1)`；附加投资 `additional_capex_yuan` 直接加在初始投资上 | 行业常用按初始投资百分比估算年运维的简化口径 |
-| 现金流时点与税 | 主模型为全投资税前、年末折现（部分运行年按非整数 `time_years` 折现），残值在最后一年按 CAPEX 比例计入；v0.3.0 投融资模块在同一运行期税前经营现金流上独立叠加折旧、所得税（FIFO 亏损池 + 减免税期）与债务本息，给出全投资税后与资本金口径 | 保留主模型“无需税务假设即可手算”的优点，同时满足银行融资与股东权益测算需求 |
-| 贷款计息与结清时点（v0.3.0） | 按年计息 $I_y = B_{y-1} r$，在建设期外的第 1 个运行年开始还款；合同末年或最后一个实际运行年结清全部剩余本金 | 模型不含建设期分年提款与建设期利息资本化（方案未给定建设期进度表），末年强制结清消除还款尾差并符合“退役不欠贷”常识 |
-| 260 折扣与超合同倍率（v0.3.0） | 260 kWh/kVA 阈值与 9 折规则默认关闭（源自发改价格〔2023〕526号），超合同倍率默认 2.0 倍（可配置参数） | 需量电费优惠政策有执行期限与适用用户条件，超合同需量加价倍数由各地政策与供用电合同决定，不内置为不可关闭的硬编码 |
-| 政策时段静态展开（v0.3.0） | 4 省官方政策按常规月份时段表静态展开到全年，江苏对齐 30 分钟步长；节假日深谷不展开具体放假日期 | 国家法定节假日放假安排逐年由国务院另行通知，静态模型不编造节假日日期；所有简化均在政策对象 `simplifications_note` 与页面中显式披露 |
-| 雨流寿命口径（v0.3.0） | 按仿真步长离散的 SOC 序列做四点雨流计数；S-N 曲线 $N(\text{DOD}) = N_{\text{ref}} \cdot \text{DOD}^{-k}$（默认 $k=1.0$ 纯吞吐量口径）；仅计循环损伤，不含日历老化，不回写主模型 SOH | 保持与主模型“EFC 吞吐量寿命”主口径可对照（$k=1$ 时两者数学同源），同时允许用户研究 $k>1$ 的非线性寿命曲率敏感性 |
+| 现金流时点与税 | 主模型为全投资税前、年末折现（部分运行年按非整数 `time_years` 折现），残值在最后一年按 CAPEX 比例计入；v0.1.0 投融资模块在同一运行期税前经营现金流上独立叠加折旧、所得税（FIFO 亏损池 + 减免税期）与债务本息，给出全投资税后与资本金口径 | 保留主模型“无需税务假设即可手算”的优点，同时满足银行融资与股东权益测算需求 |
+| 贷款计息与结清时点 | 按年计息 $I_y = B_{y-1} r$，在建设期外的第 1 个运行年开始还款；合同末年或最后一个实际运行年结清全部剩余本金 | 模型不含建设期分年提款与建设期利息资本化（方案未给定建设期进度表），末年强制结清消除还款尾差并符合“退役不欠贷”常识 |
+| 260 折扣与超合同倍率 | 260 kWh/kVA 阈值与 9 折规则默认关闭（源自发改价格〔2023〕526号），超合同倍率默认 2.0 倍（可配置参数） | 需量电费优惠政策有执行期限与适用用户条件，超合同需量加价倍数由各地政策与供用电合同决定，不内置为不可关闭的硬编码 |
+| 政策时段静态展开 | 4 省官方政策按常规月份时段表静态展开到全年，江苏对齐 30 分钟步长；节假日深谷不展开具体放假日期 | 国家法定节假日放假安排逐年由国务院另行通知，静态模型不编造节假日日期；所有简化均在政策对象 `simplifications_note` 与页面中显式披露 |
+| 雨流寿命口径 | 按仿真步长离散的 SOC 序列做四点雨流计数；S-N 曲线 $N(\text{DOD}) = N_{\text{ref}} \cdot \text{DOD}^{-k}$（默认 $k=1.0$ 纯吞吐量口径）；仅计循环损伤，不含日历老化，不回写主模型 SOH | 保持与主模型“EFC 吞吐量寿命”主口径可对照（$k=1$ 时两者数学同源），同时允许用户研究 $k>1$ 的非线性寿命曲率敏感性 |
 | 时间步长与年历 | 支持 10/15/20/30/60 分钟；平年 365 天、闰年（如 2024）366 天自动 8784 点，负荷数组长度必须严格等于全年时段数 | 导入全年负荷 CSV 时做严格长度与时间索引对齐校验，拒绝错位数据 |
 
 
-#### v0.4.0 新增模块的工程假设与口径边界（逐项诚实披露）
+#### v0.1.0 新增模块的工程假设与口径边界（逐项诚实披露）
 
 | 模块 | 默认假设（未写清处的行业常规取舍） | 边界与不应过度外推之处 |
 | --- | --- | --- |
@@ -3735,7 +3735,7 @@ Streamlit 二级实验面板「合约—现货联合投标 CVaR 寻优与样本�
 | 月度与节假日历 `market_calendar.py` | $B_m$、$C_m$ 为用户输入或演示序列（非国网逐月代理购电公告实收数）；节假日放假日期列表由用户显式给定（非国务院正式放假安排）；跨午夜时段按当日日期归属判断覆盖 | 模型**不自行编造年度放假安排与调休工作日**，调休上班的周六/周日由底层 `weekday` 规则决定（若用户把调休工作日作为假日覆盖请自行注意）；官方政策比例本身若后续修订，需同步核对 `policy_tariffs.py` 文号与来源 URL |
 
 
-#### v0.5.0 新增模块的工程假设与口径边界（逐项诚实披露）
+#### v0.1.0 新增模块的工程假设与口径边界（逐项诚实披露）
 
 | 模块 | 默认假设（未写清处的行业常规取舍） | 边界与不应过度外推之处 |
 | --- | --- | --- |
@@ -3745,7 +3745,7 @@ Streamlit 二级实验面板「合约—现货联合投标 CVaR 寻优与样本�
 | 电芯增容 `augmentation.py` | 新旧簇加性并联（不做直流侧新旧电池电压不匹配与木桶效应环流损耗折减）；PCS 交流额定功率保持不变；新电芯衰减率默认沿用原 `annual_degradation_rate`（`new_degradation_rate` 参数默认为 `None` 表示沿用配置的原电池年衰减率（演示配置为 2%），也可显式指定）；日循环预算按当年簇群总铭牌 `E_inst` 缩放（`scale_daily_cycle_budget=True`） | 增容财务沿用**全投资税前**口径（增容资产的进项税抵扣、折旧年限分段、企业所得税抵减尚未像 `financing.py` 那样做独立税务联动——所以本模块 `IRR` 是税前全投资口径，不与含贷款的资本金 IRR 直接比较）；固定增容报价线性化（不模拟大批采购阶梯折扣）；候选网格为离散枚举（默认 9 组）非连续规划 |
 | 高斯 Copula 风险 `copula_risk.py` | 四个风险因子边际取 `RiskBounds` 均匀分布，通过 `u=(i+0.5)/N` 秩重排严格固定边际；因子间用高斯 Copula（椭圆对称相依）相关；折现率偏移在样本生成后独立叠加到基准折现率上重算 NPV，单个样本 IRR 本身只取决于物理与造价现金流（不依赖折现率取值），但 `IRR低于折现率概率(含无解)` 的门槛是该样本自身的扰动后折现率 `base_disc + discount_rate_shift_i`（IRR 无解也计为不达标），因此该概率同时受折现率偏移因子与相关结构影响 | **高斯 Copula 只有线性/秩相关，尾部依赖系数（tail dependence coefficient）为 0**：真实极端危机中可能出现的“尾部比高斯更强的极值共振”需 Student-t Copula（带自由度 ν 与重尾）或极值 Copula 才能刻画；高斯 Copula 在有限 N=96 下经验 Spearman 相对理论值存在正常抽样波动；相关矩阵载荷是演示设定非统计估计（务必结合自定义矩阵接口与压力情景联读） |
 
-#### v0.6.0 新增模块的工程假设与口径边界
+#### v0.1.0 新增模块的工程假设与口径边界
 
 | 模块 | 关键假设与口径边界（按能源行业常规保守原则设定） |
 | --- | --- |
@@ -3770,7 +3770,7 @@ Streamlit 二级实验面板「合约—现货联合投标 CVaR 寻优与样本�
 12. **高斯 Copula 无尾部相依、演示区间非实证**：高斯 Copula 的渐近尾部依赖系数为 0，描述“中等强度共同波动”足够，但对模拟黑天鹅级别联合崩盘偏乐观/偏对称；边际区间默认取均匀分布，未做历史分布拟合；N=96 时最差 `k=5` 样本 CVaR 仍带有小样本估计方差，投委会正式压力测试建议把 `--samples` 提到 256–1000 并配合自定义相关矩阵与多组压力情景做稳健性检验。
 
 ---
-- **v0.4.0 计算耗时透明说明**：二维 16 候选全 LP 寻优在双核 CPU 上约 22–25 秒、N=24 的 LHS 风险量化（去重 29 个物理情景）约 45–60 秒。网页端对此类重任务采用“按钮显式触发 + `@st.cache_data` 参数指纹缓存”策略，避免拖动滑块就卡死几十秒；轻量的 EMC、VAT 计算在毫秒级完成。
+- **v0.1.0 计算耗时透明说明**：二维 16 候选全 LP 寻优在双核 CPU 上约 22–25 秒、N=24 的 LHS 风险量化（去重 29 个物理情景）约 45–60 秒。网页端对此类重任务采用“按钮显式触发 + `@st.cache_data` 参数指纹缓存”策略，避免拖动滑块就卡死几十秒；轻量的 EMC、VAT 计算在毫秒级完成。
 
 13. **固定轨迹向量引擎的非线性调度边界**：模块 21 的 3,688× 加速建立在“首年物理充放电轨迹不变”的前提上，适用于电价水平/增长、造价、运维、折现率、分成与残值扰动的财务重算；当电价时段结构剧烈迁移或开启需量负荷管理时，最优物理轨迹本身会变，必须回到逐样本 LP 仿真（`uncertainty.py`）。
 14. **t-Copula 自由度的椭圆对称性与非椭圆尾部**：Student-t Copula 上下尾对称（上尾依赖等于下尾依赖）且同族内所有因子对共享同一自由度 ν，无法表达“某些因子对肥尾极厚、另一些因子对尾部很薄”的非对称尾部；若需刻画非对称上下尾或异质尾部，需使用藤 Copula（Vine Copula）或偏 t 分布（当前版本未纳入，作为后续方向）。
@@ -3898,7 +3898,7 @@ python -m bess_arbitrage verify --input-dir outputs/policy_js   # 同样输出�
 ```
 
 
-#### v0.5.0 五个前沿子命令完整复现与快照核验
+#### v0.1.0 五个前沿子命令完整复现与快照核验
 
 ```bash
 # 1. 现货双结算 + 滚动 MPC（对应 README AUTO_SPOT_MPC，约 1 秒）
@@ -3958,7 +3958,7 @@ python examples/demo_v050_modules.py --full
 # 安装开发依赖（pytest + ruff）
 pip install -e ".[dev]"
 
-# 运行全量单元测试与端到端 AppTest（含 36 个 README 自动表实时重算、v0.3–v0.6 全部扩展核心模块、随机不变量、CLI 与 AppTest；全量重算计算量大，请预留充足时间）
+# 运行全量单元测试与端到端 AppTest（含 36 个 README 自动表实时重算、v0.1–v0.1 全部扩展核心模块、随机不变量、CLI 与 AppTest；全量重算计算量大，请预留充足时间）
 pytest -q
 
 # 代码静态规范检查
@@ -3977,7 +3977,7 @@ playwright install chromium   # 或系统已安装 Chromium，脚本会自动查
 #    自适应包络引擎图 46、47 独立脚本：python scripts/export_adaptive_envelope_charts.py（生成 PNG 并固化基准 JSON）
 #    图 46、47 合计 29 张引擎 PNG；命令：python scripts/export_adaptive_envelope_charts.py
 #    若只想快速回填 30 个表格不重绘 PNG：加参数 --update-readme-only
-#    若只想重绘 v0.5 的 5 张引擎图（30–34，跳过重算 v0.4 大图，并在同进程复用缓存刷新全部表）：
+#    若只想重绘 v0.1 的 5 张引擎图（30–34，跳过重算 v0.1 大图，并在同进程复用缓存刷新全部表）：
 python scripts/export_readme_charts.py --only 30,31,32,33,34
 python scripts/export_readme_charts.py
 
@@ -4022,22 +4022,22 @@ PYTHONPATH=src python scripts/capture_robust_policy_screenshot.py
 | `test_policy_tariffs.py` | 16 | 4 省政策系数与文号完整性、逐格覆盖校验、半点时段与 30 分钟步长对齐、$P=Bk+C$ 公式精确复算、`policy_to_config` 保留电池/负荷/财务参数且 `tariff_is_official=False` |
 | `test_degradation_life.py` | 15 | 四点雨流法标准算例、平台点与单调延伸处理、循环次数守恒、半循环计数、DOD 分箱守恒、Miner 损伤与幂指数单调关系、非有限输入拒绝 |
 | `test_html_report.py` | 3 | 自包含 HTML 生成（内嵌 plotly.js 无外部 CDN 依赖）、中文转义防 XSS、账单与融资扩展段落渲染、`@media print` 样式存在 |
-| `test_v030_integration.py` | 13 | v0.3.0 系列公开 API 导出、扩展 CSV / Excel / HTML 导出与 CLI `run`/`policies`/`verify` 集成、**Streamlit 第 8 页四子面板 AppTest 端到端切换**、侧边栏一键载入官方政策往返无损、日间工厂账单 KPI 与计费比选同独立计算完全一致 |
+| `test_v030_integration.py` | 13 | v0.1.0 系列公开 API 导出、扩展 CSV / Excel / HTML 导出与 CLI `run`/`policies`/`verify` 集成、**Streamlit 第 8 页四子面板 AppTest 端到端切换**、侧边栏一键载入官方政策往返无损、日间工厂账单 KPI 与计费比选同独立计算完全一致 |
 | `test_invariants_v030.py` | 28 | **随机参数空间不变量（性质测试，固定随机种子可复现）**：36+ 组随机贷款/期限/利率/折旧/减免税组合的还本与折旧闭合、逐年会计公式、大恒等式与手算折现 NPV 一致；随机账单参数下对账桥逐项代数闭合与电价线性结构；40 组随机平台/跳变 SOC 序列的雨流闭合、半循环量子化、仿射伸缩与镜像对称；从 `build_parser()` 动态发现全部 17 个子命令 + 主 parser（共 18 组）`--help` 退出码防回归（防 argparse 裸 `%` 崩溃与新增子命令漏测） |
 | `test_advanced_sizing.py` | 10 | 二维成本分解与参考点总投资精确一致、`anchor_power_capex_to_config` 反解锚定（锚定点 IRR/NPV 与主引擎逐元相等）、纯线性 vs PCS 最优迁移与错配机会成本非负、Pareto 非支配性、默认 85 万与配置 105 万两种锚定口径边界报错 |
 | `test_emc.py` | 13 | 三种 EMC 模式逐年与全周期双主体守恒、账单分配不受 `revenue_share` 影响、固定租金亏损年 $P_y<0$ 如实穿透、业主零投入 IRR=None 且 NPV 正确、投资方融资桥对账与 DSCR 合理 |
 | `test_tax_vat.py` | 33 | 设备不含税原值与期初留抵手算、留抵池滚动递推、12% 附加随实缴为 0 归零、宽限期后年金/等额本金重摊与末年结清、**24 组参数化组合（2 VAT × 3 宽限期 × 2 还款 × 2 退税开关）会计大恒等式**、关 VAT 无宽限期与原生 `financing` 逐元相等 |
 | `test_uncertainty.py` | 7 | LHS 分层边际均匀性（每箱恰好 1 个样本）、同 seed 完全可复现、样本 IRR 手算折现复核、SRC 方向剥离 Spearman 伪相关、**仅扰动折现率时 IRR 差 `<1e-12` 且折现率对 IRR 的 SRC≈0**、5 组压力测试单调与极端生存压力亏损、Spearman 零方差无警告 |
 | `test_market_calendar.py` | 16 | 常数 $B, C$ 展开与原生 `build_price_series` 最大差 `0.0`、月度 CSV 解析往返与 12 个月校验、江苏全假期 11:00–15:00 覆盖、浙江仅前三天 9:00–15:00 且第 4 天电价分毫未变进入跳过审计、山东/广东拒绝节假日覆盖、非覆盖日原电价零扰动（逐时比对差 0.0）与跨月基数差异核验、停产保安负荷削减与快照重放指纹一致、文本解析器与篡改拦截 |
-| `test_v040_integration.py` | 9 | v0.4.0 公开 API 与版本号导出、5 张新 Plotly 图生成与 traces 非空、`build_v040_extended_tables` 并入 Excel/HTML 导出、CLI `risk` / `sizing --powers` / `policies` 日历子进程端到端及 `verify` 复算（含日历快照重放与篡改退出码 3）、Streamlit 第 9 标签页 5 子面板 AppTest 切换无异常 |
+| `test_v040_integration.py` | 9 | v0.1.0 公开 API 与版本号导出、5 张新 Plotly 图生成与 traces 非空、`build_v040_extended_tables` 并入 Excel/HTML 导出、CLI `risk` / `sizing --powers` / `policies` 日历子进程端到端及 `verify` 复算（含日历快照重放与篡改退出码 3）、Streamlit 第 9 标签页 5 子面板 AppTest 切换无异常 |
 | `test_spot_mpc.py` | 11 | **现货双结算三层账户恒等式残差 `<1e-12` 元**、对称免考带宽边界（带宽内罚款 0 / 带宽外按超量线性计罚）、`perfect >= max(MPC, DA)` 上界定理、SOC 与功率及日放电预算约束、MILP 0-1 硬互斥下默认非理想效率（RTE=0.88）三策略逐时无同时充放防回归测试、自定义价格序列来源标注 |
 | `test_revenue_stacking.py` | 4 | **收益分项对账恒等式残差 `<1e-6` 元**、非强制参与下 `V_stack >= V_base` 支配性质、DR 响应收入与套利收入不重复计价、最低完成度与缺额罚款方向、`max_dr_days` 中标天数硬上限、`fixed_dr_days` 强制参与允许负增量如实呈现、盈亏平衡补贴 `s*` 二分单调收敛性、零同时充放 |
 | `test_debt_sculpting.py` | 5 | 塑形内点还本年 DSCR 精确贴合 `target_dscr`、宽限期还本为 0 且 `ICR` 底线校验、**单遍 O(T) 计算结果与原生 `compute_financing_report` 逐年税额/本息/余额全列平价一致**、LTV 上限瓶颈识别与压力情景下塑形 `L_max` 优势、宽限期在禁气球款下压缩 `L_max` 的数学机理、50 次二分边界精度 |
 | `test_augmentation.py` | 4 | 新旧簇并联可用容量与簇群综合 SOH 曲线精确公式、PCS 功率不变约束、`b=0` 基线与原生 `simulate_project` 逐元一致、增容 CAPEX 时点（`k-1`）与运维/残值叠加口径、`c_aug*` 闭式解析解回代残差 `<1e-6` 元（源码实测 ~1e-10）、报价高于 `c_aug*` 时负增益如实保留、非法参数拒绝 |
 | `test_copula_risk.py` | 5 | **`independent` 与 `adverse_tail` 两组方案四因子样本多重集逐点完全一致**（分层最大误差 `<1e-12`）、预设矩阵严格正定与 Cholesky 成功、自定义非对称/非对角 1/非正定/越界矩阵拒绝、CRN 同种子可复现、最坏 `k=max(1, ceil(alpha*N))` 样本 CVaR 手算复核、尾部样本偏离归因表行数与列名、理论 Spearman 公式 |
 | `test_v050_integration.py` | 6 | 包版本号一致性（当前 `0.6.0`）与全部公开符号包根导出、`default_v050_options` 与 CLI parser 默认参数**逐字段一致**、5 张新图生成/序列化与来源脚注、跨模块 Excel Sheet 名长度 `<31` 与 `openpyxl` 可读性、扩展汇总表合并、快照自生成重放 PASS 与表哈希篡改拒绝、CLI 五个子命令子进程端到端 + `verify` 快照 PASS/标量篡改 rc=3/配置篡改 rc=3/经典财务核验通过、Streamlit 第 10 标签页（5 子面板） AppTest 切换及按钮实跑无异常 |
-| `test_v060_core_modules.py` | 38 | 【v0.6.0】**模块 21**：向量与原版标量 `evaluate_financials` 在抽样情景下 10 项指标逐元素对账、财务恒等式与直方图分箱概率和、LHS/蒙特卡洛同种子可复现性、非有限/非法参数拒绝；**模块 22**：Kendall τ=(2/π)arcsin(ρ) 与 ν 无关理论核验、高斯/Student-t 载荷相关与经验 Kendall τ 一致性、边际分层秩重排最大分位偏差、同 CRN 下边际多重集一致性、代表因子对有限 q 经验尾部条件概率与 `multivariate_t.cdf` 理论精确值二项标准误核验、渐近 λ∞ 公式与高斯 0 极限、扩容 k 计算；**模块 23**：两阶段 MILP 求解状态、日前/实时 0-1 硬互斥最大重叠极小、SOC 递推与期末库存下限、免考带宽边界罚款、`_settle_one_strategy` 双结算恒等式残差、RU 与离散 k 在 αS 整数下严格相等、样本外独立价格流回测、参数越界拒绝 |
-| `test_v060_integration.py` | 7 | 【v0.6.0 集成】包版本 `0.6.0` 与 `pyproject.toml` 同步、18 个 v0.6 公开符号包根导出；CLI 子进程运行 `ensemble`/`tcopula`/`cvar-bid` 导出全部 CSV/JSON/Excel，随后 `verify --input-dir` 三种模式快照自生成重放 PASS（rc=0）、篡改核心指标 rc=3、篡改配置拒绝；Streamlit 第 11 标签页 3 个子面板 AppTest 端到端实跑（向量引擎自动跑与对账表渲染、Student-t 方案切换与扩容明细表、CVaR MILP 快算按钮点击后 KPI 与前沿表渲染且无 exception） |
+| `test_v060_core_modules.py` | 38 | 【v0.1.0】**模块 21**：向量与原版标量 `evaluate_financials` 在抽样情景下 10 项指标逐元素对账、财务恒等式与直方图分箱概率和、LHS/蒙特卡洛同种子可复现性、非有限/非法参数拒绝；**模块 22**：Kendall τ=(2/π)arcsin(ρ) 与 ν 无关理论核验、高斯/Student-t 载荷相关与经验 Kendall τ 一致性、边际分层秩重排最大分位偏差、同 CRN 下边际多重集一致性、代表因子对有限 q 经验尾部条件概率与 `multivariate_t.cdf` 理论精确值二项标准误核验、渐近 λ∞ 公式与高斯 0 极限、扩容 k 计算；**模块 23**：两阶段 MILP 求解状态、日前/实时 0-1 硬互斥最大重叠极小、SOC 递推与期末库存下限、免考带宽边界罚款、`_settle_one_strategy` 双结算恒等式残差、RU 与离散 k 在 αS 整数下严格相等、样本外独立价格流回测、参数越界拒绝 |
+| `test_v060_integration.py` | 7 | 【v0.1.0 集成】包版本 `0.6.0` 与 `pyproject.toml` 同步、18 个 v0.1 公开符号包根导出；CLI 子进程运行 `ensemble`/`tcopula`/`cvar-bid` 导出全部 CSV/JSON/Excel，随后 `verify --input-dir` 三种模式快照自生成重放 PASS（rc=0）、篡改核心指标 rc=3、篡改配置拒绝；Streamlit 第 11 标签页 3 个子面板 AppTest 端到端实跑（向量引擎自动跑与对账表渲染、Student-t 方案切换与扩容明细表、CVaR MILP 快算按钮点击后 KPI 与前沿表渲染且无 exception） |
 | `test_adaptive_envelope.py` | 25 | 【自适应策略包络】合成扰动参数校验与往返、基准价格构建天数权重和=365、包络矩阵 `P@W^T` 与手算点积复算一致、包络策略 `verify_policy` 严格物理可行与互斥、子模 L1 归一化覆盖单调性、`solve_milp_exact` 二元互斥在强负电价下严格大于正则 `solve_lp`（`477.92` vs `384.09` 元）且包络 `452.34` 严格介于其间、金融桥接中性点及 0.8/1.2 倍与 `FastEnsembleEngine` NPV 误差 `0.0`、极端曲线含闲置保底 NPV/收益非负、负载启用拒绝、包络样本外下界违例=0、吞吐基准结构、双层保本认证误保本=0；包根 6 符号导出、CLI 默认参数与 API `inspect.signature` 逐项一致、CLI 子进程端到端 7 文件导出与非法参数退出码 `2`、Streamlit `AppTest` 真实点击 `v6_env_run_btn` 按钮渲染 Violin 图与 KPI 并验证 `collect_v060_export_tables` 导出合并 |
 | `test_beam_recompose.py` | 34 | 【片段束搜索精调】块参数/SOC桶参数类型与边界校验、`BeamDayResult` 数组拷贝隔离、离线片段常数精确只读、外广播等价性；常规/压力/5 类极端价格（强负、全负、全零、单尖峰、平坦）8 项物理约束与双侧夹逼对 MILP；纯包络保底开启/关闭一致；**monkeypatch 禁用 `solve_lp`/`solve_milp_exact` 后在线 `solve_day` 仍正常输出（证明零求解器）**；跨实例与调用顺序确定性、不改原包络矩阵；与 `run_reconciliation` 同样本逐点对账（atol=1e-3）、与 `evaluate_scenarios` 财务桥 NPV 样本一致；`npv_compare_df` 增量列独立复算、总体采用比例加权对账、帕累托表自洽、month 分组与复用 engine 不重建；包根导出、CLI 默认无 beam 产物且主 Excel 仍 5 Sheet、CLI 开 beam 独立导出、非法参数 rc=2；图 49/50 四象限非空 trace 防呆；示例脚本快档子进程；Streamlit `AppTest` 实点 `v6_beam_run_btn` 与三种缓存组合的导出隔离 |
 | `test_causal_market.py` | 16 | 【因果非预见双结算】包根导出与版本一致、合成价格种子可复现、AR(1) 预测器强制按序观测与第 0 步真值核验、闭式物理安全盾 600 组随机压力与非有限输入拒绝、双结算手算逐项复算与 `spot_mpc` 交叉对账 `<1e-9` 元、随机 LP `S=1, λ=0` 严格退化等价确定性 LP、篡改未来实时价后非预见动作差严格 `0.0`、固定申报完美 MILP 负电价无同时充放与上界支配、联合自由申报精确 MILP 线性化残差 `<1e-5` 元及考核费率抑制虚报套利、PWL `monkeypatch` 禁调求解器且向量化与串行 `<1e-9` 一致、小档全量闭合与桥对账、CLI 保持 17 子命令及 `spot --causal-audit` 开关隔离、在线因果 RLS 非预见与错误初值收敛、自定义预测器默认零侵入逐位一致、稳健性块 Bootstrap 冻结 JSON 自洽与重放误差 `<1e-9`、Streamlit 因果专区 AppTest 点击实时重算按钮跑通 |
@@ -4160,18 +4160,18 @@ PYTHONPATH=src pytest tests/test_contract_coopt.py tests/test_contract_coopt_doc
 ```text
 bess-arbitrage/
 ├── app.py                              # Streamlit 一键启动入口（自动优先加载本仓库 src/）
-├── pyproject.toml                      # 包元数据（v0.6.0）、依赖、bess-arbitrage 入口、pytest/ruff 配置
-├── requirements.txt                    # 7 个纯运行依赖（pip install -r requirements.txt 即可跑网页与全部 v0.3–v0.6 新功能）
+├── pyproject.toml                      # 包元数据、依赖、bess-arbitrage 入口、pytest/ruff 配置
+├── requirements.txt                    # 7 个纯运行依赖（pip install -r requirements.txt 即可跑网页与全部 v0.1–v0.1 新功能）
 ├── requirements-dev.txt                # 开发与测试依赖（pytest、ruff）
 ├── Makefile                            # 常用命令快捷方式（test / lint / run 等）
 ├── README.md                           # 项目说明（36 个自动表区块与实时引擎输出逐字核验）
 ├── LICENSE                             # MIT 开源许可证
-├── CHANGELOG.md                        # 版本变更记录（含 v0.3.0–v0.6.0 完整变更、口径说明与审计修复记录）
+├── CHANGELOG.md                        # 版本变更记录（含 v0.1.0–v0.1.0 完整变更、口径说明与审计修复记录）
 ├── CONTRIBUTING.md                     # 贡献指南（含官方电价来源审核规范）
 ├── .gitignore                          # 忽略缓存、虚拟环境、outputs/、*.zip 与密钥文件
 ├── .github/workflows/ci.yml            # GitHub Actions：Python 3.10/3.11/3.12 上 ruff + pytest
 ├── src/bess_arbitrage/                 # 纯 Python 核心包（不依赖 Streamlit，可独立 pip 安装）
-│   ├── __init__.py                     # 包版本号（0.6.0）与公开 API 导出（含全部 v0.3–v0.6 类与函数）
+│   ├── __init__.py                     # 包版本号（0.6.0）与公开 API 导出（含全部 v0.1–v0.1 类与函数）
 │   ├── __main__.py                     # 支持 python -m bess_arbitrage
 │   ├── models.py                       # SimulationConfig 等不可变 dataclass、参数校验、克隆与 SHA-256 指纹
 │   ├── tariff.py                       # 分时电价规则、4 个演示预设、CSV 解析与全年时间序列展开
@@ -4182,28 +4182,28 @@ bess-arbitrage/
 │   ├── sensitivity.py / sizing.py      # 单/双因素敏感性分析与容量×时长笛卡尔网格全仿真寻优
 │   ├── scenarios.py                    # 4 个一键组合演示场景的唯一真源（网页 / CLI / 测试共用）
 │   ├── hand_check.py                   # 两个可闭式手算的标准验证算例配置与理论值
-│   ├── billing.py                      # 【v0.3.0】月度账单拆解、基本电费分段/折扣、14 行对账桥与计费方式比选
-│   ├── financing.py                    # 【v0.3.0】还本付息、直线折旧、FIFO 亏损池、税收优惠、全投资税后与资本金指标
-│   ├── policy_tariffs.py               # 【v0.3.0】4 省官方分时比例政策库、来源链接与 policy_to_config
-│   ├── degradation_life.py             # 【v0.3.0】四点雨流计数、S-N 幂律寿命、Miner 损伤与 DOD 分箱
-│   ├── advanced_sizing.py              # 【v0.4.0】PCS 分离计价二维全 LP 寻优、成本锚定与错配机会成本/Pareto 计算
-│   ├── emc.py                          # 【v0.4.0】EMC 三模式双主体现金流分配、守恒对账与投资方杠杆融资
-│   ├── tax_vat.py                      # 【v0.4.0】增值税留抵滚动抵扣、12% 附加、宽限期摊还与双重会计恒等式
-│   ├── uncertainty.py                  # 【v0.4.0】LHS 拉丁超立方抽样、分位数/超越概率、SRC 与复合压力测试
-│   ├── market_calendar.py              # 【v0.4.0】月度 B_m/C_m 浮动基数、官方节假日最小干预深谷覆盖、停产负荷与快照重放
-│   ├── spot_mpc.py                     # 【v0.5.0】现货三层账户双结算、免考带宽考核、滚动 MPC 与 MILP 0-1 硬互斥三策略
-│   ├── revenue_stacking.py             # 【v0.5.0】峰谷套利 + 需求响应 DR 联合 MILP、双结算口径与 18 次二分盈亏平衡补贴
-│   ├── debt_sculpting.py               # 【v0.5.0】DSCR 偿债塑形单遍 O(T) 精确结税、同本金对比与二分最大可贷 L_max
-│   ├── augmentation.py                 # 【v0.5.0】新旧簇并联增容全 LP 寻优、簇群 SOH 与盈亏平衡报价闭式解 c_aug*
-│   ├── copula_risk.py                  # 【v0.5.0】高斯 Copula 分层秩重排、CRN 受控实验、VaR/CVaR 与尾部因子归因
-│   ├── v050_service.py                 # 【v0.5.0】v0.5 模块统一服务入口、默认参数真源、Excel 表映射与快照构建/重放核验
-│   ├── fast_ensemble.py                # 【v0.6.0】模块 21：8 因子 LHS 抽样极速向量化多年全现金流产线（10 项指标与标量函数对账）
-│   ├── copula_t_tail.py                # 【v0.6.0】模块 22：Student-t 肥尾 Copula、Kendall τ 统一标定、有限 q 理论尾部相依对账与 R 次重复扩容实验
-│   ├── cvar_bidding.py                 # 【v0.6.0】模块 23：Mean-CVaR 两阶段随机 MILP 现货投标、日前静态基线、独立样本外回测与 RU 对账
-│   ├── v060_service.py                 # 【v0.6.0】v0.6 模块统一服务层：默认参数真源、Excel/CSV 映射与 strict_hash / milp_invariants 双模式快照核验
+│   ├── billing.py                      # 【v0.1.0】月度账单拆解、基本电费分段/折扣、14 行对账桥与计费方式比选
+│   ├── financing.py                    # 【v0.1.0】还本付息、直线折旧、FIFO 亏损池、税收优惠、全投资税后与资本金指标
+│   ├── policy_tariffs.py               # 【v0.1.0】4 省官方分时比例政策库、来源链接与 policy_to_config
+│   ├── degradation_life.py             # 【v0.1.0】四点雨流计数、S-N 幂律寿命、Miner 损伤与 DOD 分箱
+│   ├── advanced_sizing.py              # 【v0.1.0】PCS 分离计价二维全 LP 寻优、成本锚定与错配机会成本/Pareto 计算
+│   ├── emc.py                          # 【v0.1.0】EMC 三模式双主体现金流分配、守恒对账与投资方杠杆融资
+│   ├── tax_vat.py                      # 【v0.1.0】增值税留抵滚动抵扣、12% 附加、宽限期摊还与双重会计恒等式
+│   ├── uncertainty.py                  # 【v0.1.0】LHS 拉丁超立方抽样、分位数/超越概率、SRC 与复合压力测试
+│   ├── market_calendar.py              # 【v0.1.0】月度 B_m/C_m 浮动基数、官方节假日最小干预深谷覆盖、停产负荷与快照重放
+│   ├── spot_mpc.py                     # 【v0.1.0】现货三层账户双结算、免考带宽考核、滚动 MPC 与 MILP 0-1 硬互斥三策略
+│   ├── revenue_stacking.py             # 【v0.1.0】峰谷套利 + 需求响应 DR 联合 MILP、双结算口径与 18 次二分盈亏平衡补贴
+│   ├── debt_sculpting.py               # 【v0.1.0】DSCR 偿债塑形单遍 O(T) 精确结税、同本金对比与二分最大可贷 L_max
+│   ├── augmentation.py                 # 【v0.1.0】新旧簇并联增容全 LP 寻优、簇群 SOH 与盈亏平衡报价闭式解 c_aug*
+│   ├── copula_risk.py                  # 【v0.1.0】高斯 Copula 分层秩重排、CRN 受控实验、VaR/CVaR 与尾部因子归因
+│   ├── v050_service.py                 # 【v0.1.0】v0.1 模块统一服务入口、默认参数真源、Excel 表映射与快照构建/重放核验
+│   ├── fast_ensemble.py                # 【v0.1.0】模块 21：8 因子 LHS 抽样极速向量化多年全现金流产线（10 项指标与标量函数对账）
+│   ├── copula_t_tail.py                # 【v0.1.0】模块 22：Student-t 肥尾 Copula、Kendall τ 统一标定、有限 q 理论尾部相依对账与 R 次重复扩容实验
+│   ├── cvar_bidding.py                 # 【v0.1.0】模块 23：Mean-CVaR 两阶段随机 MILP 现货投标、日前静态基线、独立样本外回测与 RU 对账
+│   ├── v060_service.py                 # 【v0.1.0】v0.1 模块统一服务层：默认参数真源、Excel/CSV 映射与 strict_hash / milp_invariants 双模式快照核验
 │   ├── adaptive_envelope.py            # 【深度强化】自适应重调度策略包络引擎：MILP 严格互斥金标准、子模覆盖精选、吞吐基准与双层保本认证
 │   ├── beam_recompose.py               # 【深度强化】片段重组束搜索精调引擎：片段拼接 + SOC 分桶剪枝 + 纯包络严格保底与双侧夹逼
-│   ├── html_report.py                  # 【v0.3.0】自包含单文件离线交互 HTML 报告（内嵌 plotly.js、打印/PDF 友好）
+│   ├── html_report.py                  # 【v0.1.0】自包含单文件离线交互 HTML 报告（内嵌 plotly.js、打印/PDF 友好）
 │   ├── analytics_summary.py            # 扩展摘要中文表与扩展 Excel Sheet 字典合并、批量导出
 │   ├── export.py                       # 基础 Excel / CSV / Markdown / JSON / 可复现 ZIP 导出与 manifest 哈希
 │   ├── labels.py / _parse.py / exceptions.py  # 中文标签、参数解析辅助与自定义异常
@@ -4221,12 +4221,12 @@ bess-arbitrage/
 │   ├── robust_policy_charts.py           # 【本轮图表】图 59–61 Plotly 绘图函数（与冻结 JSON 同源渲染）
 │   ├── webapp_robust_policy.py           # 【本轮界面】Streamlit 高波动 PARB 实验台与山东五段电价精算台（挂载于前沿市场页）
 │   ├── ui_state.py                     # Streamlit session_state 与 SimulationConfig 双向无损映射
-│   ├── cli.py                          # CLI 17 子命令实现（含 adaptive-reopt）及经典、日历与 v0.5/v0.6 快照重放核验
+│   ├── cli.py                          # CLI 17 子命令实现（含 adaptive-reopt）及经典、日历与 v0.1/v0.1 快照重放核验
 │   ├── webapp.py                       # Streamlit 主界面（11 个顶层标签页，纯视图与交互层）
-│   ├── webapp_v040.py                  # 【v0.4.0】第 9 标签页「进阶决策实验室」5 子面板与缓存重计算封装
-│   ├── webapp_v050.py                  # 【v0.5.0】第 10 标签页「前沿市场与风控」5 子面板、非正定矩阵友好拦截与缓存导出收集
-│   ├── webapp_v060.py                  # 【v0.6.0】第 11 标签页 3 子面板 + 底部自适应策略包络/片段束搜索独立扩展专区与导出合并
-│   └── readme_tables.py                # README 36 个自动表格的统一实时计算函数（含 6 个 v0.6 表，与图表共享缓存）
+│   ├── webapp_v040.py                  # 【v0.1.0】第 9 标签页「进阶决策实验室」5 子面板与缓存重计算封装
+│   ├── webapp_v050.py                  # 【v0.1.0】第 10 标签页「前沿市场与风控」5 子面板、非正定矩阵友好拦截与缓存导出收集
+│   ├── webapp_v060.py                  # 【v0.1.0】第 11 标签页 3 子面板 + 底部自适应策略包络/片段束搜索独立扩展专区与导出合并
+│   └── readme_tables.py                # README 36 个自动表格的统一实时计算函数（含 6 个 v0.1 表，与图表共享缓存）
 ├── examples/
 │   ├── README.md                       # 示例与手算详细推导说明
 │   ├── demo_commercial_export_demand.json# 组合 3：商业综合体自用与余电上网（演示电价+演示负荷）
@@ -4242,15 +4242,15 @@ bess-arbitrage/
 │   ├── load_typical_24h_template.csv     # 典型日 24 小时负荷 CSV 模板（演示数据）
 │   ├── tariff_template.csv              # 电价规则 CSV 导入模板
 │   ├── demo_causal_market.py              # 【因果现货】双结算信息价值桥演示（frozen / quick / full 三模式）
-│   ├── demo_v040_modules.py              # 【v0.4.0】五大进阶模块可执行 Python 示例脚本
-│   ├── demo_v050_modules.py              # 【v0.5.0】五大前沿模块公开 API 示例脚本（支持快速模式与 --full 模式）
-│   ├── demo_v060_modules.py              # 【v0.6.0】三大规模化/尾部/投标模块公开 API 示例脚本（支持快速模式与 --with-resolution 百万扩容）
+│   ├── demo_v040_modules.py              # 【v0.1.0】五大进阶模块可执行 Python 示例脚本
+│   ├── demo_v050_modules.py              # 【v0.1.0】五大前沿模块公开 API 示例脚本（支持快速模式与 --full 模式）
+│   ├── demo_v060_modules.py              # 【v0.1.0】三大规模化/尾部/投标模块公开 API 示例脚本（支持快速模式与 --with-resolution 百万扩容）
 │   ├── demo_adaptive_envelope.py          # 【深度强化】自适应包络引擎公开 API 示例脚本（快速模式与 --full 百万吞吐模式）
 │   ├── demo_fragment_beam_recompose.py   # 【深度强化】片段束搜索精调示例：单日轨迹对账、样本外精度/帕累托与 15 年 NPV 配对（含 --full/--update-docs/--render-png）
 │   ├── demo_robust_policy.py             # 【本轮示例】PARB-SNAP 高波动对照与山东五段电价精算快速示例（支持 quick / full）
 │   ├── demo_snap_guard.py                  # 【本轮示例】闭式手算对拍、跨日囤电逐小时解剖与 DELIVER-Guard 配对演示
-│   ├── monthly_base_price_demo.csv       # 【v0.4.0】12 个月 B_m/C_m 示例表（演示基数）
-│   └── holiday_dates_demo.csv            # 【v0.4.0】春节/五一/国庆示例日期（演示放假日期）
+│   ├── monthly_base_price_demo.csv       # 【v0.1.0】12 个月 B_m/C_m 示例表（演示基数）
+│   └── holiday_dates_demo.csv            # 【v0.1.0】春节/五一/国庆示例日期（演示放假日期）
 ├── scripts/
 │   ├── export_readme_charts.py         # 渲染 01–42 号共 27 张引擎 PNG（支持 --only 过滤）并自动回填 README 36 个自动表
 │   ├── export_adaptive_envelope_charts.py # 【深度强化】导出图 46、47 并固化 docs/adaptive_envelope_benchmark.json
@@ -4292,29 +4292,29 @@ bess-arbitrage/
 - 面向真实工商业场景扩展“负荷曲线—防逆流—余电上网—两部制需量电费”联合优化模型，实现 4n+m 变量扩展 LP 与规则策略双引擎；实测在需量电价 200 元/(kW·月) 场景下，LP 相比规则策略 NPV 高出 280.63 万元，避免规则策略盲目充电导致 16.80 万元/年需量电费超支。  
 - 建立全投资税前 IRR/NPV/静动态回收期与 5 因素敏感性、容量×时长配比寻优体系，设计手算闭式算例（含防逆流机会成本 1314 元/年精确拆解）与逐行 SOC/现金流对账机制；编写覆盖单元测试、Streamlit AppTest 端到端测试与 README 自动表逐字一致性校验的测试套件及 GitHub Actions CI。
 
-### 电费账单、税务融资与电芯寿命全链路模块（v0.3.0）
+### 电费账单、税务融资与电芯寿命全链路模块
 
 - **延伸建设“电费账单—税务融资—电芯寿命”全链路后处理分析体系**：独立开发月度电费账单引擎（支持按需量/按容量、合同核定需量分段与 260 kWh/kVA 折扣），设计 14 行「账单节省 → 引擎毛收益 → 业主分成 → 净现金流」对账桥，闭合残差为 0，并揭示“需量节省 -1.98 万元换来净总毛收益多增 1,603.61 元/年”的 LP 经济学权衡及按需量/按容量比选中“调度重优化”的价值（按容量配储后比按需量配储后少支出 8.22 万元/年）；实现含 FIFO 亏损弥补与“三免三减半”的全投资税后与资本金双口径模型（演示参数下资本金 IRR 56.09% vs 全投资税后 23.29%，会计大恒等式残差为 0）；内置山东/浙江/广东/江苏 4 套附政府原文链接的官方分时比例模板并支持半点步长自动对齐；实现 ASTM 四点雨流计数与 Miner 损伤评估（k=1 时 DOD 加权等效循环 573.39 次与引擎 EFC 完全一致）。以随机不变量（性质）测试、16 个 README 自动表逐字一致性校验与离线自包含 HTML 报告保障工程质量。
 
 上述全部模型的严格数学推导、约束证明与工程边界详见 [`docs/methodology.md`](docs/methodology.md)。
 
-### 容量/功率计价、EMC 双主体与增值税融资风控（v0.4.0）
+### 容量/功率计价、EMC 双主体与增值税融资风控
 - **量化 PCS 功率独立计价与 EMC 合同结构对投资决策的影响**：将 CAPEX 拆分为电池/PCS/固定场站三段并做二维全 LP 寻优，揭示纯 kWh 计价在默认演示锚定下会错选 1,000 kW 功率、产生 5.92 万元 NPV 机会成本；构建 EMC 三种合同（折扣电价、收益分成、固定租金）业主—投资方双主体现金流守恒模型，并叠加贷款测算投资方资本金 IRR（42.85%–47.43%）。
 - **补齐增值税留抵与贷款宽限期、不确定性量化与官方节假日日历风控能力**：建模设备 13% 进项留抵滚动抵扣、12% 附加与不含税折旧，量化宽限期（0–2 年）使资本金 IRR 从 53.03% 升至 67.35% 但最小 DSCR 从 1.95 降至 1.53 的权衡；采用拉丁超立方抽样逐样本重跑 LP 输出 IRR/NPV 分位数与 SRC 归因，结合复合压力测试识别极端情景下 DSCR 跌破 1（0.87）的违约风险；实现江苏/浙江官方节假日深谷最小干预覆盖与 SHA-256 快照精确重放。
 
-### 现货双结算滚动 MPC、DR 收益叠加与尾部风控（v0.5.0）
+### 现货双结算滚动 MPC、DR 收益叠加与尾部风控
 - **构建独立储能现货双结算与滚动 MPC 交易仿真模块，并通过对抗审计根治物理互斥漏洞**：实现中长期 CfD + 日前 + 实时偏差三层账户结算与 10% 免考带宽考核（账户恒等式对账残差 `<1e-12` 元），对比静态日前、滚动 MPC（6h 窗口/每小时重解）与完美预见上界；在审计中发现纯 LP 微正则在满充边界会被“同时充放烧损耗规避考核罚款”击穿，升级为 **0-1 变量 MILP 硬互斥**并新增非理想往返效率回归测试，默认算例 MPC 净结算 `2,473.90` 元、较日前多赚 `+164.24` 元（捕获上界改善空间 `92.96%`），同时充放精确为 `0`。
 - **实现需求响应多市场收益叠加与 DSCR 偿债塑形，量化“账面补贴≠净收益”与“银行安全≠股东 IRR 最高”**：构建峰谷套利与 DR 联合 MILP（承诺功率、最低完成度、中标天数上限与缺额罚款），以 18 次二分求非光滑盈亏平衡补贴 $s^*$，实测 30 天窗口 DR 毛收入 `11,250` 元在扣除被挤占的 `5,220` 元峰时套利机会成本后净增 `+6,030` 元；基于原生亏损结转税盾推导单遍 O(T) 精确偿债塑形递推（免迭代），揭示同本金下塑形节息 `7.66` 万元但股东 IRR 从 `54.30%` 降至 `36.57%` 的正杠杆久期机理，以及 0.55× 压力情景下塑形可贷额度较等额本息高 `+10.06%`、而 1 年宽限期在禁气球款约束下反而压低 `L_max` 的信贷规律。
 - **建立电芯增容全周期寻优与高斯 Copula 尾部不利共振风控体系**：构建新旧簇并联 SOH 模型并逐年重跑全生命周期 LP，利用 NPV 对增容报价的仿射性质闭式求解最高可接受报价 $c_{\text{aug}}^*$（最优方案 ΔNPV `+30.03` 万元而 IRR 微降 `0.98` pct，阐释 NPV 与 IRR 背离）；基于 Cholesky 高斯 Copula + 分层分位点秩重排 + 公共随机数（CRN）实现“边际样本多重集严格不变（误差 `~1e-16`）”的受控相关实验，默认 `N=96/方案、α=0.05` 全样本真实仿真重算 VaR/CVaR 与尾部因子偏离归因；全链路打通 CLI 快照（SHA-256 配置指纹 + 表格规范化哈希）一键 `verify` 重放与篡改拦截（退出码 3），并配套动态发现全部 17 个子命令的 `--help` 防崩溃回归测试。
 
 
-- **v0.6.0 自适应重调度策略包络深化（在线策略包络）**：
+- **v0.1.0 自适应重调度策略包络深化（在线策略包络）**：
 - **设计并实现自适应重调度策略包络引擎（`adaptive_envelope.py`），在电价形态剧变下实现严格物理可行的万倍级在线重排**：针对固定首年排班假设在峰谷价差压缩、午间光伏深谷迁移与尖峰冲击下的严重失真（实测固定轨迹相对 MILP 真值 MAPE 达 42.28%–59.84%），提出“离线 LP 多面体极点挖掘 + 子模 L1 归一化覆盖贪心精选（默认 K=28 含全零闲置保底）+ 在线 `P@W^T` 矩阵乘评估”框架，在与预建稀疏矩阵 HiGHS LP 的**同粒度公平基线**对比下实现百万情景重排实测加速 **`18,269.66×`**（`0.9304 s` vs `4.7215 h`）。严格证明包络收益是严格互斥 MILP 全局最优的**保守下界**（样本外下界违例 0 次、物理最大残差 `2.84×10⁻¹³`），并在测试中发现原版带防对倒微正则与事后消去的 LP 在极端负电价曲线上仅返回次优解（`384.09` 元 vs 真 MILP `477.92` 元），改用无正则 0-1 `solve_milp_exact` 作为对账金标准；进一步设计辅助电费独立解耦的财务桥接与基于 `G* = 182,027.10` 元/年阈值的**双层充分保本认证**，在 10 万年度合成形态压力演示中实现 `99.95%` 情景免 LP 放行、临界样本救回 `60.0%` 真保本机会且误保本 `0` 次，重排灵活性带来 15 年 NPV 均值增益 **`+97.23` 万元**（固定轨迹 NPV<0 概率 `24.90%` 降至重排 `0.00%`，仅合成演示分布内结论）。
 
-- **v0.6.0 片段重组束搜索精调深化（离散启发式精调与双侧夹逼）**：
+- **v0.1.0 片段重组束搜索精调深化（离散启发式精调与双侧夹逼）**：
 - **设计并实现片段重组束搜索精调引擎（`beam_recompose.py`），在严格物理可行与纯包络保底前提下将重排缺口中位数压至 0.10%**：针对精选策略包络整柱照搬存在的离散覆盖瓶颈（K=28 柱样本外常规缺口均值 3.11%），提出“离线片段常数预计算 + 日时间块跨块拼接 + 累计吞吐/SOC 均匀网格分桶合并剪枝 + 纯包络显式点积严格保底”机制，把 28 根柱的局部优势时段重组为全局新排班，使样本外常规缺口均值降至 **1.20%**（中位 **0.10%**），优于约 370 根全候选柱整柱照搬（1.46%）；严格证明 `0 ≤ V_env(p) ≤ V_beam(p) ≤ V_MILP(p)` 双侧夹逼（400 样本对账 0 违例、物理残差 `2.84e-13`）并通过禁用求解器 monkeypatch 测试验证在线零 LP/MILP 调用，单代表日实测 **`0.666 ms`**（较严格互斥 MILP 加速 **`19.91×`**）；配对 10,000 情景财务桥显示 15 年全投资税前 NPV 较纯包络再增 **`+5.46` 万元**，且日均等效循环 EFC 不增反微降（`1.6463 → 1.6445` 次/日）。完整记录并解释了“凸包内插值无效”与“覆盖导向 1-swap 过拟合”两项负面实证。
 
-### 大规模向量化计算、肥尾 Copula 与随机投标优化（v0.6.0）：设计并实现固定物理轨迹下严格等价原版 `evaluate_financials` 的 8 因子全指标向量化引擎（支持非整数运行年 `frac`、非常规现金流网格+二分 IRR 求根，10 项指标对账误差 `<1e-9` 元），实测同模型同指标吞吐加速约 3,688×；构建同 Kendall τ + CRN + 逐列中点分层秩重排的 Student-t 肥尾 Copula 受控实验框架（理论/有限 q 精确概率与二项置信带 Z 分数核验），揭示肥尾共振下“均值几乎不变但 CVaR95 由 +5.07 万恶化为 -24.46 万”的尾部非线性风险，并通过全网格统一 R=40 实验验证 CVaR 尾部样本精确 10,000× 扩容（k=5→50,000）与 72.03× 实测标准误收敛及小样本 2.6 万元截断偏差；建立 Mean-CVaR 两阶段随机 MILP 现货投标模型（日前申报正负互斥免考带宽线性化、Rockafellar–Uryasev CVaR 线性化与整数 k 恒等验证），用统一现货结算器独立样本外回测并设计 `milp_invariants` 与 `strict_hash` 双策略快照防篡改核验机制。
+### 大规模向量化计算、肥尾 Copula 与随机投标优化：设计并实现固定物理轨迹下严格等价原版 `evaluate_financials` 的 8 因子全指标向量化引擎（支持非整数运行年 `frac`、非常规现金流网格+二分 IRR 求根，10 项指标对账误差 `<1e-9` 元），实测同模型同指标吞吐加速约 3,688×；构建同 Kendall τ + CRN + 逐列中点分层秩重排的 Student-t 肥尾 Copula 受控实验框架（理论/有限 q 精确概率与二项置信带 Z 分数核验），揭示肥尾共振下“均值几乎不变但 CVaR95 由 +5.07 万恶化为 -24.46 万”的尾部非线性风险，并通过全网格统一 R=40 实验验证 CVaR 尾部样本精确 10,000× 扩容（k=5→50,000）与 72.03× 实测标准误收敛及小样本 2.6 万元截断偏差；建立 Mean-CVaR 两阶段随机 MILP 现货投标模型（日前申报正负互斥免考带宽线性化、Rockafellar–Uryasev CVaR 线性化与整数 k 恒等验证），用统一现货结算器独立样本外回测并设计 `milp_invariants` 与 `strict_hash` 双策略快照防篡改核验机制。
 
 ---
 

@@ -212,7 +212,7 @@ from .tax_vat import (
 )
 from .uncertainty import RiskBounds, UncertaintyAnalysisResult, run_uncertainty_analysis
 
-__version__ = "0.6.0"
+__version__ = "0.1.0"
 
 
 from bess_arbitrage.contract_coopt import (
@@ -341,7 +341,7 @@ __all__ = [
     "build_correlation_matrix",
     "sample_copula_factors",
     "run_copula_risk_analysis",
-    # v0.6.0 新增能力公开 API
+    # v0.1.0 新增能力公开 API
     "EnsembleFactorBounds",
     "FastEnsembleEngine",
     "FastEnsembleResult",
@@ -360,7 +360,7 @@ __all__ = [
     "compute_ru_cvar_loss",
     "evaluate_plan_oos",
     "run_cvar_bidding_analysis",
-    # 因果非预见双结算与信息价值审计公开 API（版本号保持 0.6.0 不变）
+    # 因果非预见双结算与信息价值审计公开 API（版本号保持 0.1.0 不变）
     "CausalMarketConfig",
     "OnlineRLSAR1Predictor",
     "PriceProcessData",

@@ -63,7 +63,7 @@ def test_public_api_exports():
         "run_nonanticipation_self_check", "generate_causal_price_process",
     ):
         assert name in ba.__all__ and hasattr(ba, name)
-    assert ba.__version__ == "0.6.0"
+    assert ba.__version__ == "0.1.0"
 
 
 def test_price_process_reproducible_and_labeled():

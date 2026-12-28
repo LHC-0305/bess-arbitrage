@@ -188,11 +188,15 @@ def test_readme_new_sections_tables_match_frozen_json_verbatim() -> None:
 
     t = (ROOT / "README.md").read_text(encoding="utf-8")
 
+    docs_ext = (ROOT / "docs" / "advanced_benchmarks.md").read_text(encoding="utf-8")
+
     def _block(tag: str) -> str:
+        # 精度主表保留在 README，吞吐加速比表移入 docs/advanced_benchmarks.md；两处均强制与冻结生成一致
+        src = t if (f"<!-- BEGIN:{tag} -->" in t and f"<!-- END:{tag} -->" in t) else docs_ext
         b = f"<!-- BEGIN:{tag} -->"
         e = f"<!-- END:{tag} -->"
-        assert b in t and e in t, f"README 缺少表格标记 {tag}"
-        return t.split(b, 1)[1].split(e, 1)[0].strip("\n")
+        assert b in src and e in src, f"README 或进阶基准文档缺少表格标记 {tag}"
+        return src.split(b, 1)[1].split(e, 1)[0].strip("\n")
 
     assert _block("CF_ACC_TABLE") == closed_form_accuracy_markdown(cf)
     assert _block("CF_SPEED_TABLE") == closed_form_throughput_markdown(cf)

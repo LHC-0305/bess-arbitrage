@@ -48,7 +48,7 @@ def test_package_exports_new_symbols() -> None:
     ]
     for n in names:
         assert n in ba.__all__ and hasattr(ba, n)
-    assert ba.__version__ == "0.6.0"
+    assert ba.__version__ == "0.1.0"
 
 
 @pytest.mark.parametrize(

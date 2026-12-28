@@ -71,7 +71,7 @@ def test_pitch_and_readme_en_consistency_and_panel_wiring() -> None:
     rm = (ROOT / "README.md").read_text(encoding="utf-8")
     assert rm.index(PITCH_BEGIN) < rm.index("> **一句话定位**")
     en = (ROOT / "README.en.md").read_text(encoding="utf-8")
-    for kw in ("0.6.0", "438.032", "streamlit run app.py", "演示数据"):
+    for kw in ("0.1.0", "438.032", "streamlit run app.py", "演示数据"):
         assert kw in en
     w = (ROOT / "src" / "bess_arbitrage" / "webapp_robust_policy.py").read_text(encoding="utf-8")
     assert "render_contract_settlement_panel()" in w

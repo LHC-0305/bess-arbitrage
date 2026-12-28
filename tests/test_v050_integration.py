@@ -63,9 +63,9 @@ def _run_cli(*args: str, timeout: float = 240.0) -> subprocess.CompletedProcess:
 
 def test_v050_package_version_and_public_api() -> None:
     """包版本 0.5.0 与 pyproject 一致，五大新模块公开符号全部可从包根导入。"""
-    assert ba.__version__ == "0.6.0"
+    assert ba.__version__ == "0.1.0"
     pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
-    assert 'version = "0.6.0"' in pyproject
+    assert 'version = "0.1.0"' in pyproject
     expected = [
         "SpotSettlementParams", "SpotTradingResult", "make_demo_spot_prices", "run_spot_trading_analysis",
         "StackingParams", "StackingResult", "run_revenue_stacking_analysis",

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bess-arbitrage"
-version = "0.6.0"
+version = "0.1.0"
 description = "工商业与独立储能测算决策平台：LP/MILP调度、自适应重调度策略包络、现货MPC、收益叠加、DSCR塑形与Copula尾部风险"
 readme = "README.md"
 requires-python = ">=3.10"

@@ -155,7 +155,7 @@ def replace_marked_block(text: str, tag: str, body: str) -> str:
     return text[:s] + _wrap(tag, body.strip()) + text[e + len(e_tag) :]
 
 
-_SECTION_HEADING = "## 月度最大需量电费盾与 MFR 交割保全、4 倍样本独立盲测实测（v0.6.0 增量强化）"
+_SECTION_HEADING = "## 月度最大需量电费盾与 MFR 交割保全、4 倍样本独立盲测实测（v0.1.0 增量强化）"
 
 
 def render_new_section_md(ds_doc: dict[str, Any], blind_doc: dict[str, Any] | None = None, include_shot71: bool = False) -> str:

@@ -1,0 +1,175 @@
+{
+  "slug": "bess-arbitrage",
+  "project_version": "0.1.0",
+  "verified_on": "2026-12-29",
+  "demo_data_notice": "内置分时浮动系数来自已复核官方政策文件；默认负荷曲线、造价、运维成本与折现率等为演示/合成假设（非现场实测账单），IRR 不构成收益承诺。",
+  "sources": [
+    {
+      "id": "ndrc_2021_1093",
+      "name": "国家发改委分时电价机制指导原则",
+      "metric_or_scope": "发改价格〔2021〕1093号：最大系统峰谷差率超40%地区峰谷价差原则不低于4:1、其他不低于3:1，尖峰在峰段上浮原则不低于20%",
+      "value": "4:1 / 3:1",
+      "unit": "价差比",
+      "source_org": "国家发展改革委",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202107/t20210729_1292067.html",
+      "version_or_date": "2021-07-29 发布",
+      "license": "政府公开政策文件（公开引用，不另行商用再分发）",
+      "download_method": "打开官方原页查阅全文或自行归档",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "本次直接打开发改委原页核对文号与正文：最大系统峰谷差率超40%地区4:1、其他3:1，尖峰在峰段基础上上浮原则不低于20%。"
+    },
+    {
+      "id": "sd_2026_68",
+      "name": "山东省现行分时浮动系数（sd_2026_68）",
+      "metric_or_scope": "尖峰/峰/平/谷/深谷浮动系数及年度时段小时上限",
+      "value": "2.0 / 1.7 / 1.0 / 0.3 / 0.1",
+      "unit": "倍（相对浮动基数）",
+      "source_org": "山东省发改委等三部门；济南市发改委转发",
+      "url": "https://jndpc.jinan.gov.cn/col/col2191/art/2026/art_34386df0ed6d4a3ea80720d55da3709e.html",
+      "version_or_date": "2026-10-01 起执行（鲁发改价格函〔2026〕68号，2026-09-07）",
+      "license": "政府公开政策文件",
+      "download_method": "网页查阅或用仓内官方政策一键载入",
+      "verification_status": "已复核",
+      "used_in_model": true,
+      "evidence_note": "原文核对高峰上浮70%、低谷下浮70%、尖峰上浮100%、深谷下浮90%；68号函原文核对年度谷/峰上限2628h、尖峰/深谷上限1500h。浮动基数不含分摊损益等非浮动项。",
+      "model_values": {
+        "policy_key": "sd_2026_68",
+        "ratios": {
+          "尖峰": 2.0,
+          "峰": 1.7,
+          "平": 1.0,
+          "谷": 0.3,
+          "深谷": 0.1
+        },
+        "annual_hour_limits": {
+          "谷含深谷": 2628,
+          "峰含尖峰": 2628,
+          "尖峰": 1500,
+          "深谷": 1500
+        }
+      }
+    },
+    {
+      "id": "zj_2026_112",
+      "name": "浙江省现行工商业分时政策（zj_2026_112）",
+      "metric_or_scope": "尖峰/峰/平/谷/深谷浮动结果比例（原2024年21号文已废止）",
+      "value": "2.05 / 1.85 / 1.0 / 0.4 / 0.2",
+      "unit": "倍（计价基数）",
+      "source_org": "浙江省发展改革委、浙江省能源局",
+      "url": "https://fzggw.zj.gov.cn/col/col1229123351/art/2026/art_8282044c7b1b469c82f5fd9d2c27a41d.html",
+      "version_or_date": "2026-05-28 生成，2026-07-01 施行",
+      "license": "政府公开规范性文件（官网标注有效）",
+      "download_method": "网页查阅或仓内官方政策一键载入",
+      "verification_status": "已复核",
+      "used_in_model": true,
+      "evidence_note": "原页核对文号浙发改价格〔2026〕112号、统一编号ZJSP-02-2026-0003、比例2.05:1.85:1:0.4:0.2；基数为上网电价+线损+系统运行费，输配电价与政府性基金不浮动，原21号文同时废止。",
+      "model_values": {
+        "policy_key": "zj_2026_112",
+        "ratios": {
+          "尖峰": 2.05,
+          "峰": 1.85,
+          "平": 1.0,
+          "谷": 0.4,
+          "深谷": 0.2
+        }
+      }
+    },
+    {
+      "id": "gd_2021_331",
+      "name": "广东省分时电价政策（gd_2021_331，不含深圳）",
+      "metric_or_scope": "峰平谷比价1.7:1:0.38，尖峰在峰段上浮25%（相对平段系数2.125）",
+      "value": "2.125 / 1.7 / 1.0 / 0.38",
+      "unit": "倍（平段基数）",
+      "source_org": "广东省发展改革委",
+      "url": "https://drc.gd.gov.cn/ywtz/content/post_3500421.html",
+      "version_or_date": "2021-10-01 起执行（粤发改价格〔2021〕331号）",
+      "license": "政府公开政策文件",
+      "download_method": "网页查阅或仓内官方政策一键载入",
+      "verification_status": "已复核",
+      "used_in_model": true,
+      "evidence_note": "原页核对文号粤发改价格〔2021〕331号、比价由1.65:1:0.5调整为1.7:1:0.38、尖峰11-12时与15-17时在峰段基础上上浮25%（1.7×1.25=2.125）。非7/8/9月高温尖峰日静态模板未展开。",
+      "model_values": {
+        "policy_key": "gd_2021_331",
+        "ratios": {
+          "尖峰": 2.125,
+          "峰": 1.7,
+          "平": 1.0,
+          "谷": 0.38
+        }
+      }
+    },
+    {
+      "id": "js_2024_574",
+      "name": "江苏省分时电价政策（js_2024_574，叠加552号基础比例）",
+      "metric_or_scope": "夏冬尖峰在峰段上浮20%（折平段2.06352），重大节日深谷在谷段下浮20%（0.3348）",
+      "value": "2.06352 / 1.7196 / 1.0 / 0.4185 / 0.3348",
+      "unit": "倍（到户平段基数）",
+      "source_org": "江苏省发展改革委",
+      "url": "http://fzggw.jiangsu.gov.cn/art/2024/6/9/art_84097_11276252.html",
+      "version_or_date": "2024-07-01 起执行（苏发改价格发〔2024〕574号）",
+      "license": "政府公开政策文件",
+      "download_method": "网页查阅或仓内官方政策一键载入",
+      "verification_status": "已复核",
+      "used_in_model": true,
+      "evidence_note": "原页核对文号苏发改价格发〔2024〕574号、夏冬尖峰以峰段为基础上浮20%、重大节日11:00-15:00在谷段基础上下浮20%。基础比例1.7196/0.4185出自仓内注册表所引苏发改价格发〔2023〕552号（552号原文PDF本次未单独逐页核）。",
+      "model_values": {
+        "policy_key": "js_2024_574",
+        "ratios": {
+          "尖峰": 2.06352,
+          "峰": 1.7196,
+          "谷": 0.4185,
+          "深谷": 0.3348
+        }
+      }
+    },
+    {
+      "id": "ndrc_2025_1656",
+      "name": "《电力中长期市场基本规则》（发改能源规〔2025〕1656号）",
+      "metric_or_scope": "中长期市场基本规则文号与各地实施细则备案节点（2026-03-01前备案）",
+      "value": "1656号",
+      "unit": "文号",
+      "source_org": "国家发展改革委、国家能源局",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202512/t20251226_1402666.html",
+      "version_or_date": "2025-12-26 发布（成文 2025-12-17）",
+      "license": "政府公开规范性文件",
+      "download_method": "打开官方通知页及附件 PDF 查阅",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "原页核实标题为《电力中长期市场基本规则》、文号发改能源规〔2025〕1656号，要求各地实施细则于2026-03-01前报国家发改委、国家能源局备案；网页通知正文未直接出现统一退出固定分时的具体日表述。"
+    },
+    {
+      "id": "pending_tou_exit_date",
+      "name": "市场化用户退出固定分时电价的全国统一执行日（线索）",
+      "metric_or_scope": "外部调研材料转述的退出分时执行日期",
+      "value": null,
+      "unit": "",
+      "source_org": "线索来源为第三方调研转述（须回溯各省正式细则核实）",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202512/t20251226_1402666.html",
+      "version_or_date": "转述称 2026-03-01（待核验）",
+      "license": "须以各地发改委正式现行文件为准",
+      "download_method": "不自动下载；人工逐省核对实施细则原文",
+      "verification_status": "待核验",
+      "used_in_model": false,
+      "evidence_note": "本次复核1656号通知页只确认细则备案时间要求，未在通知正文确认全国统一退出固定分时执行日；故标待核验且不进入基准模型，模型继续使用各官方政策模板。"
+    },
+    {
+      "id": "demo_finance_discount",
+      "name": "财务评价默认折现率与造价演示参数",
+      "metric_or_scope": "财务模型默认折现率（NPV 折现假设）及系统造价、运维比例等默认输入",
+      "value": 0.08,
+      "unit": "年化折现率（小数）",
+      "source_org": "本模型人为设定的演示参数（非央行或监管定价）",
+      "url": "https://github.com/LHC-0305/bess-arbitrage",
+      "version_or_date": "v0.1.0 当前版本默认配置",
+      "license": "代码 MIT License；参数为演示假设，不构成收益承诺",
+      "download_method": "修改界面参数或 SimulationConfig 字段重算",
+      "verification_status": "演示参数",
+      "used_in_model": true,
+      "evidence_note": "models.py 默认 discount_rate: float = 0.08（另有 EMC 模块默认0.06等），属演示参数。IRR 对价差、造价与利用小时高度敏感，不代表实际项目保底回报。",
+      "model_values": {
+        "discount_rate": 0.08
+      }
+    }
+  ]
+}

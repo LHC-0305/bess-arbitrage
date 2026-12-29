@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -108,3 +109,43 @@ def test_all_markdown_files_free_of_latex_escape_control_chars() -> None:
                 if (ord(ch) < 32 and ch not in ("\n", "\r")) or ord(ch) == 127:
                     offenders.append(f"{md.relative_to(root)}:{lineno} U+{ord(ch):04X}")
     assert not offenders, "Markdown 存在隐藏控制字符：" + ", ".join(offenders)
+
+
+def test_data_sources_manifest_offline_check_and_policy_reconciliation() -> None:
+    """来源表离线核验通过，且 4 省政策系数与代码 OFFICIAL_POLICIES 实时一致。"""
+    import subprocess
+    import sys as _sys
+
+    root = Path(__file__).resolve().parents[1]
+    proc = subprocess.run(
+        [_sys.executable, str(root / "scripts" / "verify_data_sources.py"), "--check"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert "DATA_SOURCE_CHECK_PASS" in proc.stdout
+
+    from bess_arbitrage.policy_tariffs import OFFICIAL_POLICIES
+
+    data = json.loads((root / "docs" / "data_sources.json").read_text(encoding="utf-8"))
+    by_id = {s["id"]: s for s in data["sources"]}
+    for sid in ("sd_2026_68", "zj_2026_112", "gd_2021_331", "js_2024_574"):
+        item = by_id[sid]
+        assert item["verification_status"] == "已复核" and item["used_in_model"] is True
+        for pk, pv in item["model_values"]["ratios"].items():
+            assert OFFICIAL_POLICIES[item["model_values"]["policy_key"]].ratios[
+                pk
+            ] == pytest.approx(pv)
+    assert by_id["pending_tou_exit_date"]["verification_status"] == "待核验"
+    assert by_id["pending_tou_exit_date"]["used_in_model"] is False
+
+
+def test_irr_assumption_cooling_and_policy_dates_documented() -> None:
+    """README 明确写明 IRR 演示假设敏感性与政策时点，不含未复核退出分时日期断言。"""
+    text = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
+    assert "IRR 收益降温与政策边界声明" in text
+    assert "浙发改价格〔2026〕112号" in text
+    assert "不构成收益承诺" in text
+    assert text.count("<!-- BEGIN:DATA_SOURCE_TABLE -->") == 1

@@ -59,48 +59,97 @@ def day_res() -> ba.ProjectResult:
 @pytest.fixture(scope="module")
 def small_2d() -> ba.TwoDimensionalSizingResult:
     cfg = ba.get_preset("two_charge_two_discharge").to_config()
-    cp = ba.anchor_power_capex_to_config(cfg, pcs_unit_cost_yuan_per_w=0.22, fixed_station_cost_yuan=150_000.0)
-    return ba.scan_capacity_power_grid(cfg, capacities_kwh=[1000.0, 2000.0], powers_kw=[500.0, 750.0], cost_params=cp, max_workers=2)
+    cp = ba.anchor_power_capex_to_config(
+        cfg, pcs_unit_cost_yuan_per_w=0.22, fixed_station_cost_yuan=150_000.0
+    )
+    return ba.scan_capacity_power_grid(
+        cfg,
+        capacities_kwh=[1000.0, 2000.0],
+        powers_kw=[500.0, 750.0],
+        cost_params=cp,
+        max_workers=2,
+    )
 
 
 @pytest.fixture(scope="module")
 def small_unc() -> ba.UncertaintyAnalysisResult:
     cfg = ba.get_preset("two_charge_two_discharge").to_config()
-    return run_uncertainty_analysis(cfg, n_samples=6, seed=11, financing_params=FinancingParams(), include_stress=True, max_workers=2)
+    return run_uncertainty_analysis(
+        cfg,
+        n_samples=6,
+        seed=11,
+        financing_params=FinancingParams(),
+        include_stress=True,
+        max_workers=2,
+    )
 
 
 @pytest.fixture(scope="module")
 def small_cal() -> ba.MarketCalendarSimulationResult:
     cfg = ba.get_preset("two_charge_two_discharge").to_config()
     return run_monthly_policy_calendar_simulation(
-        cfg, "js_2024_574", [0.60] * 12, [0.10] * 12, holiday_groups={"春节": ["2025-01-28", "2025-01-29"]}, keep_hourly=True, max_workers=2
+        cfg,
+        "js_2024_574",
+        [0.60] * 12,
+        [0.10] * 12,
+        holiday_groups={"春节": ["2025-01-28", "2025-01-29"]},
+        keep_hourly=True,
+        max_workers=2,
     )
 
 
 def test_v040_public_api_and_version() -> None:
-    assert tuple(int(p) for p in ba.__version__.split(".")[:2]) >= (0, 4)  # v0.4 引入的公开 API 在后续版本持续保留
+    assert tuple(int(p) for p in ba.__version__.split(".")[:2]) >= (
+        0,
+        1,
+    )  # v0.1.x 公开 API 在当前版本规则下持续保留
     names = [
-        "PowerCapexParams", "TwoDimensionalSizingResult", "anchor_power_capex_to_config", "scan_capacity_power_grid",
-        "EMCContractParams", "EMCAnalysisResult", "compute_emc_analysis", "compute_emc_investor_financing",
-        "compare_emc_contracts", "default_emc_contract_suite",
-        "VATTaxParams", "VATTaxReport", "compute_vat_tax_report", "compare_vat_and_grace_scenarios",
-        "RiskBounds", "UncertaintyAnalysisResult", "run_uncertainty_analysis",
-        "MarketCalendarSimulationResult", "run_monthly_policy_calendar_simulation",
-        "replay_market_calendar_simulation", "parse_monthly_base_price_table", "monthly_base_price_csv_template",
+        "PowerCapexParams",
+        "TwoDimensionalSizingResult",
+        "anchor_power_capex_to_config",
+        "scan_capacity_power_grid",
+        "EMCContractParams",
+        "EMCAnalysisResult",
+        "compute_emc_analysis",
+        "compute_emc_investor_financing",
+        "compare_emc_contracts",
+        "default_emc_contract_suite",
+        "VATTaxParams",
+        "VATTaxReport",
+        "compute_vat_tax_report",
+        "compare_vat_and_grace_scenarios",
+        "RiskBounds",
+        "UncertaintyAnalysisResult",
+        "run_uncertainty_analysis",
+        "MarketCalendarSimulationResult",
+        "run_monthly_policy_calendar_simulation",
+        "replay_market_calendar_simulation",
+        "parse_monthly_base_price_table",
+        "monthly_base_price_csv_template",
     ]
     for name in names:
         assert hasattr(ba, name), f"包根缺少公开 API：{name}"
         assert name in ba.__all__, f"{name} 未列入 __all__"
 
 
-def test_v040_five_figures_traces_and_serialization(base_res, day_res, small_2d, small_unc, small_cal) -> None:
-    cp = ba.anchor_power_capex_to_config(base_res.config, pcs_unit_cost_yuan_per_w=0.22, fixed_station_cost_yuan=150_000.0)
+def test_v040_five_figures_traces_and_serialization(
+    base_res, day_res, small_2d, small_unc, small_cal
+) -> None:
+    cp = ba.anchor_power_capex_to_config(
+        base_res.config, pcs_unit_cost_yuan_per_w=0.22, fixed_station_cost_yuan=150_000.0
+    )
     assert abs(cp.capex_yuan(1000.0, 500.0) - base_res.metrics["capex_total_yuan"]) < 1e-4
 
     vat_reports = {
-        "off": compute_vat_tax_report(base_res, FinancingParams(), VATTaxParams(vat_enabled=False), grace_period_years=0),
-        "on": compute_vat_tax_report(base_res, FinancingParams(), VATTaxParams(), grace_period_years=0),
-        "g1": compute_vat_tax_report(base_res, FinancingParams(), VATTaxParams(), grace_period_years=1),
+        "off": compute_vat_tax_report(
+            base_res, FinancingParams(), VATTaxParams(vat_enabled=False), grace_period_years=0
+        ),
+        "on": compute_vat_tax_report(
+            base_res, FinancingParams(), VATTaxParams(), grace_period_years=0
+        ),
+        "g1": compute_vat_tax_report(
+            base_res, FinancingParams(), VATTaxParams(), grace_period_years=1
+        ),
     }
     emc = compute_emc_analysis(day_res, default_emc_contract_suite()[0])
     from bess_arbitrage.emc import compare_emc_contracts
@@ -119,10 +168,17 @@ def test_v040_five_figures_traces_and_serialization(base_res, day_res, small_2d,
         assert isinstance(f, go.Figure)
         assert len(f.data) >= min_t
         txt = f.to_json()
-        assert len(txt) > 500 and f.layout.title and f.layout.title.text and len(str(f.layout.title.text)) > 8
+        assert (
+            len(txt) > 500
+            and f.layout.title
+            and f.layout.title.text
+            and len(str(f.layout.title.text)) > 8
+        )
 
 
-def test_v040_extended_tables_excel_and_html(base_res, day_res, small_2d, small_unc, small_cal) -> None:
+def test_v040_extended_tables_excel_and_html(
+    base_res, day_res, small_2d, small_unc, small_cal
+) -> None:
     # 默认轻量模式：无负荷配置生成 2 张 VAT 表；开启负荷配置生成 5 张（2 VAT + 3 EMC）
     t_base = build_v040_extended_tables(base_res, financing_params=FinancingParams())
     assert set(t_base) == {"VAT与宽限期情景对比", "VAT留抵抵扣逐年明细"}
@@ -133,7 +189,12 @@ def test_v040_extended_tables_excel_and_html(base_res, day_res, small_2d, small_
         uncertainty_result=small_unc,
         calendar_result=small_cal,
     )
-    assert "EMC合同模式对比" in t_day and "二维容量功率寻优" in t_day and "风险分位数统计" in t_day and "节假日覆盖审计表" in t_day
+    assert (
+        "EMC合同模式对比" in t_day
+        and "二维容量功率寻优" in t_day
+        and "风险分位数统计" in t_day
+        and "节假日覆盖审计表" in t_day
+    )
     for k, df in t_day.items():
         assert len(k) <= 31 and isinstance(df, pd.DataFrame) and len(df) > 0
 
@@ -152,9 +213,9 @@ def test_v040_extended_tables_excel_and_html(base_res, day_res, small_2d, small_
 
 
 def test_text_parsers_and_display_helpers_and_example_csvs() -> None:
-    assert parse_monthly_floats_text("0.61，0.62, 0.60 0.59;0.58,0.57,0.56,0.55,0.60,0.63,0.64,0.65") == pytest.approx(
-        [0.61, 0.62, 0.60, 0.59, 0.58, 0.57, 0.56, 0.55, 0.60, 0.63, 0.64, 0.65]
-    )
+    assert parse_monthly_floats_text(
+        "0.61，0.62, 0.60 0.59;0.58,0.57,0.56,0.55,0.60,0.63,0.64,0.65"
+    ) == pytest.approx([0.61, 0.62, 0.60, 0.59, 0.58, 0.57, 0.56, 0.55, 0.60, 0.63, 0.64, 0.65])
     with pytest.raises(ValueError, match="12"):
         parse_monthly_floats_text("0.6,0.6,0.6")
     with pytest.raises(ValueError, match="数值"):
@@ -167,7 +228,9 @@ def test_text_parsers_and_display_helpers_and_example_csvs() -> None:
         parse_holiday_groups_text("春节 2025-01-28")
 
     # examples 中配套 CSV 直接可被核心解析器与 CLI 解析器读取
-    b_df = parse_monthly_base_price_table((ROOT / "examples" / "monthly_base_price_demo.csv").read_bytes())
+    b_df = parse_monthly_base_price_table(
+        (ROOT / "examples" / "monthly_base_price_demo.csv").read_bytes()
+    )
     assert len(b_df) == 12 and "演示" in b_df["数据来源说明"].iloc[0]
     hol_df = pd.read_csv(ROOT / "examples" / "holiday_dates_demo.csv")
     assert {"假期组", "日期"}.issubset(hol_df.columns) and len(hol_df) == 20
@@ -175,14 +238,20 @@ def test_text_parsers_and_display_helpers_and_example_csvs() -> None:
 
     raw = pd.DataFrame({"IRR": [0.25, None], "DSCR": [1.85, np.nan], "备注": ["正常", None]})
     fmt = format_display_df(raw, pct_cols=("IRR",), nd2_cols=("DSCR",))
-    assert list(fmt["IRR"]) == ["25.00%", "—"] and list(fmt["DSCR"]) == ["1.85", "—"] and list(fmt["备注"]) == ["正常", "—"]
+    assert (
+        list(fmt["IRR"]) == ["25.00%", "—"]
+        and list(fmt["DSCR"]) == ["1.85", "—"]
+        and list(fmt["备注"]) == ["正常", "—"]
+    )
     b = df_to_csv_utf8_bytes(raw)
     assert b.startswith(b"\xef\xbb\xbf")
 
 
 def _run_cli_subprocess(args: list[str]) -> subprocess.CompletedProcess[str]:
     env = dict(os.environ)
-    env["PYTHONPATH"] = str(ROOT / "src") + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+    env["PYTHONPATH"] = str(ROOT / "src") + (
+        os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else ""
+    )
     return subprocess.run(
         [sys.executable, "-m", "bess_arbitrage", *args],
         cwd=str(ROOT),
@@ -195,22 +264,37 @@ def _run_cli_subprocess(args: list[str]) -> subprocess.CompletedProcess[str]:
 
 def test_cli_risk_end_to_end_and_verify(tmp_path: Path) -> None:
     out = tmp_path / "risk"
-    p = _run_cli_subprocess(["risk", "--samples", "4", "--seed", "5", "--no-stress", "-o", str(out)])
+    p = _run_cli_subprocess(
+        ["risk", "--samples", "4", "--seed", "5", "--no-stress", "-o", str(out)]
+    )
     assert p.returncode == 0, f"risk 失败：\n{p.stdout}\n{p.stderr}"
     samples = pd.read_csv(out / "risk_samples.csv")
     assert len(samples) == 5 and int(samples["是否基准"].sum()) == 1
-    for fname in ("risk_quantiles.csv", "risk_factors.csv", "risk_summary.json", "risk_dashboard.html", "report.xlsx", "report.md", "config.json", "metrics.json"):
+    for fname in (
+        "risk_quantiles.csv",
+        "risk_factors.csv",
+        "risk_summary.json",
+        "risk_dashboard.html",
+        "report.xlsx",
+        "report.md",
+        "config.json",
+        "metrics.json",
+    ):
         assert (out / fname).is_file() and (out / fname).stat().st_size > 0, f"缺少导出文件 {fname}"
     html = (out / "risk_dashboard.html").read_text(encoding="utf-8")
     assert "plotly" in html.lower()
 
     v = _run_cli_subprocess(["verify", "--input-dir", str(out)])
-    assert v.returncode == 0 and "PASS" in v.stdout, f"risk 输出目录 verify 失败：\n{v.stdout}\n{v.stderr}"
+    assert v.returncode == 0 and "PASS" in v.stdout, (
+        f"risk 输出目录 verify 失败：\n{v.stdout}\n{v.stderr}"
+    )
 
 
 def test_cli_sizing_2d_end_to_end(tmp_path: Path) -> None:
     out = tmp_path / "sizing2d"
-    p = _run_cli_subprocess(["sizing", "--capacities", "1000,2000", "--powers", "500,750,1000", "-o", str(out)])
+    p = _run_cli_subprocess(
+        ["sizing", "--capacities", "1000,2000", "--powers", "500,750,1000", "-o", str(out)]
+    )
     assert p.returncode == 0, f"sizing --powers 失败：\n{p.stdout}\n{p.stderr}"
     df = pd.read_csv(out / "sizing_2d_capacity_power.csv")
     assert len(df) == 6 and "PCS分离NPV(元)" in df.columns
@@ -224,10 +308,15 @@ def test_cli_policies_calendar_snapshot_verify_and_tamper(tmp_path: Path) -> Non
     out = tmp_path / "cal_zj"
     p = _run_cli_subprocess(
         [
-            "policies", "--key", "zj_2026_112",
-            "--monthly-base-csv", str(ROOT / "examples" / "monthly_base_price_demo.csv"),
-            "--holiday-csv", str(ROOT / "examples" / "holiday_dates_demo.csv"),
-            "-o", str(out),
+            "policies",
+            "--key",
+            "zj_2026_112",
+            "--monthly-base-csv",
+            str(ROOT / "examples" / "monthly_base_price_demo.csv"),
+            "--holiday-csv",
+            str(ROOT / "examples" / "holiday_dates_demo.csv"),
+            "-o",
+            str(out),
         ]
     )
     assert p.returncode == 0, f"policies 日历模式失败：\n{p.stdout}\n{p.stderr}"
@@ -236,10 +325,14 @@ def test_cli_policies_calendar_snapshot_verify_and_tamper(tmp_path: Path) -> Non
     # 演示 CSV 春节8天 + 五一5天 + 国庆7天共 20 天；浙江仅前三天覆盖 → 覆盖 3+3+3=9 天，跳过 5+2+4=11 天
     assert audit["覆盖日期"].nunique() == 9, f"覆盖天数异常：{len(audit)}"
     assert len(skipped) == 11, f"跳过天数异常：{len(skipped)}"
-    assert (out / "calendar_snapshot.json").is_file() and (out / "calendar_base_config.json").is_file()
+    assert (out / "calendar_snapshot.json").is_file() and (
+        out / "calendar_base_config.json"
+    ).is_file()
 
     v_ok = _run_cli_subprocess(["verify", "--input-dir", str(out)])
-    assert v_ok.returncode == 0 and "PASS" in v_ok.stdout, f"日历快照 verify 未通过：\n{v_ok.stdout}\n{v_ok.stderr}"
+    assert v_ok.returncode == 0 and "PASS" in v_ok.stdout, (
+        f"日历快照 verify 未通过：\n{v_ok.stdout}\n{v_ok.stderr}"
+    )
 
     # 篡改 metrics.json 中 NPV 增加 1 万元，verify 必须返回退出码 3
     m = json.loads((out / "metrics.json").read_text(encoding="utf-8"))
@@ -249,8 +342,20 @@ def test_cli_policies_calendar_snapshot_verify_and_tamper(tmp_path: Path) -> Non
     assert v_bad.returncode == 3 and "FAIL" in v_bad.stdout, f"篡改未被拦截：\n{v_bad.stdout}"
 
 
-def test_cli_sd_holiday_guard_and_risk_bad_args_return_code_2(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    rc = cli_main(["policies", "--key", "sd_2026_68", "--holiday-text", "春节: 2025-01-28", "-o", str(tmp_path / "sd")])
+def test_cli_sd_holiday_guard_and_risk_bad_args_return_code_2(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    rc = cli_main(
+        [
+            "policies",
+            "--key",
+            "sd_2026_68",
+            "--holiday-text",
+            "春节: 2025-01-28",
+            "-o",
+            str(tmp_path / "sd"),
+        ]
+    )
     captured = capsys.readouterr()
     assert rc == 2 and "无节假日深谷条款" in captured.err
 
@@ -265,7 +370,13 @@ def test_streamlit_tab9_switching_and_light_panels_apptest() -> None:
     assert len(at.tabs) == 11
     radio = at.radio(key="v4_view_selector")
     opts = list(radio.options)
-    for label in ("📐 二维容量功率寻优", "🤝 EMC 双主体合同", "🧾 增值税留抵与宽限期", "🎲 风险量化与压力测试", "📅 月度基数与节假日历"):
+    for label in (
+        "📐 二维容量功率寻优",
+        "🤝 EMC 双主体合同",
+        "🧾 增值税留抵与宽限期",
+        "🎲 风险量化与压力测试",
+        "📅 月度基数与节假日历",
+    ):
         assert label in opts
     # 初始默认即为二维子面板（轻量未运行态），控件就绪
     assert not at.exception

@@ -473,7 +473,7 @@ def _df_to_md(
 
 
 def build_official_policies_markdown(b_float: float = 0.60, c_fixed: float = 0.10) -> str:
-    """4 省官方分时电价浮动系数、时段年小时与官方原文链接表。"""
+    """3 省现行已核官方分时与 1 套江苏历史对照预设（待核验）浮动系数、时段年小时与原文链接表。"""
     from .policy_tariffs import OFFICIAL_POLICIES, policy_annual_hours
 
     def fk(k: float) -> str:
@@ -504,14 +504,20 @@ def build_official_policies_markdown(b_float: float = 0.60, c_fixed: float = 0.1
         h_deep = int(round(h.get("深谷", 0.0)))
         h_pk = int(round(h.get("峰", 0.0) + h.get("尖峰", 0.0)))
         h_vl = int(round(h.get("谷", 0.0) + h.get("深谷", 0.0)))
+        province_cell = (
+            f"{pol.province}（历史对照/待核验，{pol.document_number}）"
+            if key == "js_2024_574"
+            else f"{pol.province}（{pol.document_number}）"
+        )
         lines.append(
-            f"| {pol.province}（{pol.document_number}） | {pol.effective_date} | {ratios_txt} | {spread_txt} | "
+            f"| {province_cell} | {pol.effective_date} | {ratios_txt} | {spread_txt} | "
             f"{h_sp} | {h_deep} | {h_pk} | {h_vl} | {pol.slot_minutes} | [原文]({pol.source_urls[0]}) |"
         )
     lines.append("")
     lines.append(
         "¹ 尖峰–低谷价差按绝对电价 `round(B×k+C, 6)` 相减，固定分量 C 抵消；² 峰总小时 = 高峰 + 尖峰；³ 谷总小时 = 低谷 + 深谷（浙江深谷仅春节/劳动节前三天/国庆特定日期，静态常规日历未展开）。"
         "山东尖峰年小时 1463 h 已贴近官方 1500 h 上限；小时数均按 2025 平年 365 天真实逐格展开统计。"
+        "注：江苏行（历史对照/待核验）为 574+552 历史组合预设，仅适用至 2025-05-31，自 2025-06-01 起被 426 号取代，不进默认基准模型。"
     )
     return "\n".join(lines)
 
@@ -562,7 +568,7 @@ def build_official_policy_lp_markdown(
         y = res.yearly.iloc[0]
         pol = OFFICIAL_POLICIES[key]
         lines.append(
-            f"| {pol.province} `{key}` | {res.config.dispatch.interval_minutes} min | "
+            f"| {pol.province}{'（历史对照/待核验）' if key == 'js_2024_574' else ''} `{key}` | {res.config.dispatch.interval_minutes} min | "
             f"{float(y['avg_charge_price_yuan_per_kwh']):.3f} | {float(y['avg_discharge_price_yuan_per_kwh']):.3f} | "
             f"{m['first_year_gross_arbitrage_yuan'] / 1e4:.2f} | {m['first_year_net_cash_flow_yuan'] / 1e4:.2f} | "
             f"{m['irr'] * 100:.2f} | {m['npv_yuan'] / 1e4:.2f} | "
@@ -573,6 +579,7 @@ def build_official_policy_lp_markdown(
         f"共同储能硬件与财务参数：额定容量 {b_ref.nominal_capacity_kwh:,.0f} kWh、额定功率 {b_ref.power_kw:,.0f} kW、单价取基准预设（系统 CAPEX 一致）、"
         f"不启用负荷曲线、LP 全局最优；绝对电价统一按 `P = {b_float:.2f}×k + {c_fixed:.2f}`（演示基准参数，非官方当月代理购电价）计算。"
         "本表用于横向比较各省浮动比例结构（深谷下浮、尖峰倍数、时段长度）对套利空间的影响，不能直接替代当地到户电价可研结论。"
+        "江苏行（历史对照/待核验）使用 2024-07-01 至 2025-05-31 的 574+552 历史比例组合，非 2025-06-01 起现行 426 号比例，不进默认基准模型。"
     )
     return "\n".join(lines)
 
@@ -1343,7 +1350,7 @@ def build_monthly_holiday_compare_markdown(cal: dict) -> str:
         )
     lines = _md_table(
         [
-            "测算情景（江苏 js_2024_574）",
+            "测算情景（江苏历史对照/待核验 js_2024_574）",
             "全年深谷小时(h)",
             "新增深谷(h)",
             "节假日覆盖天数",
@@ -1365,9 +1372,9 @@ def build_monthly_holiday_compare_markdown(cal: dict) -> str:
     lines += [
         "",
         (
-            f"- **受控 A/B/C 分解实验设计（江苏 30min 步长政策，时段与系数严格来自苏发改价格发〔2024〕574号）**：情景 A 为常数基数基线；"
+            f"- **受控 A/B/C 分解实验设计（江苏历史对照/待核验预设，30min 步长，时段源自 574 号、基础浮动比例源自 552 号附件 2，属 574+552 历史组合）**：情景 A 为常数基数基线；"
             f"情景 B 仅把 12 个月参与浮动基数换成演示季节曲线 `B_m = {b_js}`（合计 `{w_b:.2f}`，算术均值精确 = `{w_b / 12:.2f}` 元/kWh，`C` 固定 `0.10` 不变）；"
-            "情景 C 在情景 B 基础上叠加春节 8 天、五一 5 天、国庆 7 天的 `11:00–15:00` 深谷覆盖（官方深谷系数 `0.3348`）。"
+            "情景 C 在情景 B 基础上叠加春节 8 天、五一 5 天、国庆 7 天的 `11:00–15:00` 深谷覆盖（574+552 历史组合深谷参考系数 `0.3348`，仅适用至 2025-05-31，现行 426 号比例不同；本组江苏实验为历史对照/待核验情景，不进默认基准模型）。"
         ),
         (
             f"- **增量效应手算对账**：情景 A → B（仅月度基数季节波动）IRR 变化 **`{irr_delta_b:+.2f}` 个百分点**、NPV 变化 **`{(float(mb['npv_yuan']) - float(ma['npv_yuan'])) / 1e4:+.2f}` 万元**；"

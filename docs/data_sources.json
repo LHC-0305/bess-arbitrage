@@ -170,6 +170,42 @@
       "model_values": {
         "discount_rate": 0.08
       }
+    },
+    {
+      "id": "hand_check_arbitrage_closed_form",
+      "name": "闭式手算套利对账例（纯套利日模型，测试配置口径）",
+      "metric_or_scope": "每日充电 30 kWh（电价 0.2 元/kWh，成本 6 元），放电上网 24.3 kWh（电价 1.0 元/kWh，收入 24.3 元），日毛收益手算 24.3-6=18.3 元、年毛收益 18.3×365=6679.5 元",
+      "value": 6679.5,
+      "unit": "元/年（手算年毛收益）",
+      "source_org": "仓内闭式手算模块 bess_arbitrage/hand_check.py",
+      "url": "https://github.com/LHC-0305/bess-arbitrage",
+      "version_or_date": "v0.1.0 手算配置（expected_hand_check_values）",
+      "license": "MIT License（手算测试配置）",
+      "download_method": "调用 expected_hand_check_values(2025) 或测试模块对账",
+      "verification_status": "演示参数",
+      "used_in_model": false,
+      "evidence_note": "手算链：充入 30 kWh 经往返效率损耗后上网放电 24.3 kWh（存电池侧 27.0 kWh）；日收入 24.3×1.0=24.3 元，日充电成本 30×0.2=6.0 元，日净毛收益 18.3 元，365 天累计 6679.5 元。与 expected_hand_check_values() 字典逐项一致。（本条目为模型演示算例与边界说明。）",
+      "model_values": {
+        "daily_revenue_yuan": 24.3,
+        "daily_cost_yuan": 6.0,
+        "daily_gross_yuan": 18.3,
+        "annual_gross_yuan": 6679.5
+      }
+    },
+    {
+      "id": "negative_result_adaptive_vs_fixed",
+      "name": "负结果记录：滚动自适应包络未跑赢固定 0.92 比例基线",
+      "metric_or_scope": "仓内如实公开的算法对照负结果（非本来源表计算输入）：滚动自适应策略在确定性演示负荷上优势 ≤ 0",
+      "value": -1964,
+      "unit": "元（日间单班约少省金额量级）",
+      "source_org": "本仓 README 模型边界与负结果章节",
+      "url": "https://github.com/LHC-0305/bess-arbitrage",
+      "version_or_date": "v0.1.0 当前 README 记录口径",
+      "license": "MIT License（算法负结果记录）",
+      "download_method": "查阅 README 负结果段落及对应滚动自适应实验脚本",
+      "verification_status": "演示参数",
+      "used_in_model": false,
+      "evidence_note": "README 原文记录：滚动自适应虽严格非预见，但在本组确定性演示负荷上未能跑赢固定 0.92 比例（优势列 ≤ 0，日间单班少省约 1,964 元），原因为 7 天短历史回测选宽目标放松充电包络保护，典型短窗回测过拟合与滞后风险；本仓如实报告负结果不挑选跑赢窗口。"
     }
   ]
 }

@@ -153,6 +153,27 @@ def repo_extra_checks(data: dict) -> None:
     assert by_id["demo_finance_discount"]["model_values"]["discount_rate"] == 0.08
     assert by_id["pending_tou_exit_date"]["used_in_model"] is False
 
+    # BEGIN extra handcheck hook
+    import sys as _sys
+
+    if str(ROOT) not in _sys.path:
+        _sys.path.insert(0, str(ROOT))
+    _sys.path.insert(0, str(ROOT / "src"))
+    from bess_arbitrage.hand_check import expected_hand_check_values
+
+    _hc = expected_hand_check_values(2025)
+    _hmv = {s["id"]: s for s in data["sources"]}["hand_check_arbitrage_closed_form"]["model_values"]
+    assert _hc["grid_charge_per_day_kwh"] == 30.0 and _hc["grid_discharge_per_day_kwh"] == 24.3
+    assert abs(_hc["charge_cost_per_day_yuan"] - _hmv["daily_cost_yuan"]) < 1e-9
+    assert abs(_hc["discharge_revenue_per_day_yuan"] - _hmv["daily_revenue_yuan"]) < 1e-9
+    assert (
+        abs((_hmv["daily_revenue_yuan"] - _hmv["daily_cost_yuan"]) - _hmv["daily_gross_yuan"])
+        < 1e-9
+    )
+    assert abs(_hc["annual_gross_yuan"] - _hmv["annual_gross_yuan"]) < 1e-9
+    assert "未能跑赢固定 0.92 比例" in (ROOT / "README.md").read_text(encoding="utf-8")
+    # END extra handcheck hook
+
 
 def _replace_or_insert_block(readme_text: str, full_block: str, anchor_h2: str) -> str:
     """若 README 已有标记块则原地替换；否则插入指定 H2 小节末尾（幂等）。"""

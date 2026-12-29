@@ -131,13 +131,22 @@ def test_data_sources_manifest_offline_check_and_policy_reconciliation() -> None
 
     data = json.loads((root / "docs" / "data_sources.json").read_text(encoding="utf-8"))
     by_id = {s["id"]: s for s in data["sources"]}
-    for sid in ("sd_2026_68", "zj_2026_112", "gd_2021_331", "js_2024_574"):
+    for sid in ("sd_2026_68", "zj_2026_112", "gd_2021_331"):
         item = by_id[sid]
         assert item["verification_status"] == "已复核" and item["used_in_model"] is True
         for pk, pv in item["model_values"]["ratios"].items():
             assert OFFICIAL_POLICIES[item["model_values"]["policy_key"]].ratios[
                 pk
             ] == pytest.approx(pv)
+    # 江苏 552 基础比例虽有历史官方出处，但自 2025-06-01 起被 426 号取代：降待核验并移出已核基准宣传
+    js_item = by_id["js_2024_574"]
+    assert js_item["verification_status"] == "待核验"
+    assert js_item["used_in_model"] is False
+    assert "426号" in js_item["evidence_note"] or "426" in js_item["evidence_note"]
+    for pk, pv in js_item["model_values"]["ratios"].items():
+        assert OFFICIAL_POLICIES[js_item["model_values"]["policy_key"]].ratios[pk] == pytest.approx(
+            pv
+        )
     assert by_id["pending_tou_exit_date"]["verification_status"] == "待核验"
     assert by_id["pending_tou_exit_date"]["used_in_model"] is False
 

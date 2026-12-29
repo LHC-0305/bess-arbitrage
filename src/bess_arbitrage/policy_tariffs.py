@@ -95,11 +95,15 @@ class OfficialPolicy:
             raise ValueError(f"{self.key} 平段浮动系数必须为 1.0")
         for s in self.segments:
             if s.period_type not in self.ratios:
-                raise ValueError(f"{self.key} 片段引用了 ratios 中不存在的时段类型 {s.period_type!r}")
+                raise ValueError(
+                    f"{self.key} 片段引用了 ratios 中不存在的时段类型 {s.period_type!r}"
+                )
             s_min = parse_hhmm(s.start, is_end=False)
             e_min = parse_hhmm(s.end, is_end=True)
             if s_min >= e_min or s_min % self.slot_minutes != 0 or e_min % self.slot_minutes != 0:
-                raise ValueError(f"{self.key} 时段 {s.start}-{s.end} 未对齐 {self.slot_minutes} 分钟网格或跨午夜")
+                raise ValueError(
+                    f"{self.key} 时段 {s.start}-{s.end} 未对齐 {self.slot_minutes} 分钟网格或跨午夜"
+                )
             for m in s.months:
                 if not (1 <= m <= 12):
                     raise ValueError(f"{self.key} 月份越界：{m}")
@@ -247,16 +251,17 @@ OFFICIAL_POLICIES: dict[str, OfficialPolicy] = {
     "js_2024_574": OfficialPolicy(
         key="js_2024_574",
         province="江苏省",
-        short_label="江苏 · 574号尖峰+552号基础",
+        short_label="江苏 · 574+552历史比例(2025-05后非现行)",
         document_number="苏发改价格发〔2024〕574号",
         title="省发展改革委关于进一步完善分时电价政策有关事项的通知（叠加苏发改价格发〔2023〕552号基础时段与比例）",
         effective_date="2024-07-01",
-        validity_status="现行有效（574号自2024-07-01执行，基础比例与时段按552号及其延续规定）",
+        validity_status="历史组合比例预设（574号与552号组合适用期 2024-07-01 至 2025-05-31；自 2025-06-01 起江苏按苏发改价格发〔2025〕426号执行峰上浮80%、谷下浮65%等新比例，本预设仅作历史对照演示、非当前现行通用比例）",
         scope_note="基础峰谷比例为100 kVA及以上工业两部制用户口径；尖峰与节日深谷优化条款针对315 kVA及以上工业用电。",
         base_float_note=(
             "官方规定：两部制工业用户高峰电价上浮71.96%（系数1.7196）、低谷下浮58.15%（系数0.4185），以用户到户电价为基础上下浮动；"
             "尖峰以峰段电价为基础再上浮20%（故尖峰相对到户平段系数 = 1.7196 × 1.20 = 2.06352）；"
             "重大节日深谷在谷段基础上再下浮20%（系数 = 0.4185 × 0.8 = 0.3348，仅节假日适用）。"
+            "【时点边界】上述比例来自 552 号历史口径，仅适用至 2025-05-31；自 2025-06-01 起苏发改价格发〔2025〕426号改为峰上浮80%（1.80）、谷下浮65%（0.35）且浮动基础改为用户购电价格。"
         ),
         ratios={"尖峰": 1.7196 * 1.2, "峰": 1.7196, "平": 1.0, "谷": 0.4185, "深谷": 0.4185 * 0.8},
         segments=(
@@ -276,12 +281,16 @@ OFFICIAL_POLICIES: dict[str, OfficialPolicy] = {
             "https://fgw.yancheng.gov.cn/module/download/downfile.jsp?classid=0&filename=bb8de3b922a0489398ec7fc7001fc50d.pdf",
             "https://fg.suzhou.gov.cn/szfgw/ggl/202405/18b11ec82f1f4679b42933843a956f87.shtml",
         ),
-        related_documents=("苏发改价格发〔2023〕552号", "发改价格〔2023〕526号"),
+        related_documents=(
+            "苏发改价格发〔2023〕552号",
+            "发改价格〔2023〕526号",
+            "苏发改价格发〔2025〕426号（2025-06-01起替代现行比例）",
+        ),
         slot_minutes=30,  # 19:30–21:30 半点边界需 30 分钟步长精确表达
         simplifications_note=(
             "① 春节、“五一”、国庆节 11:00–15:00 深谷（系数0.3348）以国家公布放假日期为准，静态模板未展开；"
             "② 尖峰条款法定适用对象为315 kVA及以上工业用户，若变压器容量小于315 kVA请仅作参考；"
-            "③ 官方以用户到户电价为基础浮动，使用本模型时建议将 fixed_component 设为0、floating_base 填到户平段电价。"
+            "③ 552/574历史组合以用户到户电价为基础浮动（426号现行口径改以购电价格为基础），使用本模型时建议将 fixed_component 设为0、floating_base 填对应口径电价。"
         ),
         reference_checks={
             "holiday_deep_valley_ratio": 0.4185 * 0.8,
@@ -330,7 +339,9 @@ def build_policy_type_grid(policy: OfficialPolicy) -> dict[int, list[tuple[str, 
     """
     step = policy.slot_minutes
     n_slots = 1440 // step
-    grids: dict[int, list[tuple[str, float]]] = {m: [("平", 1.0) for _ in range(n_slots)] for m in range(1, 13)}
+    grids: dict[int, list[tuple[str, float]]] = {
+        m: [("平", 1.0) for _ in range(n_slots)] for m in range(1, 13)
+    }
     occupied: dict[int, list[bool]] = {m: [False] * n_slots for m in range(1, 13)}
 
     for seg in policy.segments:
@@ -410,7 +421,9 @@ def build_policy_rules(
             start_hhmm = format_hhmm(i * step)
             end_hhmm = format_hhmm(j * step)
             price = round(b_base * ratio + c_fix, 6)
-            rules.append(TariffRule(ptype, start_hhmm, end_hhmm, price, months=months_expr, days="all"))
+            rules.append(
+                TariffRule(ptype, start_hhmm, end_hhmm, price, months=months_expr, days="all")
+            )
             i = j
     return tuple(rules)
 
@@ -419,7 +432,9 @@ def policy_annual_hours(policy_key: str, *, calendar_year: int = 2025) -> dict[s
     """按指定日历年（默认非闰年 2025）统计政策模板各时段类型的全年小时数。"""
     policy = get_official_policy(policy_key)
     rules = build_policy_rules(policy_key)
-    df = build_price_series(rules, calendar_year=calendar_year, interval_minutes=policy.slot_minutes)
+    df = build_price_series(
+        rules, calendar_year=calendar_year, interval_minutes=policy.slot_minutes
+    )
     dt_h = policy.slot_minutes / 60.0
     counts = df["period_type"].value_counts().to_dict()
     out = {ptype: float(counts.get(ptype, 0) * dt_h) for ptype in policy.ratios}

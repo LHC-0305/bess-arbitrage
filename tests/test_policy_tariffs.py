@@ -51,7 +51,15 @@ def test_policy_library_registry_and_metadata() -> None:
     for p in policies:
         assert "〔" in p.document_number and "〕" in p.document_number
         assert p.effective_date
-        assert "现行有效" in p.validity_status
+        if p.key == "js_2024_574":
+            # 江苏 574+552 组合比例自 2025-06-01 被 426 号新比例取代，仅作历史对照预设
+            assert (
+                "历史" in p.validity_status
+                and "2025-05-31" in p.validity_status
+                and "426号" in p.validity_status
+            )
+        else:
+            assert "现行有效" in p.validity_status
         assert len(p.source_urls) >= 2
         for u in p.source_urls:
             assert u.startswith(("http://", "https://"))
@@ -225,7 +233,13 @@ def test_policy_to_config_runs_lp_and_preserves_non_tariff_params(key: str, scen
     assert cfg.battery == base.battery
     assert cfg.load == base.load
     assert cfg.financial == base.financial
-    assert res.metrics["capex_total_yuan"] == pytest.approx(base.financial.capex_total_yuan(base.battery.nominal_capacity_kwh))
+    assert res.metrics["capex_total_yuan"] == pytest.approx(
+        base.financial.capex_total_yuan(base.battery.nominal_capacity_kwh)
+    )
     assert res.metrics["irr"] is not None and res.metrics["irr"] > 0
     # LP 最优物理能量守恒检查：首年放电 <= 充电且均在合理效率边界
-    assert 0.0 < res.metrics["actual_ac_round_trip_efficiency"] <= cfg.battery.round_trip_efficiency + 1e-6
+    assert (
+        0.0
+        < res.metrics["actual_ac_round_trip_efficiency"]
+        <= cfg.battery.round_trip_efficiency + 1e-6
+    )

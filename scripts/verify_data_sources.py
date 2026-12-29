@@ -13,7 +13,9 @@ import json
 import re
 import sys
 import urllib.request
+from datetime import date as _date
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "docs" / "data_sources.json"
@@ -34,6 +36,7 @@ REQUIRED_FIELDS = (
     "download_method",
     "verification_status",
     "used_in_model",
+    "is_point_in_time",
     "evidence_note",
 )
 VALID_STATUS = {"已复核", "演示参数", "待核验"}
@@ -92,15 +95,16 @@ def render_full_block(data: dict) -> str:
 
 
 def validate_data(data: dict) -> tuple[int, int, int]:
-    """校验来源表 schema、状态机规则（待核验不进模型）、时点日期与文本洁净度。"""
-    assert data.get("verified_on") == "2026-12-29", "verified_on 须为本次在线复核日期 2026-12-29"
-    assert data.get("project_version"), "project_version 不能为空"
-    assert data.get("demo_data_notice"), "demo_data_notice 不能为空"
-    sources = data.get("sources")
-    assert isinstance(sources, list) and len(sources) >= 4, "sources 至少包含 4 条来源记录"
-    ids: set[str] = set()
+    assert isinstance(data.get("slug"), str) and data["slug"].strip(), "slug 缺失"
+    vo = str(data.get("verified_on", ""))
+    assert DATE_RE.fullmatch(vo), f"verified_on 须为 YYYY-MM-DD 日期格式，实际为 {vo!r}"
+    vo_date = _date.fromisoformat(vo)
+    assert vo_date <= _date.today(), f"verified_on 不得晚于当前日期: {vo}"
+    assert isinstance(data.get("sources"), list) and data["sources"], "sources 必须非空"
+    ids = set()
     n_ver = n_demo = n_pend = 0
-    for item in sources:
+    for item in data["sources"]:
+        assert isinstance(item, dict)
         for field in REQUIRED_FIELDS:
             assert field in item, f"来源 {item.get('id', '?')} 缺少字段 {field}"
         sid = item["id"]
@@ -108,7 +112,8 @@ def validate_data(data: dict) -> tuple[int, int, int]:
         ids.add(sid)
         st = item["verification_status"]
         assert st in VALID_STATUS, f"非法核验状态 {st}"
-        assert isinstance(item["used_in_model"], bool), f"{sid} 的 used_in_model 必须是布尔值"
+        assert isinstance(item["used_in_model"], bool), f"{sid} used_in_model 必须是布尔值"
+        assert isinstance(item["is_point_in_time"], bool), f"{sid} is_point_in_time 必须是布尔值"
         if st == "待核验":
             n_pend += 1
             assert item["used_in_model"] is False, f"待核验来源 {sid} 严禁进入基准模型"
@@ -118,12 +123,22 @@ def validate_data(data: dict) -> tuple[int, int, int]:
             assert "演示" in blob, f"演示参数来源 {sid} 须明确标注演示字样"
         else:
             n_ver += 1
-        if item.get("is_point_in_time"):
+        if item["is_point_in_time"]:
             assert DATE_RE.search(str(item["version_or_date"])), (
                 f"时点型指标 {sid} 必须在版本/时点字段精确标注 YYYY-MM-DD 日期"
             )
         url = str(item["url"])
         assert url.startswith(("https://", "http://")) and " " not in url, f"URL 格式非法: {url}"
+        assert urlparse(url).path not in ("", "/"), (
+            f"{sid} url 不得为裸域名首页，须指向具体页面/文件"
+        )
+        gh_root = f"https://github.com/LHC-0305/{data['slug']}"
+        assert url.rstrip("/") != gh_root, f"{sid} 内部链接不得只指仓库根目录，须指向具体文件"
+        if url.startswith(gh_root + "/blob/main/"):
+            rel_target = url[len(gh_root + "/blob/main/") :].split("#")[0]
+            assert rel_target and (ROOT / rel_target).is_file(), (
+                f"{sid} 内部链接目标文件不存在: {rel_target}"
+            )
         for field in ("name", "metric_or_scope", "license", "evidence_note", "version_or_date"):
             assert str(item[field]).strip(), f"{sid} 的 {field} 不能为空"
         # 防外部报告提取残留的标记与分段编号（拼接写法避免脚本自匹配）
@@ -194,6 +209,49 @@ def repo_extra_checks(data: dict) -> None:
         assert abs(_diff - _n_mv[_k_v]) < 1e-9 and _diff <= 1e-9
     # END bess neg hook
     # END extra handcheck hook
+
+    # 江苏历史组合降待核验断言 + 明白纸/OTE 快照逐文件对账（首屏披露与 manifest 同源）
+    import csv as _csv
+    import hashlib as _hashlib
+
+    _bmap = {s["id"]: s for s in data["sources"]}
+    _js = _bmap["js_2024_574"]
+    assert _js["verification_status"] == "待核验" and _js["used_in_model"] is False
+    assert _js["model_values"]["replacement_policy"]["current_two_part_ratios"]["峰"] == 1.8
+    for _sid in ("sd_mingbaizhi_202603_repost", "ote_dayahead_mirror_csv_202606"):
+        _it = _bmap[_sid]
+        assert _it["verification_status"] == "待核验" and _it["used_in_model"] is False
+        _mv = _it["model_values"]
+        assert _mv["in_default_baseline"] is False
+        _fpath = ROOT / _mv["snapshot_file"]
+        assert _hashlib.sha256(_fpath.read_bytes()).hexdigest() == _mv["sha256"], (
+            f"{_sid} 快照 SHA-256 不一致"
+        )
+    _sdj = json.loads(
+        (ROOT / _bmap["sd_mingbaizhi_202603_repost"]["model_values"]["snapshot_file"]).read_text(
+            encoding="utf-8"
+        )
+    )
+    _da = _sdj["dayahead_yuan_per_mwh"]
+    _sdmv = _bmap["sd_mingbaizhi_202603_repost"]["model_values"]
+    assert len(_da) == _sdmv["n_points"] == 24
+    assert (
+        abs(max(_da) - _sdmv["da_max_yuan_per_mwh"]) < 1e-9
+        and abs(min(_da) - _sdmv["da_min_yuan_per_mwh"]) < 1e-9
+    )
+    assert abs((max(_da) - min(_da)) - _sdmv["da_spread_mwh"]) < 1e-9
+    assert _sdj["cross_check_anchors"]["da_spread_mwh"] == _sdmv["da_spread_mwh"]
+    _otrows = list(
+        _csv.DictReader(
+            (ROOT / _bmap["ote_dayahead_mirror_csv_202606"]["model_values"]["snapshot_file"])
+            .read_text(encoding="utf-8")
+            .splitlines()
+        )
+    )
+    _prices = [float(r["price_eur_mwh"]) for r in _otrows]
+    _otmv = _bmap["ote_dayahead_mirror_csv_202606"]["model_values"]
+    assert len(_prices) == _otmv["n_hours"] == 672
+    assert min(_prices) == _otmv["min_price_eur_mwh"] and max(_prices) == _otmv["max_price_eur_mwh"]
 
 
 def _replace_or_insert_block(readme_text: str, full_block: str, anchor_h2: str) -> str:

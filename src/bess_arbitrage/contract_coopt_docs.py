@@ -25,6 +25,11 @@ def _wrap(tag: str, inner: str) -> str:
     return f"<!-- BEGIN:{tag} -->\n{inner.strip()}\n<!-- END:{tag} -->"
 
 
+def _fix_literal_newlines(text: str) -> str:
+    r"""还原 raw 字符串中误写为字面两字符 \n 的换行，保留 LaTeX 命令（如 \ne）。"""
+    return re.sub(r"\\n(?![A-Za-z])", "\n", text)
+
+
 def render_coopt_blind_table(doc: dict[str, Any]) -> str:
     rows = doc["sd_experiment"]["blind_rows"]
     lines = [
@@ -65,11 +70,20 @@ def render_coopt_ote_table(doc: dict[str, Any]) -> str:
         "| OTE 跨市场补充（真实捷克日前 14 天 + 合约参考价，C1 叠加显式半合成履约缺口） | 14日总净收益 (元，fx=7.8) | 日均净收益 (元/日) | 日均偏差罚金 (元/日) | 内生合约量说明 |",
         "| --- | ---: | ---: | ---: | --- |",
     ]
-    for key, tag in [("c0_pure_real_dayahead", "C0 纯真实日前（无合成缺口）"), ("c1_real_dayahead_plus_demo_shortfall", "C1 真实日前 + 半合成履约缺口")]:
+    for key, tag in [
+        ("c0_pure_real_dayahead", "C0 纯真实日前（无合成缺口）"),
+        ("c1_real_dayahead_plus_demo_shortfall", "C1 真实日前 + 半合成履约缺口"),
+    ]:
         blk = oe[key]
         s0, cm = blk["spot_only"], blk["coopt_mean"]
-        note = "仅买合约约束下模型主动选择 0 合约" if abs(cm["total_14d_net_yuan"] - s0["total_14d_net_yuan"]) < 1e-6 else "内生合约非零"
-        lines.append(f"| {tag} | {cm['total_14d_net_yuan']:.2f} | {cm['mean_daily_net_yuan']:.2f} | {cm['mean_penalty_per_day_yuan']:.2f} | {note} |")
+        note = (
+            "仅买合约约束下模型主动选择 0 合约"
+            if abs(cm["total_14d_net_yuan"] - s0["total_14d_net_yuan"]) < 1e-6
+            else "内生合约非零"
+        )
+        lines.append(
+            f"| {tag} | {cm['total_14d_net_yuan']:.2f} | {cm['mean_daily_net_yuan']:.2f} | {cm['mean_penalty_per_day_yuan']:.2f} | {note} |"
+        )
     return _wrap("COOPT_OTE_TABLE", "\n".join(lines))
 
 
@@ -94,7 +108,7 @@ def render_coopt_section(doc: dict[str, Any]) -> str:
         render_coopt_blind_table(doc),
         r"\n**核心结论（数字全部取自上表）**：\n",
         f"1. **拍脑袋机械锁仓是双输**：现货计划 + 锁 50% 充电合约日均收益从纯现货 {so['mean_net_yuan']:.2f} 元跌至 **{r['naive_lock_50']['mean_net_yuan']:.2f} 元**（CVaR 从 {so['cvar_tail_mean_yuan']:.2f} 跌至 **{r['naive_lock_50']['cvar_tail_mean_yuan']:.2f} 元**）；锁 100% 更跌至 {r['naive_lock_100']['mean_net_yuan']:.2f} 元。原因是锁仓在低价时段锁定了偏贵合约成本、却未降低物理履约偏差罚金。",
-        f"2. **CVaR 联合寻优（w=0.5）的最优合约头寸内生收敛为 {sc['contract_abs_kwh']:.0f} kWh**：面对负基差，模型拒绝为锁仓而锁仓，CVaR 改善 **100% 来自第一阶段日前充放电申报计划的保守化重构**（降低暴露在高波动实时偏差中的净充电敞口）。样本外结果与禁用合约的 `spot_only_cvar` 完全重合：日均收益 **{sc['mean_net_yuan']:.2f} 元（较纯现货不牺牲、甚至 +{sc['mean_net_yuan']-so['mean_net_yuan']:.2f} 元）**，日收益标准差从 {so['std_net_yuan']:.2f} 降至 **{sc['std_net_yuan']:.2f} 元（-{std_drop:.1f}%）**，尾部 CVaR 从 {so['cvar_tail_mean_yuan']:.2f} 提升至 **{sc['cvar_tail_mean_yuan']:.2f} 元**，平均罚金从 {so['mean_penalty_yuan']:.2f} 降至 **{sc['mean_penalty_yuan']:.2f} 元**。",
+        f"2. **CVaR 联合寻优（w=0.5）的最优合约头寸内生收敛为 {sc['contract_abs_kwh']:.0f} kWh**：面对负基差，模型拒绝为锁仓而锁仓，CVaR 改善 **100% 来自第一阶段日前充放电申报计划的保守化重构**（降低暴露在高波动实时偏差中的净充电敞口）。样本外结果与禁用合约的 `spot_only_cvar` 完全重合：日均收益 **{sc['mean_net_yuan']:.2f} 元（较纯现货不牺牲、甚至 +{sc['mean_net_yuan'] - so['mean_net_yuan']:.2f} 元）**，日收益标准差从 {so['std_net_yuan']:.2f} 降至 **{sc['std_net_yuan']:.2f} 元（-{std_drop:.1f}%）**，尾部 CVaR 从 {so['cvar_tail_mean_yuan']:.2f} 提升至 **{sc['cvar_tail_mean_yuan']:.2f} 元**，平均罚金从 {so['mean_penalty_yuan']:.2f} 降至 **{sc['mean_penalty_yuan']:.2f} 元**。",
         f"3. **纯期望联合策略（w=0）会策略性择时而非一刀切**：`coopt_mean` 内生选择 **{r['coopt_mean']['contract_abs_kwh']:.1f} kWh** 合约（只在基差相对有利的少数充电时段配仓），盲测日均 {r['coopt_mean']['mean_net_yuan']:.2f} 元，既证明模型有择时能力，也证明单靠均值目标不会主动控制尾部风险。\n",
         "![图86 六策略盲测收益与尾部CVaR对比](docs/assets/86_coopt_blind_mean_and_cvar.png)",
         r"\n![图87 联合寻优日内充放电与内生合约头寸对照基差](docs/assets/87_coopt_intraday_positions_vs_basis.png)",
@@ -113,7 +127,7 @@ def render_coopt_section(doc: dict[str, Any]) -> str:
         r"**已知边界（如实披露）**：① 实时价格与履约率冲击分布为基于官方日前均价的显式半合成模型，非真实历史逐时结算序列；② 场景内履约率 `kc/kd` 外生给定，二阶段未引入日内再调度（recourse）补偿动作，SOC 约束施加于日前计划层；③ 山东中长期均价为月度 24 时点均值口径，未还原分月内具体交易日逐笔挂牌曲线；④ 92 折仅为条件敏感性参数假设。\n",
         COOPT_END,
     ]
-    return "\n".join(parts)
+    return _fix_literal_newlines("\n".join(parts))
 
 
 def render_note() -> str:
@@ -122,7 +136,7 @@ def render_note() -> str:
         r"样本外盲测实现日收益波动 -44.3% 且日均收益不降反微升；议价 92 折消融下联合策略日均收益跃升至 372.56 元/日（详见下方联合投标专章）。\n"
         f"{NOTE_END}"
     )
-    return d_line
+    return _fix_literal_newlines(d_line)
 
 
 def _strip_block(text: str, begin: str, end: str) -> str:
@@ -160,7 +174,7 @@ def apply_coopt_to_external(text: str, body_md: str) -> str:
 def external_summary_cn(doc: dict[str, Any]) -> str:
     r = {x["key"]: x for x in doc["sd_experiment"]["blind_rows"]}
     sc, so = r["coopt_cvar"], r["spot_only"]
-    return (
+    return _fix_literal_newlines(
         r"### 中长期合约—现货两阶段随机 MILP 联合投标寻优\n"
         "新增 `contract_coopt.py`（`solve_contract_spot_coopt` / `evaluate_plan_on_test`），将充电合约头寸内生纳入第一阶段 MILP，"
         r"支持物理头寸约束、默认禁裸卖合约、履约率冲击与超带宽罚金、Rockafellar–Uryasev CVaR 线性化，并与 `settle_three_layer` 零缝隙对账。\n"
@@ -174,7 +188,7 @@ def external_summary_cn(doc: dict[str, Any]) -> str:
 def external_summary_en(doc: dict[str, Any]) -> str:
     r = {x["key"]: x for x in doc["sd_experiment"]["blind_rows"]}
     sc, so = r["coopt_cvar"], r["spot_only"]
-    return (
+    return _fix_literal_newlines(
         r"## Endogenous Mid/Long-Term Contract + Spot Co-Optimization (Two-Stage Stochastic MILP)\n\n"
         "`contract_coopt.py` promotes the charging contract position from an exogenous coverage ratio to a **first-stage MILP decision variable**, "
         "optimized jointly with day-ahead charge/discharge under CVaR (Rockafellar–Uryasev linearization), physical position caps, no naked contract selling by default, "

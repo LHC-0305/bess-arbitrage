@@ -65,16 +65,48 @@ def build_hand_check_markdown(result: ProjectResult) -> str:
     hourly_d_12 = float(df.loc[df.index.hour == 12, "discharge_grid_kwh"].mean())
 
     rows = [
-        ("每日 00:00–01:00 电网侧充电量 (kWh)", f"{exp['grid_charge_per_day_kwh']:.4f}", f"{hourly_c_00:.4f}"),
-        ("每日 12:00–13:00 电网侧放电量 (kWh)", f"{exp['grid_discharge_per_day_kwh']:.4f}", f"{hourly_d_12:.4f}"),
-        ("00:00–01:00 充电后储能电量 (kWh)", f"{exp['soc_after_charge_kwh']:.4f}", f"{float(df.loc[df.index.hour == 0, 'soc_kwh'].mean()):.4f}"),
-        ("首年充电成本 (元)", f"{exp['annual_charge_cost_yuan']:.4f}", f"{y['charge_cost_yuan']:.4f}"),
-        ("首年放电收入 (元)", f"{exp['annual_discharge_revenue_yuan']:.4f}", f"{y['discharge_revenue_yuan']:.4f}"),
-        ("首年毛套利收益 (元)", f"{exp['annual_gross_yuan']:.4f}", f"{m['first_year_gross_arbitrage_yuan']:.4f}"),
+        (
+            "每日 00:00–01:00 电网侧充电量 (kWh)",
+            f"{exp['grid_charge_per_day_kwh']:.4f}",
+            f"{hourly_c_00:.4f}",
+        ),
+        (
+            "每日 12:00–13:00 电网侧放电量 (kWh)",
+            f"{exp['grid_discharge_per_day_kwh']:.4f}",
+            f"{hourly_d_12:.4f}",
+        ),
+        (
+            "00:00–01:00 充电后储能电量 (kWh)",
+            f"{exp['soc_after_charge_kwh']:.4f}",
+            f"{float(df.loc[df.index.hour == 0, 'soc_kwh'].mean()):.4f}",
+        ),
+        (
+            "首年充电成本 (元)",
+            f"{exp['annual_charge_cost_yuan']:.4f}",
+            f"{y['charge_cost_yuan']:.4f}",
+        ),
+        (
+            "首年放电收入 (元)",
+            f"{exp['annual_discharge_revenue_yuan']:.4f}",
+            f"{y['discharge_revenue_yuan']:.4f}",
+        ),
+        (
+            "首年毛套利收益 (元)",
+            f"{exp['annual_gross_yuan']:.4f}",
+            f"{m['first_year_gross_arbitrage_yuan']:.4f}",
+        ),
         ("首年 IRR (%)", f"{exp['irr'] * 100:.6f}", f"{m['irr'] * 100:.6f}"),
         ("NPV@10% (元)", f"{exp['npv_10pct_yuan']:.6f}", f"{m['npv_yuan']:.6f}"),
-        ("静态回收期 (年)", f"{exp['static_payback_years']:.6f}", f"{m['static_payback_years']:.6f}"),
-        ("动态回收期@10% (年)", f"{m['capex_total_yuan'] * (1.0 + result.config.financial.discount_rate) / exp['annual_gross_yuan']:.6f}", _fmt(m["discounted_payback_years"], 6, none_text="未回收")),
+        (
+            "静态回收期 (年)",
+            f"{exp['static_payback_years']:.6f}",
+            f"{m['static_payback_years']:.6f}",
+        ),
+        (
+            "动态回收期@10% (年)",
+            f"{m['capex_total_yuan'] * (1.0 + result.config.financial.discount_rate) / exp['annual_gross_yuan']:.6f}",
+            _fmt(m["discounted_payback_years"], 6, none_text="未回收"),
+        ),
     ]
     lines = ["| 复核指标 | 独立公式理论值 | 程序实测输出 |", "| --- | --- | --- |"]
     for name, theo, sim in rows:
@@ -98,22 +130,75 @@ def build_strategy_compare_markdown(lp_result: ProjectResult, rule_result: Proje
         return "—" if v is None else f"{v * 100:.2f}"
 
     rows_spec = [
-        ("首年毛套利收益(万元)", f"{ml['first_year_gross_arbitrage_yuan'] / 1e4:.2f}", f"{mr['first_year_gross_arbitrage_yuan'] / 1e4:.2f}",
-         diff_str(ml["first_year_gross_arbitrage_yuan"], mr["first_year_gross_arbitrage_yuan"], 2, 1e-4)),
-        ("首年净现金流(万元)", f"{ml['first_year_net_cash_flow_yuan'] / 1e4:.2f}", f"{mr['first_year_net_cash_flow_yuan'] / 1e4:.2f}",
-         diff_str(ml["first_year_net_cash_flow_yuan"], mr["first_year_net_cash_flow_yuan"], 2, 1e-4)),
-        ("全投资税前 IRR(%)", irr_pct(ml["irr"]), irr_pct(mr["irr"]), diff_str(ml["irr"], mr["irr"], 2, 100)),
-        ("净现值 NPV(万元)", f"{ml['npv_yuan'] / 1e4:.2f}", f"{mr['npv_yuan'] / 1e4:.2f}", diff_str(ml["npv_yuan"], mr["npv_yuan"], 2, 1e-4)),
-        ("静态回收期(年)", _fmt(ml["static_payback_years"], 2, none_text="未回收"), _fmt(mr["static_payback_years"], 2, none_text="未回收"),
-         diff_str(ml["static_payback_years"], mr["static_payback_years"], 2)),
-        ("动态回收期(年)", _fmt(ml["discounted_payback_years"], 2, none_text="未回收"), _fmt(mr["discounted_payback_years"], 2, none_text="未回收"),
-         diff_str(ml["discounted_payback_years"], mr["discounted_payback_years"], 2)),
-        ("首年等效循环 EFC(次)", f"{ml['first_year_equivalent_cycles']:.1f}", f"{mr['first_year_equivalent_cycles']:.1f}",
-         diff_str(ml["first_year_equivalent_cycles"], mr["first_year_equivalent_cycles"], 1)),
-        ("首年平均充电电价(元/kWh)", f"{float(lp_result.yearly.iloc[0]['avg_charge_price_yuan_per_kwh']):.3f}", f"{float(rule_result.yearly.iloc[0]['avg_charge_price_yuan_per_kwh']):.3f}",
-         diff_str(float(lp_result.yearly.iloc[0]["avg_charge_price_yuan_per_kwh"]), float(rule_result.yearly.iloc[0]["avg_charge_price_yuan_per_kwh"]), 3)),
-        ("首年平均放电电价(元/kWh)", f"{float(lp_result.yearly.iloc[0]['avg_discharge_price_yuan_per_kwh']):.3f}", f"{float(rule_result.yearly.iloc[0]['avg_discharge_price_yuan_per_kwh']):.3f}",
-         diff_str(float(lp_result.yearly.iloc[0]["avg_discharge_price_yuan_per_kwh"]), float(rule_result.yearly.iloc[0]["avg_discharge_price_yuan_per_kwh"]), 3)),
+        (
+            "首年毛套利收益(万元)",
+            f"{ml['first_year_gross_arbitrage_yuan'] / 1e4:.2f}",
+            f"{mr['first_year_gross_arbitrage_yuan'] / 1e4:.2f}",
+            diff_str(
+                ml["first_year_gross_arbitrage_yuan"],
+                mr["first_year_gross_arbitrage_yuan"],
+                2,
+                1e-4,
+            ),
+        ),
+        (
+            "首年净现金流(万元)",
+            f"{ml['first_year_net_cash_flow_yuan'] / 1e4:.2f}",
+            f"{mr['first_year_net_cash_flow_yuan'] / 1e4:.2f}",
+            diff_str(
+                ml["first_year_net_cash_flow_yuan"], mr["first_year_net_cash_flow_yuan"], 2, 1e-4
+            ),
+        ),
+        (
+            "全投资税前 IRR(%)",
+            irr_pct(ml["irr"]),
+            irr_pct(mr["irr"]),
+            diff_str(ml["irr"], mr["irr"], 2, 100),
+        ),
+        (
+            "净现值 NPV(万元)",
+            f"{ml['npv_yuan'] / 1e4:.2f}",
+            f"{mr['npv_yuan'] / 1e4:.2f}",
+            diff_str(ml["npv_yuan"], mr["npv_yuan"], 2, 1e-4),
+        ),
+        (
+            "静态回收期(年)",
+            _fmt(ml["static_payback_years"], 2, none_text="未回收"),
+            _fmt(mr["static_payback_years"], 2, none_text="未回收"),
+            diff_str(ml["static_payback_years"], mr["static_payback_years"], 2),
+        ),
+        (
+            "动态回收期(年)",
+            _fmt(ml["discounted_payback_years"], 2, none_text="未回收"),
+            _fmt(mr["discounted_payback_years"], 2, none_text="未回收"),
+            diff_str(ml["discounted_payback_years"], mr["discounted_payback_years"], 2),
+        ),
+        (
+            "首年等效循环 EFC(次)",
+            f"{ml['first_year_equivalent_cycles']:.1f}",
+            f"{mr['first_year_equivalent_cycles']:.1f}",
+            diff_str(ml["first_year_equivalent_cycles"], mr["first_year_equivalent_cycles"], 1),
+        ),
+        (
+            "首年平均充电电价(元/kWh)",
+            f"{float(lp_result.yearly.iloc[0]['avg_charge_price_yuan_per_kwh']):.3f}",
+            f"{float(rule_result.yearly.iloc[0]['avg_charge_price_yuan_per_kwh']):.3f}",
+            diff_str(
+                float(lp_result.yearly.iloc[0]["avg_charge_price_yuan_per_kwh"]),
+                float(rule_result.yearly.iloc[0]["avg_charge_price_yuan_per_kwh"]),
+                3,
+            ),
+        ),
+        (
+            "首年平均放电电价(元/kWh)",
+            f"{float(lp_result.yearly.iloc[0]['avg_discharge_price_yuan_per_kwh']):.3f}",
+            f"{float(rule_result.yearly.iloc[0]['avg_discharge_price_yuan_per_kwh']):.3f}",
+            diff_str(
+                float(lp_result.yearly.iloc[0]["avg_discharge_price_yuan_per_kwh"]),
+                float(rule_result.yearly.iloc[0]["avg_discharge_price_yuan_per_kwh"]),
+                3,
+            ),
+        ),
     ]
     lines = ["| 指标 | LP 经济最优 | 规则策略 | LP − 规则 |", "| --- | --- | --- | --- |"]
     for name, v1, v0, dv in rows_spec:
@@ -150,7 +235,9 @@ def build_sensitivity_markdown(one_way_tables: dict) -> str:
 # ---------------------------------------------------------------------------
 # v0.2.0 新增自动表格：组合场景、需量权衡、上网拆分、手算 2 与容量寻优
 # ---------------------------------------------------------------------------
-def build_combo_scenarios_markdown(results: dict[str, ProjectResult], labels: dict[str, str]) -> str:
+def build_combo_scenarios_markdown(
+    results: dict[str, ProjectResult], labels: dict[str, str]
+) -> str:
     """生成组合演示场景关键指标汇总表（电量毛收益、需量节省与总毛收益分列）。"""
     lines = [
         "| 组合场景（配置 JSON） | 容量/功率 | 首年电量毛收益(万元) | 首年需量节省(万元) | 首年总毛收益(万元) | 首年自用率(%) | 全投资税前 IRR(%) | NPV(万元) | 静态回收期(年) | 首年 EFC(次) |",
@@ -189,9 +276,9 @@ def build_demand_price_markdown(rows: list[dict]) -> str:
     ]
     for r in rows:
         lines.append(
-            f"| {r['strategy_label']} | {r['demand_price']:.0f} | {r['gross']/1e4:.2f} | "
-            f"{r['demand_savings']/1e4:+.2f} | {r['total_gross']/1e4:.2f} | "
-            f"{r['jan_peak']:.2f} | {r['irr']*100:.2f} | {r['npv']/1e4:.2f} |"
+            f"| {r['strategy_label']} | {r['demand_price']:.0f} | {r['gross'] / 1e4:.2f} | "
+            f"{r['demand_savings'] / 1e4:+.2f} | {r['total_gross'] / 1e4:.2f} | "
+            f"{r['jan_peak']:.2f} | {r['irr'] * 100:.2f} | {r['npv'] / 1e4:.2f} |"
         )
     return "\n".join(lines)
 
@@ -204,9 +291,9 @@ def build_export_split_markdown(rows: list[dict]) -> str:
     ]
     for r in rows:
         lines.append(
-            f"| {r['label']} | {r['su_kwh']/1e4:.2f} | {r['ex_kwh']/1e4:.2f} | "
-            f"{r['su_ratio']*100:.2f} | {r['gross']/1e4:.2f} | {r['demand_savings']/1e4:+.2f} | "
-            f"{r['total_gross']/1e4:.2f} | {r['npv']/1e4:.2f} |"
+            f"| {r['label']} | {r['su_kwh'] / 1e4:.2f} | {r['ex_kwh'] / 1e4:.2f} | "
+            f"{r['su_ratio'] * 100:.2f} | {r['gross'] / 1e4:.2f} | {r['demand_savings'] / 1e4:+.2f} | "
+            f"{r['total_gross'] / 1e4:.2f} | {r['npv'] / 1e4:.2f} |"
         )
     return "\n".join(lines)
 
@@ -232,17 +319,49 @@ def build_load_hand_check_markdown(result: ProjectResult, unconstrained_gross: f
     days = int(df.index.normalize().nunique())
 
     rows = [
-        ("每日 00:00–01:00 电网侧充电量 (kWh)", f"{exp['grid_charge_per_day_kwh']:.4f}", f"{day_c:.4f}"),
+        (
+            "每日 00:00–01:00 电网侧充电量 (kWh)",
+            f"{exp['grid_charge_per_day_kwh']:.4f}",
+            f"{day_c:.4f}",
+        ),
         ("每日总交流放电电量 (kWh)", f"{exp['grid_discharge_per_day_kwh']:.4f}", f"{day_d:.4f}"),
-        ("其中：12:00–13:00 峰段自用放电 (kWh)", f"{exp['discharge_at_peak_kwh']:.4f}", f"{d_peak:.4f}"),
+        (
+            "其中：12:00–13:00 峰段自用放电 (kWh)",
+            f"{exp['discharge_at_peak_kwh']:.4f}",
+            f"{d_peak:.4f}",
+        ),
         ("其中：平段补足放电 (kWh)", f"{exp['discharge_at_flat_kwh']:.4f}", f"{d_flat:.4f}"),
-        ("00:00–01:00 充电后储能电量 (kWh)", f"{exp['soc_after_charge_kwh']:.4f}", f"{h00_soc:.4f}"),
-        ("首年充电成本 (元)", f"{exp['grid_charge_per_day_kwh'] * p_valley * days:.4f}", f"{y['charge_cost_yuan']:.4f}"),
-        ("首年放电收入 (元)", f"{(exp['discharge_at_peak_kwh'] * p_peak + exp['discharge_at_flat_kwh'] * p_flat) * days:.4f}", f"{y['discharge_revenue_yuan']:.4f}"),
-        ("首年毛套利收益 (元)", f"{exp['annual_gross_yuan']:.4f}", f"{m['first_year_gross_arbitrage_yuan']:.4f}"),
-        ("不防逆流时首年毛收益 (元)", f"{exp['unconstrained_annual_gross_yuan']:.4f}", f"{unconstrained_gross:.4f}"),
+        (
+            "00:00–01:00 充电后储能电量 (kWh)",
+            f"{exp['soc_after_charge_kwh']:.4f}",
+            f"{h00_soc:.4f}",
+        ),
+        (
+            "首年充电成本 (元)",
+            f"{exp['grid_charge_per_day_kwh'] * p_valley * days:.4f}",
+            f"{y['charge_cost_yuan']:.4f}",
+        ),
+        (
+            "首年放电收入 (元)",
+            f"{(exp['discharge_at_peak_kwh'] * p_peak + exp['discharge_at_flat_kwh'] * p_flat) * days:.4f}",
+            f"{y['discharge_revenue_yuan']:.4f}",
+        ),
+        (
+            "首年毛套利收益 (元)",
+            f"{exp['annual_gross_yuan']:.4f}",
+            f"{m['first_year_gross_arbitrage_yuan']:.4f}",
+        ),
+        (
+            "不防逆流时首年毛收益 (元)",
+            f"{exp['unconstrained_annual_gross_yuan']:.4f}",
+            f"{unconstrained_gross:.4f}",
+        ),
         ("防逆流年机会损失 (元)", f"{exp['annual_load_loss_yuan']:.4f}", f"{annual_loss:.4f}"),
-        ("年末储能电量 (kWh)", f"{exp['soc_end_of_year_kwh']:.4f}", f"{float(df['soc_kwh'].iloc[-1]):.4f}"),
+        (
+            "年末储能电量 (kWh)",
+            f"{exp['soc_end_of_year_kwh']:.4f}",
+            f"{float(df['soc_kwh'].iloc[-1]):.4f}",
+        ),
     ]
     lines = ["| 复核指标 | 独立公式理论值 | 程序实测输出 |", "| --- | --- | --- |"]
     for name, theo, sim in rows:
@@ -261,17 +380,31 @@ def build_sizing_markdown(sizing_df) -> str:
         "| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
     ]
     # 按额定容量升序、时长降序排列，阅读体验更直观
-    ordered = sizing_df.sort_values(["nominal_capacity_kwh", "duration_hours"], ascending=[True, False])
+    ordered = sizing_df.sort_values(
+        ["nominal_capacity_kwh", "duration_hours"], ascending=[True, False]
+    )
     # 以表格展示精度判定最优（NPV 0.1 万元、IRR 0.01 个百分点），并列时按容量更小、时长更短裁决，
     # 避免并列方案未舍入值在 1e-9 元级跨平台浮点微差导致标签漂移。
     npv_disp = (sizing_df["npv_yuan"] / 1e4).round(1)
-    best_npv_idx = npv_disp.rename("_v").to_frame().join(sizing_df[["nominal_capacity_kwh", "duration_hours"]]).sort_values(
-        ["_v", "nominal_capacity_kwh", "duration_hours"], ascending=[False, True, True]
-    ).index[0]
+    best_npv_idx = (
+        npv_disp.rename("_v")
+        .to_frame()
+        .join(sizing_df[["nominal_capacity_kwh", "duration_hours"]])
+        .sort_values(
+            ["_v", "nominal_capacity_kwh", "duration_hours"], ascending=[False, True, True]
+        )
+        .index[0]
+    )
     irr_disp = (sizing_df["irr"] * 100).round(2)
-    best_irr_idx = irr_disp.rename("_v").to_frame().join(sizing_df[["nominal_capacity_kwh", "duration_hours"]]).sort_values(
-        ["_v", "nominal_capacity_kwh", "duration_hours"], ascending=[False, True, True]
-    ).index[0]
+    best_irr_idx = (
+        irr_disp.rename("_v")
+        .to_frame()
+        .join(sizing_df[["nominal_capacity_kwh", "duration_hours"]])
+        .sort_values(
+            ["_v", "nominal_capacity_kwh", "duration_hours"], ascending=[False, True, True]
+        )
+        .index[0]
+    )
     for idx, r in ordered.iterrows():
         tags = []
         if bool(r["is_baseline"]):
@@ -281,7 +414,11 @@ def build_sizing_markdown(sizing_df) -> str:
         if idx == best_irr_idx:
             tags.append("IRR 最优")
         irr_txt = "—" if pd.isna(r["irr"]) else f"{float(r['irr']) * 100:.2f}%"
-        pb_txt = "未回收" if pd.isna(r["static_payback_years"]) else f"{float(r['static_payback_years']):.2f}"
+        pb_txt = (
+            "未回收"
+            if pd.isna(r["static_payback_years"])
+            else f"{float(r['static_payback_years']):.2f}"
+        )
         lines.append(
             f"| {r['nominal_capacity_kwh']:,.0f} | {r['duration_hours']:g} | {r['power_kw']:,.0f} | "
             f"{r['capex_total_yuan'] / 1e4:.2f} | {r['first_year_gross_arbitrage_yuan'] / 1e4:.2f} | "
@@ -291,17 +428,23 @@ def build_sizing_markdown(sizing_df) -> str:
     return "\n".join(lines)
 
 
-
-
 # ---------------------------------------------------------------------------
 # v0.3.0 新增自动表格：官方政策库、四省 LP 实测、账单对账桥、计费比选、投融资税务、雨流寿命
 # ---------------------------------------------------------------------------
 
 
-def _df_to_md(df, money_cols: tuple[str, ...] = (), dec2_cols: tuple[str, ...] = (), int_cols: tuple[str, ...] = ()) -> str:
+def _df_to_md(
+    df,
+    money_cols: tuple[str, ...] = (),
+    dec2_cols: tuple[str, ...] = (),
+    int_cols: tuple[str, ...] = (),
+) -> str:
     """把小型 DataFrame 稳定格式化为 Markdown 表（不依赖第三方 tabulate 库）。"""
     headers = [str(c) for c in df.columns]
-    lines = ["| " + " | ".join(h.replace("|", "／") for h in headers) + " |", "| " + " | ".join(["---"] * len(headers)) + " |"]
+    lines = [
+        "| " + " | ".join(h.replace("|", "／") for h in headers) + " |",
+        "| " + " | ".join(["---"] * len(headers)) + " |",
+    ]
     for _, row in df.iterrows():
         cells: list[str] = []
         for c in df.columns:
@@ -336,7 +479,11 @@ def build_official_policies_markdown(b_float: float = 0.60, c_fixed: float = 0.1
     def fk(k: float) -> str:
         return f"{k:.5f}".rstrip("0").rstrip(".")
 
-    order_keys = [k for k in ("sd_2026_68", "zj_2026_112", "gd_2021_331", "js_2024_574") if k in OFFICIAL_POLICIES]
+    order_keys = [
+        k
+        for k in ("sd_2026_68", "zj_2026_112", "gd_2021_331", "js_2024_574")
+        if k in OFFICIAL_POLICIES
+    ]
     lines = [
         "| 省份 / 政策文号 | 执行日期起 | 尖/峰/平/谷/深谷浮动系数 k | 尖峰–低谷价差(元/kWh)¹ | 尖峰小时(h) | 深谷小时(h) | 峰总小时(h)² | 谷总小时(h)³ | 步长(min) | 官方原文 |",
         "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
@@ -370,19 +517,28 @@ def build_official_policies_markdown(b_float: float = 0.60, c_fixed: float = 0.1
 
 
 @lru_cache(maxsize=4)
-def _official_policy_lp_cached(b_float: float, c_fixed: float) -> tuple[tuple[str, ProjectResult], ...]:
+def _official_policy_lp_cached(
+    b_float: float, c_fixed: float
+) -> tuple[tuple[str, ProjectResult], ...]:
     from .policy_tariffs import policy_to_config
     from .tariff import get_preset
 
     base = get_preset("two_charge_two_discharge").to_config()
     out: list[tuple[str, ProjectResult]] = []
     for key in ("sd_2026_68", "zj_2026_112", "gd_2021_331", "js_2024_574"):
-        cfg = policy_to_config(key, base_config=base, floating_base_yuan_per_kwh=b_float, fixed_component_yuan_per_kwh=c_fixed)
+        cfg = policy_to_config(
+            key,
+            base_config=base,
+            floating_base_yuan_per_kwh=b_float,
+            fixed_component_yuan_per_kwh=c_fixed,
+        )
         out.append((key, simulate_project(cfg, keep_hourly=False)))
     return tuple(out)
 
 
-def compute_official_policy_lp_results(b_float: float = 0.60, c_fixed: float = 0.10) -> dict[str, ProjectResult]:
+def compute_official_policy_lp_results(
+    b_float: float = 0.60, c_fixed: float = 0.10
+) -> dict[str, ProjectResult]:
     """同一储能预设（两充两放基准）在 4 省官方政策比例模板下的 LP 仿真结果（带进程内缓存，PNG 与表格共用）。"""
     return dict(_official_policy_lp_cached(float(b_float), float(c_fixed)))
 
@@ -444,7 +600,7 @@ def build_basic_mode_compare_markdown(cmp_res: dict) -> str:
     )
     mode_cn = {"demand": "按需量计费", "capacity": "按变压器容量计费"}
     wo = float(cmp_res["without_storage_diff_yuan"])  # 按容量前 − 按需量前（正数代表按需量前更省）
-    wi = float(cmp_res["with_storage_diff_yuan"])     # 按容量后 − 按需量后（正数代表按需量后更省）
+    wi = float(cmp_res["with_storage_diff_yuan"])  # 按容量后 − 按需量后（正数代表按需量后更省）
 
     def cmp_text(diff_c_minus_d: float) -> str:
         if diff_c_minus_d >= 0:
@@ -455,7 +611,11 @@ def build_basic_mode_compare_markdown(cmp_res: dict) -> str:
         f"\n\n- 不配储时（企业选现行计费方式）：{cmp_text(wo)}；"
         f"配储并各自最优调度后：{cmp_text(wi)}。"
         f"\n- 最优计费方式判定：配储前为 **{mode_cn[cmp_res['best_mode_without_storage']]}**，配储后为 **{mode_cn[cmp_res['best_mode_with_storage']]}**"
-        + ("（**装储能后最优基本电费计费方式发生切换**）。" if cmp_res["best_mode_without_storage"] != cmp_res["best_mode_with_storage"] else "（装储能前后最优计费方式一致）。")
+        + (
+            "（**装储能后最优基本电费计费方式发生切换**）。"
+            if cmp_res["best_mode_without_storage"] != cmp_res["best_mode_with_storage"]
+            else "（装储能前后最优计费方式一致）。"
+        )
         + "\n- 口径说明：按容量计费行的“执行需量电价”为 0.00，代表该模式下不缴按需量基本电费（改按变压器容量×容量电价缴纳）。按需量计费时 LP 计入需量电价削峰；按容量计费时基本电费固定、LP 需量权重置 0（纯电量收益精确最优）。年电费只含电费账单口径（不含运维、辅助用电、折旧与税费，非多年 NPV）。"
     )
     return md
@@ -514,6 +674,9 @@ def build_financing_compare_markdown(result: ProjectResult, fin_report) -> str:
     ]
     for r in rows:
         lines.append("| " + " | ".join(r) + " |")
+    lines.append(
+        "**资本金口径边界声明**：上表资本金 IRR 为特定贷款比例、利率、期限与还款方式假设下的股东内部收益率（演示情景），叠加杠杆后显著高于全投资 IRR；不构成收益承诺，随电价政策、利用小时、贷款条件与税制参数变化而剧烈波动。"
+    )
     lines.append("")
     lines.append(
         f"补充参数口径：贷款本金 {fm['loan_principal_yuan'] / 1e4:,.2f} 万元（累计已还 {fm['total_principal_repay_yuan'] / 1e4:,.2f} 万元，期末剩余本金 {_fmt_res_e(fm['ending_loan_balance_yuan'])} 元）；"
@@ -556,8 +719,8 @@ def build_demand_tradeoff_proof_markdown(rows: list[dict], hard_cap_kw: float) -
     ]
     for r in rows:
         lines.append(
-            f"| {r['label']} | {r['cap_kw']:.2f} | {r['max_net_kw']:.2f} | {r['gross']/1e4:.2f} | "
-            f"{r['demand_savings']/1e4:+.2f} | {r['total_gross']/1e4:.2f} | {r['irr']*100:.2f} | {r['npv']/1e4:.2f} |"
+            f"| {r['label']} | {r['cap_kw']:.2f} | {r['max_net_kw']:.2f} | {r['gross'] / 1e4:.2f} | "
+            f"{r['demand_savings'] / 1e4:+.2f} | {r['total_gross'] / 1e4:.2f} | {r['irr'] * 100:.2f} | {r['npv'] / 1e4:.2f} |"
         )
     extra_yuan = float(rows[0]["total_gross"]) - float(rows[1]["total_gross"])
     lines.append("")
@@ -581,7 +744,9 @@ def _v4_base_cfg_result() -> tuple[object, ProjectResult]:
     from .models import SimulationConfig
 
     root = Path(__file__).resolve().parents[2]
-    cfg = SimulationConfig.from_json((root / "examples" / "demo_two_charge_two_discharge.json").read_text(encoding="utf-8"))
+    cfg = SimulationConfig.from_json(
+        (root / "examples" / "demo_two_charge_two_discharge.json").read_text(encoding="utf-8")
+    )
     return cfg, simulate_project(cfg, keep_hourly=True, max_workers=2)
 
 
@@ -597,7 +762,9 @@ def _v4_2d_scan():
     from .advanced_sizing import anchor_power_capex_to_config, scan_capacity_power_grid
 
     cfg, _ = _v4_base_cfg_result()
-    cp = anchor_power_capex_to_config(cfg, pcs_unit_cost_yuan_per_w=0.22, fixed_station_cost_yuan=150_000.0)
+    cp = anchor_power_capex_to_config(
+        cfg, pcs_unit_cost_yuan_per_w=0.22, fixed_station_cost_yuan=150_000.0
+    )
     return scan_capacity_power_grid(
         cfg,
         capacities_kwh=[500.0, 1000.0, 1500.0, 2000.0],
@@ -614,7 +781,12 @@ def _v4_uncertainty():
 
     cfg, _ = _v4_base_cfg_result()
     return run_uncertainty_analysis(
-        cfg, n_samples=24, seed=42, financing_params=FinancingParams(), include_stress=True, max_workers=2
+        cfg,
+        n_samples=24,
+        seed=42,
+        financing_params=FinancingParams(),
+        include_stress=True,
+        max_workers=2,
     )
 
 
@@ -640,9 +812,15 @@ def _v4_calendar_pack() -> dict[str, object]:
         "五一": [f"2025-05-0{d}" for d in range(1, 6)],
         "国庆": [f"2025-10-0{d}" for d in range(1, 8)],
     }
-    base_js = policy_to_config("js_2024_574", floating_base_yuan_per_kwh=0.60, fixed_component_yuan_per_kwh=0.10)
-    mc_a = run_monthly_policy_calendar_simulation(base_js, "js_2024_574", [0.60] * 12, c_js, keep_hourly=True, max_workers=2)
-    mc_b = run_monthly_policy_calendar_simulation(base_js, "js_2024_574", b_js, c_js, keep_hourly=True, max_workers=2)
+    base_js = policy_to_config(
+        "js_2024_574", floating_base_yuan_per_kwh=0.60, fixed_component_yuan_per_kwh=0.10
+    )
+    mc_a = run_monthly_policy_calendar_simulation(
+        base_js, "js_2024_574", [0.60] * 12, c_js, keep_hourly=True, max_workers=2
+    )
+    mc_b = run_monthly_policy_calendar_simulation(
+        base_js, "js_2024_574", b_js, c_js, keep_hourly=True, max_workers=2
+    )
     mc_c = run_monthly_policy_calendar_simulation(
         base_js, "js_2024_574", b_js, c_js, holiday_groups=hol_js, keep_hourly=True, max_workers=2
     )
@@ -650,18 +828,28 @@ def _v4_calendar_pack() -> dict[str, object]:
 
     # 常数 B/C 逐月展开与原生电价序列严格相等性核验（30 分钟 17520 槽全部比对）
     native_js_s = build_price_series(base_js.tariff_rules, calendar_year=2025, interval_minutes=30)
-    const_series = build_monthly_policy_price_series("js_2024_574", [0.60] * 12, c_js, calendar_year=2025)
+    const_series = build_monthly_policy_price_series(
+        "js_2024_574", [0.60] * 12, c_js, calendar_year=2025
+    )
     const_max_diff = float((const_series["price"] - native_js_s["price"]).abs().max())
 
     # 浙江：春节 8 天 + 国庆 7 天（展示前三天深谷覆盖与第 4 天起跳过审计）
-    base_zj = policy_to_config("zj_2026_112", floating_base_yuan_per_kwh=0.62, fixed_component_yuan_per_kwh=0.08)
+    base_zj = policy_to_config(
+        "zj_2026_112", floating_base_yuan_per_kwh=0.62, fixed_component_yuan_per_kwh=0.08
+    )
     hol_zj = {
         "春节": [f"2025-01-{d}" for d in range(28, 32)] + [f"2025-02-0{d}" for d in range(1, 5)],
         "国庆": [f"2025-10-0{d}" for d in range(1, 8)],
     }
     b_zj = [0.60 + 0.01 * m for m in range(1, 13)]
     mc_zj = run_monthly_policy_calendar_simulation(
-        base_zj, "zj_2026_112", b_zj, [0.08] * 12, holiday_groups=hol_zj, keep_hourly=True, max_workers=2
+        base_zj,
+        "zj_2026_112",
+        b_zj,
+        [0.08] * 12,
+        holiday_groups=hol_zj,
+        keep_hourly=True,
+        max_workers=2,
     )
     replay_zj = replay_market_calendar_simulation(mc_zj.snapshot, base_zj, keep_hourly=False)
 
@@ -702,17 +890,28 @@ def get_v040_chart_inputs() -> dict[str, object]:
     from .billing import BillingParams
 
     emc_param = EMCContractParams(
-        contract_mode="discount_price", discount_ratio=0.85, share_demand_savings=False, billing_params=BillingParams(demand_price_yuan_per_kw_month=42.0)
+        contract_mode="discount_price",
+        discount_ratio=0.85,
+        share_demand_savings=False,
+        billing_params=BillingParams(demand_price_yuan_per_kw_month=42.0),
     )
     emc_res = compute_emc_analysis(day_res, emc_param)
     emc_cmp = compare_emc_contracts(day_res, default_emc_contract_suite(demand_price=42.0))
 
     fp = FinancingParams()
     vat_reports = {
-        "无VAT/无宽限期": compute_vat_tax_report(base_res, fp, VATTaxParams(vat_enabled=False), grace_period_years=0),
-        "VAT留抵/无宽限期": compute_vat_tax_report(base_res, fp, VATTaxParams(), grace_period_years=0),
-        "VAT留抵/宽限期1年": compute_vat_tax_report(base_res, fp, VATTaxParams(), grace_period_years=1),
-        "VAT留抵/宽限期2年": compute_vat_tax_report(base_res, fp, VATTaxParams(), grace_period_years=2),
+        "无VAT/无宽限期": compute_vat_tax_report(
+            base_res, fp, VATTaxParams(vat_enabled=False), grace_period_years=0
+        ),
+        "VAT留抵/无宽限期": compute_vat_tax_report(
+            base_res, fp, VATTaxParams(), grace_period_years=0
+        ),
+        "VAT留抵/宽限期1年": compute_vat_tax_report(
+            base_res, fp, VATTaxParams(), grace_period_years=1
+        ),
+        "VAT留抵/宽限期2年": compute_vat_tax_report(
+            base_res, fp, VATTaxParams(), grace_period_years=2
+        ),
     }
     cal = _v4_calendar_pack()
     return {
@@ -786,7 +985,16 @@ def build_2d_sizing_markdown(scan) -> str:
             ]
         )
     lines = _md_table(
-        ["容量(kWh)", "功率(kW)", "储能时长(h)", "PCS分离CAPEX(万元)", "纯线性CAPEX(万元)", "PCS分离NPV(万元)", "纯线性NPV(万元)", "标记"],
+        [
+            "容量(kWh)",
+            "功率(kW)",
+            "储能时长(h)",
+            "PCS分离CAPEX(万元)",
+            "纯线性CAPEX(万元)",
+            "PCS分离NPV(万元)",
+            "纯线性NPV(万元)",
+            "标记",
+        ],
         rows_md,
     )
     ref_row = df.loc[(df["容量(kWh)"] == 1000.0) & (df["功率(kW)"] == 500.0)].iloc[0]
@@ -825,7 +1033,8 @@ def build_emc_contract_compare_markdown(cmp_df: pd.DataFrame, emc_default) -> st
                 str(r["合同模式"]),
                 _num2(r["业主首年净收益(万元)"], "0.00"),
                 _num2(r["业主NPV(万元)"]),
-                _num2(r["投资方税前IRR"] * 100 if r["投资方税前IRR"] is not None else None) + ("%" if r["投资方税前IRR"] is not None else ""),
+                _num2(r["投资方税前IRR"] * 100 if r["投资方税前IRR"] is not None else None)
+                + ("%" if r["投资方税前IRR"] is not None else ""),
                 _num2(r["投资方NPV(万元)"]),
                 _num2(r["投资方静态回收(年)"], "未回收"),
                 _num2(r["双方合计净收益(万元)"]),
@@ -833,7 +1042,16 @@ def build_emc_contract_compare_markdown(cmp_df: pd.DataFrame, emc_default) -> st
             ]
         )
     lines = _md_table(
-        ["合同模式", "业主首年净收益(万元)", "业主NPV(万元)", "投资方税前IRR", "投资方NPV(万元)", "投资方静态回收(年)", "双方合计净收益(万元)", "守恒残差(元)"],
+        [
+            "合同模式",
+            "业主首年净收益(万元)",
+            "业主NPV(万元)",
+            "投资方税前IRR",
+            "投资方NPV(万元)",
+            "投资方静态回收(年)",
+            "双方合计净收益(万元)",
+            "守恒残差(元)",
+        ],
         rows_md,
     )
     lines += [
@@ -863,20 +1081,36 @@ def build_emc_investor_financing_markdown(day_result, suite) -> str:
         emc = compute_emc_analysis(day_result, c)
         fin = compute_emc_investor_financing(day_result, emc, fp)
         fm = fin.metrics
-        max_bridge_res = max(max_bridge_res, abs(float(fm.get("equity_profit_bridge_residual_yuan", 0.0))))
+        max_bridge_res = max(
+            max_bridge_res, abs(float(fm.get("equity_profit_bridge_residual_yuan", 0.0)))
+        )
         rows_md.append(
             [
                 emc.contract_label,
                 _num2(float(fm["loan_principal_yuan"]) / 1e4),
-                _num2(float(emc.investor_metrics["investor_irr"]) * 100 if emc.investor_metrics["investor_irr"] is not None else None) + ("%" if emc.investor_metrics["investor_irr"] is not None else ""),
-                _num2(float(fm["equity_irr"]) * 100 if fm["equity_irr"] is not None else None) + ("%" if fm["equity_irr"] is not None else ""),
+                _num2(
+                    float(emc.investor_metrics["investor_irr"]) * 100
+                    if emc.investor_metrics["investor_irr"] is not None
+                    else None
+                )
+                + ("%" if emc.investor_metrics["investor_irr"] is not None else ""),
+                _num2(float(fm["equity_irr"]) * 100 if fm["equity_irr"] is not None else None)
+                + ("%" if fm["equity_irr"] is not None else ""),
                 _num2(float(fm["equity_npv_yuan"]) / 1e4),
                 _num2(fm["min_dscr"]),
                 _num2(float(fm["total_interest_yuan"]) / 1e4),
             ]
         )
     lines = _md_table(
-        ["合同模式", "贷款本金(万元)", "投资方全投资税前IRR", "投资方资本金IRR", "投资方资本金NPV(万元)", "投资方最小DSCR", "利息总额(万元)"],
+        [
+            "合同模式",
+            "贷款本金(万元)",
+            "投资方全投资税前IRR",
+            "投资方资本金IRR",
+            "投资方资本金NPV(万元)",
+            "投资方最小DSCR",
+            "利息总额(万元)",
+        ],
         rows_md,
     )
     lines += [
@@ -897,14 +1131,25 @@ def build_emc_investor_financing_markdown(day_result, suite) -> str:
 def build_vat_grace_markdown(reports: dict) -> str:
     # 按固定顺序 4 行输出
     rows_md = []
-    vat_row_labels = ["原口径基准(无VAT/无宽限期)", "VAT留抵抵扣(无宽限期)", "VAT留抵抵扣+1年宽限期", "VAT留抵抵扣+2年宽限期"]
+    vat_row_labels = [
+        "原口径基准(无VAT/无宽限期)",
+        "VAT留抵抵扣(无宽限期)",
+        "VAT留抵抵扣+1年宽限期",
+        "VAT留抵抵扣+2年宽限期",
+    ]
     for idx_v, rep in enumerate(reports.values()):
         m = rep.metrics
         rows_md.append(
             [
                 vat_row_labels[idx_v] if idx_v < len(vat_row_labels) else f"情景{idx_v + 1}",
-                _num2(float(m["unlevered_vat_irr"]) * 100 if m["unlevered_vat_irr"] is not None else None) + "%",
-                _num2(float(m["equity_vat_irr"]) * 100 if m["equity_vat_irr"] is not None else None) + "%",
+                _num2(
+                    float(m["unlevered_vat_irr"]) * 100
+                    if m["unlevered_vat_irr"] is not None
+                    else None
+                )
+                + "%",
+                _num2(float(m["equity_vat_irr"]) * 100 if m["equity_vat_irr"] is not None else None)
+                + "%",
                 _num2(float(m["equity_vat_npv_yuan"]) / 1e4),
                 _num2(float(m["equipment_input_vat_yuan"]) / 1e4),
                 _num2(float(m["total_vat_paid_yuan"]) / 1e4),
@@ -914,16 +1159,31 @@ def build_vat_grace_markdown(reports: dict) -> str:
             ]
         )
     lines = _md_table(
-        ["测算情景", "全投资税后IRR", "资本金IRR", "资本金NPV(万元)", "设备期初留抵(万元)", "全周期实缴VAT(万元)", "附加税费(万元)", "利息总额(万元)", "最小DSCR"],
+        [
+            "测算情景",
+            "全投资税后IRR",
+            "资本金IRR",
+            "资本金NPV(万元)",
+            "设备期初留抵(万元)",
+            "全周期实缴VAT(万元)",
+            "附加税费(万元)",
+            "利息总额(万元)",
+            "最小DSCR",
+        ],
         rows_md,
     )
     vals = list(reports.values())
     m0, m1, m2, m3 = [v.metrics for v in vals]
     max_res = max(
-        max(abs(float(v.metrics["vat_lifetime_identity_residual_yuan"])), float(v.metrics["vat_cash_to_accrual_max_annual_residual_yuan"]), abs(float(v.metrics["equity_cash_bridge_residual_yuan"])))
+        max(
+            abs(float(v.metrics["vat_lifetime_identity_residual_yuan"])),
+            float(v.metrics["vat_cash_to_accrual_max_annual_residual_yuan"]),
+            abs(float(v.metrics["equity_cash_bridge_residual_yuan"])),
+        )
         for v in vals
     )
     lines += [
+        "**资本金口径边界声明**：上表资本金 IRR（约 53%–67%）高度依赖 70% 贷款比例、4.50% 利率、8 年期限与 1–2 年宽限期等特定杠杆假设（宽限期仅延后还本而不减少总本金，反推抬高股东早期现金流 IRR）及留抵参数，非无杠杆项目回报率，不构成收益承诺。",
         "",
         (
             f"- **手算锚点**：基准含税总投资 105.00 万元，设备增值税率 13%、含税价口径 → 不含税固定资产原值 = `105 / 1.13 = {_num2(m1['capex_ex_vat_yuan'] / 1e4)}` 万元，"
@@ -969,7 +1229,15 @@ def build_risk_quantiles_markdown(unc) -> str:
             ]
         )
     lines = _md_table(
-        ["风险指标", "有效样本数", "P10(悲观10分位)", "P50(中位数)", "P90(乐观90分位)", "均值", "标准差(ddof=1)"],
+        [
+            "风险指标",
+            "有效样本数",
+            "P10(悲观10分位)",
+            "P50(中位数)",
+            "P90(乐观90分位)",
+            "均值",
+            "标准差(ddof=1)",
+        ],
         rows_md,
     )
     s = unc.summary
@@ -981,7 +1249,8 @@ def build_risk_quantiles_markdown(unc) -> str:
         (
             f"- **真实物理重跑，非近似缩放**：对 4 个风险因子做拉丁超立方分层抽样（`N={unc.n_samples}`，种子 `{unc.seed}`）：价差系数 `[0.70, 1.25]`、循环预算系数 `[0.70, 1.10]`、"
             f"造价系数 `[0.90, 1.12]`、折现率偏移 `[-2, +3]` 个百分点。每个样本都完整重跑逐年 LP 充放电优化与 SOH 寿命衰减（加压力情景去重后共重跑 `{s['n_unique_physical_lp_runs']}` 个唯一物理情景）。"
-            f"**分位数阅读方向约定**：表内分位数统一按数值大小的 P10/P50/P90 计算，因此收益类指标（IRR、NPV）看 P10 下界为悲观情形；"            f"而回收期越长越不利（90% 不利上界应看 P90 = `{float(q.loc['静态回收期(年)', 'P90(乐观90分位)']):.2f}` 年），最小 DSCR 越低风险越大（10% 不利下界看 P10 = `{float(q.loc['最小DSCR', 'P10(悲观10分位)']):.2f}` 倍）。"
+            f"**分位数阅读方向约定**：表内分位数统一按数值大小的 P10/P50/P90 计算，因此收益类指标（IRR、NPV）看 P10 下界为悲观情形；"
+            f"而回收期越长越不利（90% 不利上界应看 P90 = `{float(q.loc['静态回收期(年)', 'P90(乐观90分位)']):.2f}` 年），最小 DSCR 越低风险越大（10% 不利下界看 P10 = `{float(q.loc['最小DSCR', 'P10(悲观10分位)']):.2f}` 倍）。"
         ),
         (
             f"- **样本内概率与基准位置**：在该抽样箱体内，样本税前 NPV<0 概率 = **`{float(s['prob_npv_negative']) * 100:.2f}%`**、IRR 低于折现率（8%）概率 = **`{float(s['prob_irr_below_hurdle']) * 100:.2f}%`**、"
@@ -1012,11 +1281,22 @@ def build_risk_stress_markdown(unc) -> str:
                 _num2(float(r["税前IRR"]) * 100) + "%",
                 _num2(r["税前NPV(万元)"]),
                 (_num2(float(e_irr) * 100) + "%") if e_irr is not None and pd.notna(e_irr) else "—",
-                _num2(r["最小DSCR"]) if r["最小DSCR"] is not None and pd.notna(r["最小DSCR"]) else "—",
+                _num2(r["最小DSCR"])
+                if r["最小DSCR"] is not None and pd.notna(r["最小DSCR"])
+                else "—",
             ]
         )
     lines = _md_table(
-        ["压力情景", "价差系数", "造价系数", "折现率", "税前IRR", "税前NPV(万元)", "资本金IRR", "最小DSCR"],
+        [
+            "压力情景",
+            "价差系数",
+            "造价系数",
+            "折现率",
+            "税前IRR",
+            "税前NPV(万元)",
+            "资本金IRR",
+            "最小DSCR",
+        ],
         rows_md,
     )
     worst = unc.stress_df.loc[unc.stress_df["税前NPV(万元)"].idxmin()]
@@ -1060,7 +1340,15 @@ def build_monthly_holiday_compare_markdown(cal: dict) -> str:
             ]
         )
     lines = _md_table(
-        ["测算情景（江苏 js_2024_574）", "全年深谷小时(h)", "新增深谷(h)", "节假日覆盖天数", "首年毛收益(万元)", "IRR", "NPV(万元)"],
+        [
+            "测算情景（江苏 js_2024_574）",
+            "全年深谷小时(h)",
+            "新增深谷(h)",
+            "节假日覆盖天数",
+            "首年毛收益(万元)",
+            "IRR",
+            "NPV(万元)",
+        ],
         rows_md,
     )
     ma, mb, mc = [x.result.metrics for x in packs]
@@ -1104,8 +1392,16 @@ def build_holiday_audit_markdown(cal: dict) -> str:
     audit_dates = []
     if len(mc_zj.override_audit_df):
         # 春节批次日期全部列出：覆盖的（audit 里 label 含春节）+ 跳过的（skipped 里 假期组 == 春节）
-        cov_d = sorted(mc_zj.override_audit_df.loc[mc_zj.override_audit_df["覆盖批次"].str.contains("春节"), "覆盖日期"].tolist())
-        skp_d = sorted(mc_zj.skipped_holiday_dates_df.loc[mc_zj.skipped_holiday_dates_df["假期组"] == "春节", "日期"].tolist())
+        cov_d = sorted(
+            mc_zj.override_audit_df.loc[
+                mc_zj.override_audit_df["覆盖批次"].str.contains("春节"), "覆盖日期"
+            ].tolist()
+        )
+        skp_d = sorted(
+            mc_zj.skipped_holiday_dates_df.loc[
+                mc_zj.skipped_holiday_dates_df["假期组"] == "春节", "日期"
+            ].tolist()
+        )
         audit_dates = sorted(set(cov_d) | set(skp_d))
 
     week_cn = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
@@ -1136,7 +1432,15 @@ def build_holiday_audit_markdown(cal: dict) -> str:
             ]
         )
     lines = _md_table(
-        ["假期序次", "日期(2025)", "星期", "深谷覆盖窗口", "09:00电价 前→后(元/kWh)", "12:00电价 前→后(元/kWh)", "处理结论"],
+        [
+            "假期序次",
+            "日期(2025)",
+            "星期",
+            "深谷覆盖窗口",
+            "09:00电价 前→后(元/kWh)",
+            "12:00电价 前→后(元/kWh)",
+            "处理结论",
+        ],
         rows_md,
     )
     b1 = float(b_zj[0])
@@ -1146,7 +1450,11 @@ def build_holiday_audit_markdown(cal: dict) -> str:
     s_base_zj = mc_zj.base_price_series
     skip_dates_zj = mc_zj.skipped_holiday_dates_df["日期"].tolist()
     skip_mask = s_fin.index.strftime("%Y-%m-%d").isin(skip_dates_zj)
-    _skip_max_diff = float((s_fin.loc[skip_mask, "price"] - s_base_zj.loc[skip_mask, "price"]).abs().max()) if skip_dates_zj and int(skip_mask.sum()) else 0.0
+    _skip_max_diff = (
+        float((s_fin.loc[skip_mask, "price"] - s_base_zj.loc[skip_mask, "price"]).abs().max())
+        if skip_dates_zj and int(skip_mask.sum())
+        else 0.0
+    )
     _p31_9 = float(s_fin.loc[pd.Timestamp("2025-01-31 09:00"), "price"])
     _p31_12 = float(s_fin.loc[pd.Timestamp("2025-01-31 12:00"), "price"])
     _p01_9 = float(s_fin.loc[pd.Timestamp("2025-02-01 09:00"), "price"])
@@ -1171,14 +1479,13 @@ def build_holiday_audit_markdown(cal: dict) -> str:
         (
             f"- **非覆盖日原规则零扰动与跨月差异精确归因**：把全部跳过日期的覆盖后电价序列与未覆盖基准展开序列（`base_price_series`）逐时槽比对，"
             f"最大绝对差 = **`{_skip_max_diff:.6f}` 元/kWh**（分毫未改）。第 4 天 `2025-01-31` 的 09:00 为 `{_p31_9:.3f}`、12:00 为 `{_p31_12:.3f}` 元/kWh"
-            f"（精确等于 `round({b1:.2f}×1.0+0.08,6)={round(b1*1.0+0.08,6):.3f}` 平段与 `round({b1:.2f}×0.4+0.08,6)={round(b1*0.4+0.08,6):.3f}` 谷段）；"
+            f"（精确等于 `round({b1:.2f}×1.0+0.08,6)={round(b1 * 1.0 + 0.08, 6):.3f}` 平段与 `round({b1:.2f}×0.4+0.08,6)={round(b1 * 0.4 + 0.08, 6):.3f}` 谷段）；"
             f"第 5 天 `2025-02-01` 跨月到 2 月（演示基数 `B_2 = {b2:.2f}`），09:00 为 `{_p01_9:.3f}`、12:00 为 `{_p01_12:.3f}` 元/kWh，与未覆盖的 2 月同月常规日完全一致。"
-            f"两天相差约 `{(b2-b1):.2f}` / `{(0.4*(b2-b1)):.3f}` 元/kWh 是 **1 月与 2 月演示浮动基数 `B_m` 不同**所致（浙江 112 号政策库比例本身不区分工作日/周末），"
+            f"两天相差约 `{(b2 - b1):.2f}` / `{(0.4 * (b2 - b1)):.3f}` 元/kWh 是 **1 月与 2 月演示浮动基数 `B_m` 不同**所致（浙江 112 号政策库比例本身不区分工作日/周末），"
             "证明覆盖层只精准改写指定日期与窗口，其他日期和其他时段 100% 保留原规则。"
         ),
     ]
     return "\n".join(lines)
-
 
 
 # ---------------------------------------------------------------------------
@@ -1201,7 +1508,9 @@ def get_v050_chart_inputs() -> dict[str, object]:
         "spot": run_v050_module("spot", cfg, default_v050_options("spot")),
         "stacking": run_v050_module("stacking", cfg, default_v050_options("stacking")),
         "sculpt_base": run_v050_module("sculpting", cfg, default_v050_options("sculpting")),
-        "sculpt_stress": run_v050_module("sculpting", cfg, default_v050_options("sculpting", spread_multiplier=0.55)),
+        "sculpt_stress": run_v050_module(
+            "sculpting", cfg, default_v050_options("sculpting", spread_multiplier=0.55)
+        ),
         "sculpt_grace1": run_v050_module("sculpting", cfg, grace1_opts),
         "augmentation": run_v050_module("augmentation", cfg, default_v050_options("augmentation")),
         "copula": run_v050_module("copula", cfg, default_v050_options("copula")),
@@ -1231,13 +1540,24 @@ def build_spot_mpc_markdown(res) -> str:
         for _, r in df.iterrows()
     ]
     lines = _md_table(
-        ["执行策略", "日前电量收入(元)", "实时偏差结算(元)", "中长期CfD(元)", "考核前净结算(元)", "偏差考核罚款(元)", "最终净结算收益(元)", "超带宽偏差电量(kWh)"],
+        [
+            "执行策略",
+            "日前电量收入(元)",
+            "实时偏差结算(元)",
+            "中长期CfD(元)",
+            "考核前净结算(元)",
+            "偏差考核罚款(元)",
+            "最终净结算收益(元)",
+            "超带宽偏差电量(kWh)",
+        ],
         rows_md,
     )
     mpc_row = df.loc[df["策略键"] == "mpc"].iloc[0]
     mpc_rt_inc = float(mpc_row["实时偏差结算收入(元)"])
     hp = res.params
-    cap_txt = f"{float(s['mpc_capture_ratio']) * 100:.2f}%" if s["mpc_capture_ratio"] is not None else "—"
+    cap_txt = (
+        f"{float(s['mpc_capture_ratio']) * 100:.2f}%" if s["mpc_capture_ratio"] is not None else "—"
+    )
     lines += [
         "",
         (
@@ -1269,7 +1589,14 @@ def build_spot_mpc_markdown(res) -> str:
 def build_revenue_stacking_markdown(res) -> str:
     bd = res.revenue_breakdown_df
     s = res.summary
-    comp_cols = ["套利放电收入(元)", "DR响应电量收入(元)", "DR备用容量收入(元)", "充电成本(元)", "响应不足考核(元)", "总净收益(元)"]
+    comp_cols = [
+        "套利放电收入(元)",
+        "DR响应电量收入(元)",
+        "DR备用容量收入(元)",
+        "充电成本(元)",
+        "响应不足考核(元)",
+        "总净收益(元)",
+    ]
     rows_md = [[str(r["方案"]), *[_v5m(r[c]) for c in comp_cols]] for _, r in bd.iterrows()]
     lines = _md_table(["方案"] + [c.replace("(元)", "") + "(元)" for c in comp_cols], rows_md)
     r0, r1 = bd.iloc[0], bd.iloc[1]
@@ -1331,8 +1658,26 @@ def _sculpt_max_cap_rows_md(res) -> list[list[str]]:
     ]
 
 
-_SCULPT_COMMON_HEADERS = ["还款方式", "贷款本金(元)", "最小DSCR", "还本期最小DSCR", "DSCR<1.30年数", "利息总额(元)", "最后付息还本年", "资本金IRR", "资本金NPV(元)"]
-_SCULPT_CAP_HEADERS = ["还款方式", "最大可贷本金 L_max(元)", "占CAPEX比例", "约束瓶颈", "L_max处最小DSCR", "L_max处利息总额(元)", "较等额本息多贷(元)"]
+_SCULPT_COMMON_HEADERS = [
+    "还款方式",
+    "贷款本金(元)",
+    "最小DSCR",
+    "还本期最小DSCR",
+    "DSCR<1.30年数",
+    "利息总额(元)",
+    "最后付息还本年",
+    "资本金IRR",
+    "资本金NPV(元)",
+]
+_SCULPT_CAP_HEADERS = [
+    "还款方式",
+    "最大可贷本金 L_max(元)",
+    "占CAPEX比例",
+    "约束瓶颈",
+    "L_max处最小DSCR",
+    "L_max处利息总额(元)",
+    "较等额本息多贷(元)",
+]
 
 
 def build_dscr_sculpt_base_markdown(res_base) -> str:
@@ -1379,17 +1724,27 @@ def build_dscr_sculpt_stress_markdown(res_stress, res_stress_grace1) -> str:
     l_ep_s = float(cap_s.loc["等额本息", "最大可贷本金(元)"])
     l_pp_s = float(cap_s.loc["等额本金", "最大可贷本金(元)"])
     l_sc_s = float(cap_s.loc["DSCR 塑形", "最大可贷本金(元)"])
-    l_sc_g1 = float(res_stress_grace1.max_capacity_df.set_index("还款方式").loc["DSCR 塑形", "最大可贷本金(元)"])
+    l_sc_g1 = float(
+        res_stress_grace1.max_capacity_df.set_index("还款方式").loc["DSCR 塑形", "最大可贷本金(元)"]
+    )
     grace_diff = l_sc_g1 - l_sc_s
     grace_pct = grace_diff / l_sc_s * 100.0
 
-    _cmp_s_idx = res_stress.comparison_df.set_index('还款方式')
-    _int_diff_s = float(_cmp_s_idx.loc['DSCR 塑形', '利息总额(元)']) - float(_cmp_s_idx.loc['等额本息', '利息总额(元)'])
-    _int_rel_phrase = f'少付 {_v5m(-_int_diff_s)} 元' if _int_diff_s < -1e-6 else (f'多付 {_v5m(_int_diff_s)} 元' if _int_diff_s > 1e-6 else '持平')
+    _cmp_s_idx = res_stress.comparison_df.set_index("还款方式")
+    _int_diff_s = float(_cmp_s_idx.loc["DSCR 塑形", "利息总额(元)"]) - float(
+        _cmp_s_idx.loc["等额本息", "利息总额(元)"]
+    )
+    _int_rel_phrase = (
+        f"少付 {_v5m(-_int_diff_s)} 元"
+        if _int_diff_s < -1e-6
+        else (f"多付 {_v5m(_int_diff_s)} 元" if _int_diff_s > 1e-6 else "持平")
+    )
     rows_dscr_note = []
     for method in ("等额本息", "等额本金", "DSCR 塑形"):
         r_m = res_stress.comparison_df.set_index("还款方式").loc[method]
-        rows_dscr_note.append(f"{method} 最小 DSCR `{float(r_m['最小DSCR']):.4f}`（低于 1.30 年数 `{int(r_m['DSCR<1.30年数'])}` 年）")
+        rows_dscr_note.append(
+            f"{method} 最小 DSCR `{float(r_m['最小DSCR']):.4f}`（低于 1.30 年数 `{int(r_m['DSCR<1.30年数'])}` 年）"
+        )
     lines += [
         "",
         (
@@ -1422,22 +1777,46 @@ def build_augmentation_markdown(res) -> str:
     rows_md = []
     for _, r in df.iterrows():
         is_base = str(r["方案类型"]) == "不增容基线"
-        rows_md.append([
-            str(r["方案类型"]),
-            "—" if is_base else f"{float(r['增容比例boost']) * 100:.0f}%",
-            _v5m(r["增容投资(元)"]),
-            _v5m(r["税前NPV(元)"]),
-            "—" if is_base else f"{float(r['相对基线NPV增益(元)']):+,.2f}",
-            _pct2(r["税前IRR"]) + "%",
-            "—" if is_base or r["IRR变化(百分点)"] is None or pd.isna(r["IRR变化(百分点)"]) else f"{float(r['IRR变化(百分点)']):+.2f}",
-            "—" if r["增容盈亏平衡单价c_aug*(元/Wh)"] is None or pd.isna(r["增容盈亏平衡单价c_aug*(元/Wh)"]) else f"{float(r['增容盈亏平衡单价c_aug*(元/Wh)']):.4f}",
-        ])
+        rows_md.append(
+            [
+                str(r["方案类型"]),
+                "—" if is_base else f"{float(r['增容比例boost']) * 100:.0f}%",
+                _v5m(r["增容投资(元)"]),
+                _v5m(r["税前NPV(元)"]),
+                "—" if is_base else f"{float(r['相对基线NPV增益(元)']):+,.2f}",
+                _pct2(r["税前IRR"]) + "%",
+                "—"
+                if is_base or r["IRR变化(百分点)"] is None or pd.isna(r["IRR变化(百分点)"])
+                else f"{float(r['IRR变化(百分点)']):+.2f}",
+                "—"
+                if r["增容盈亏平衡单价c_aug*(元/Wh)"] is None
+                or pd.isna(r["增容盈亏平衡单价c_aug*(元/Wh)"])
+                else f"{float(r['增容盈亏平衡单价c_aug*(元/Wh)']):.4f}",
+            ]
+        )
     lines = _md_table(
-        ["方案类型", "增容比例", "增容投资(元)", "全周期税前NPV(元)", "较基线NPV增益(元)", "全周期税前IRR", "IRR较基线变化(百分点)", "盈亏平衡增容报价 c_aug*(元/Wh)"],
+        [
+            "方案类型",
+            "增容比例",
+            "增容投资(元)",
+            "全周期税前NPV(元)",
+            "较基线NPV增益(元)",
+            "全周期税前IRR",
+            "IRR较基线变化(百分点)",
+            "盈亏平衡增容报价 c_aug*(元/Wh)",
+        ],
         rows_md,
     )
-    c20_4 = float(df.loc[(df["增容起始年k"] == 4) & (df["增容比例boost"] == 0.2), "增容盈亏平衡单价c_aug*(元/Wh)"].iloc[0])
-    c40_4 = float(df.loc[(df["增容起始年k"] == 4) & (df["增容比例boost"] == 0.4), "增容盈亏平衡单价c_aug*(元/Wh)"].iloc[0])
+    c20_4 = float(
+        df.loc[
+            (df["增容起始年k"] == 4) & (df["增容比例boost"] == 0.2), "增容盈亏平衡单价c_aug*(元/Wh)"
+        ].iloc[0]
+    )
+    c40_4 = float(
+        df.loc[
+            (df["增容起始年k"] == 4) & (df["增容比例boost"] == 0.4), "增容盈亏平衡单价c_aug*(元/Wh)"
+        ].iloc[0]
+    )
     pos_cnt = int(s["profitable_strategy_count"])
     tot_cnt = int(s["candidate_strategy_count"])
     lines += [
@@ -1471,20 +1850,33 @@ def build_copula_risk_markdown(res) -> str:
     s = res.summary
     rows_md = []
     for _, r in cd.iterrows():
-        rows_md.append([
-            str(r["方案标签"]),
-            str(int(r["样本数N"])),
-            _num2(r["NPV均值(元)"]),
-            _num2(r["P5分位NPV左尾门槛(元)"]),
-            _num2(r["下行VaR_95相对均值(元)"]),
-            _num2(r["CVaR_95平均最差NPV(元)"]),
-            _num2(r["下行CVaR_95相对均值(元)"]),
-            str(int(r["CVaR尾部样本数k"])),
-            f"{float(r['NPV小于0概率']) * 100:.2f}%",
-            f"{float(r['IRR低于折现率概率(含无解)']) * 100:.2f}%",
-        ])
+        rows_md.append(
+            [
+                str(r["方案标签"]),
+                str(int(r["样本数N"])),
+                _num2(r["NPV均值(元)"]),
+                _num2(r["P5分位NPV左尾门槛(元)"]),
+                _num2(r["下行VaR_95相对均值(元)"]),
+                _num2(r["CVaR_95平均最差NPV(元)"]),
+                _num2(r["下行CVaR_95相对均值(元)"]),
+                str(int(r["CVaR尾部样本数k"])),
+                f"{float(r['NPV小于0概率']) * 100:.2f}%",
+                f"{float(r['IRR低于折现率概率(含无解)']) * 100:.2f}%",
+            ]
+        )
     lines = _md_table(
-        ["风险情景方案", "N", "NPV均值(元)", "P5左尾门槛(元)", "下行VaR95(相对均值)", "CVaR95最差均值(元)", "下行CVaR95(相对均值)", "k", "NPV<0概率", "IRR<折现率概率"],
+        [
+            "风险情景方案",
+            "N",
+            "NPV均值(元)",
+            "P5左尾门槛(元)",
+            "下行VaR95(相对均值)",
+            "CVaR95最差均值(元)",
+            "下行CVaR95(相对均值)",
+            "k",
+            "NPV<0概率",
+            "IRR<折现率概率",
+        ],
         rows_md,
     )
 
@@ -1495,9 +1887,23 @@ def build_copula_risk_markdown(res) -> str:
     td = res.tail_drivers_df
     td2 = td[td["方案键"] == second_key]
     c_all, c_tail, c_diff = td.columns[3], td.columns[4], td.columns[5]
-    td_rows = [[str(r["因子"]), f"{float(r[c_all]):.4f}", f"{float(r[c_tail]):.4f}", f"{float(r[c_diff]):+.4f}"] for _, r in td2.iterrows()]
-    lines += ["", f"**表 B：第二方案最差 {k_tail} 个尾部样本的因子偏离归因（尾部均值 − 全体样本均值）**", ""]
-    lines += _md_table(["风险因子", "全体样本均值", f"最差{k_tail}样本均值", "尾部偏离幅度"], td_rows)
+    td_rows = [
+        [
+            str(r["因子"]),
+            f"{float(r[c_all]):.4f}",
+            f"{float(r[c_tail]):.4f}",
+            f"{float(r[c_diff]):+.4f}",
+        ]
+        for _, r in td2.iterrows()
+    ]
+    lines += [
+        "",
+        f"**表 B：第二方案最差 {k_tail} 个尾部样本的因子偏离归因（尾部均值 − 全体样本均值）**",
+        "",
+    ]
+    lines += _md_table(
+        ["风险因子", "全体样本均值", f"最差{k_tail}样本均值", "尾部偏离幅度"], td_rows
+    )
 
     idx_map = cd.set_index("方案键")
     corr = res.correlation_df
@@ -1555,7 +1961,9 @@ def get_v060_table_inputs() -> dict[str, object]:
     cfg, _ = _v4_base_cfg_result()
     ens = run_v060_module("ensemble", cfg, default_v060_options("ensemble"))
     tc = run_v060_module("tcopula", cfg, default_v060_options("tcopula"))
-    cp_det = CVarBiddingParams(n_scenarios=10, tail_alpha=0.2, n_oos=10, mip_rel_gap=1e-4, time_limit_s=None)
+    cp_det = CVarBiddingParams(
+        n_scenarios=10, tail_alpha=0.2, n_oos=10, mip_rel_gap=1e-4, time_limit_s=None
+    )
     cb_det = run_cvar_bidding_analysis(cfg, cvar_params=cp_det, w_grid=(0.0, 0.5, 1.0))
     return {"ensemble": ens, "tcopula": tc, "cvar_bid_det": cb_det, "config": cfg}
 
@@ -1601,7 +2009,9 @@ def build_ensemble_reconciliation_markdown(res) -> str:
         ]
         for _, r in df.iterrows()
     ]
-    lines = _md_table(["财务指标", "指标键", "最大绝对误差（对账样本）", "None/NaN 不一致数", "对账结论"], rows)
+    lines = _md_table(
+        ["财务指标", "指标键", "最大绝对误差（对账样本）", "None/NaN 不一致数", "对账结论"], rows
+    )
     s = res.summary
     lines += [
         "",
@@ -1631,17 +2041,56 @@ def build_ensemble_risk_markdown(res) -> str:
     s = res.summary
     n = int(s["n_samples"])
     rows = [
-        ["NPV 均值 / 标准差", f"{_v5m(s['npv_mean'])} 元 / {_v5m(s['npv_std'])} 元", "全样本算术均值与样本标准差（ddof=1）"],
-        ["NPV 分位数（P5 / P50 / P95）", f"{_v5m(s['npv_p5'])} / {_v5m(s['npv_p50'])} / {_v5m(s['npv_p95'])} 元", "P5 为左尾 5% 分位门槛（越低越差）"],
-        ["CVaR95 尾部平均 NPV（最差 k 个均值）", f"{_v5m(s['npv_cvar95_tail_mean'])} 元", f"尾部样本数 k = ceil(0.05×{n:,}) = **{int(s['cvar_tail_count_k']):,}**"],
-        ["CVaR95 尾部平均损失（NPV 为正则记负损失）", f"{_v5m(s['npv_cvar95_loss_mean'])} 元", "损失定义 L = -NPV，正值代表尾部期望亏损"],
-        ["P(NPV < 0)", f"{float(s['prob_npv_negative']) * 100:.2f}%", f"约 {round(float(s['prob_npv_negative']) * n):,} 个情景净现值为负"],
-        ["IRR 均值 / P5 分位", f"{float(s['irr_mean']) * 100:.2f}% / {float(s['irr_p5']) * 100:.2f}%", "仅对存在有限实数 IRR 的情景统计"],
-        ["P(IRR < 基准折现率 8%)", f"{float(s['prob_irr_below_hurdle']) * 100:.2f}%", "IRR 无定义情景按低于门槛计入（保守口径）"],
+        [
+            "NPV 均值 / 标准差",
+            f"{_v5m(s['npv_mean'])} 元 / {_v5m(s['npv_std'])} 元",
+            "全样本算术均值与样本标准差（ddof=1）",
+        ],
+        [
+            "NPV 分位数（P5 / P50 / P95）",
+            f"{_v5m(s['npv_p5'])} / {_v5m(s['npv_p50'])} / {_v5m(s['npv_p95'])} 元",
+            "P5 为左尾 5% 分位门槛（越低越差）",
+        ],
+        [
+            "CVaR95 尾部平均 NPV（最差 k 个均值）",
+            f"{_v5m(s['npv_cvar95_tail_mean'])} 元",
+            f"尾部样本数 k = ceil(0.05×{n:,}) = **{int(s['cvar_tail_count_k']):,}**",
+        ],
+        [
+            "CVaR95 尾部平均损失（NPV 为正则记负损失）",
+            f"{_v5m(s['npv_cvar95_loss_mean'])} 元",
+            "损失定义 L = -NPV，正值代表尾部期望亏损",
+        ],
+        [
+            "P(NPV < 0)",
+            f"{float(s['prob_npv_negative']) * 100:.2f}%",
+            f"约 {round(float(s['prob_npv_negative']) * n):,} 个情景净现值为负",
+        ],
+        [
+            "IRR 均值 / P5 分位",
+            f"{float(s['irr_mean']) * 100:.2f}% / {float(s['irr_p5']) * 100:.2f}%",
+            "仅对存在有限实数 IRR 的情景统计",
+        ],
+        [
+            "P(IRR < 基准折现率 8%)",
+            f"{float(s['prob_irr_below_hurdle']) * 100:.2f}%",
+            "IRR 无定义情景按低于门槛计入（保守口径）",
+        ],
         ["盈利指数 PI 均值", f"{float(s['pi_mean']):.4f}", "现值收益与初始投资比值"],
-        ["静态回收期均值 / 全周期未回收比例", f"{float(s['static_payback_mean']):.2f} 年 / {float(s['static_payback_unrecovered_ratio']) * 100:.2f}%", "仅对测算期内已回收样本取均值；未回收样本单独以右侧比例报告（不外推截断）"],
+        [
+            "静态回收期均值 / 全周期未回收比例",
+            f"{float(s['static_payback_mean']):.2f} 年 / {float(s['static_payback_unrecovered_ratio']) * 100:.2f}%",
+            "仅对测算期内已回收样本取均值；未回收样本单独以右侧比例报告（不外推截断）",
+        ],
     ]
-    lines = _md_table(["统计指标（固定物理轨迹 + 8 因子 LHS）", f"实测结果（N={n:,}, seed={s['seed']}）", "口径说明"], rows)
+    lines = _md_table(
+        [
+            "统计指标（固定物理轨迹 + 8 因子 LHS）",
+            f"实测结果（N={n:,}, seed={s['seed']}）",
+            "口径说明",
+        ],
+        rows,
+    )
     lines += [
         "",
         (
@@ -1668,7 +2117,16 @@ def build_tcopula_schemes_markdown(res) -> str:
         for _, r in df.iterrows()
     ]
     lines = _md_table(
-        ["方案（共享边际、Kendall τ 控制一致）", "样本量 N", "NPV均值(元)", "NPV P5(元)", "NPV P1(元)", "CVaR95尾部均值(元)", "CVaR较独立变化(元)", "P(NPV<0)"],
+        [
+            "方案（共享边际、Kendall τ 控制一致）",
+            "样本量 N",
+            "NPV均值(元)",
+            "NPV P5(元)",
+            "NPV P1(元)",
+            "CVaR95尾部均值(元)",
+            "CVaR较独立变化(元)",
+            "P(NPV<0)",
+        ],
         rows,
     )
     idx = df.set_index("方案键")
@@ -1710,12 +2168,22 @@ def build_tcopula_tail_dep_markdown(res) -> str:
         for q in (0.20, 0.10, 0.05, 0.02, 0.01):
             if q in sub.index:
                 r_q = sub.loc[q]
-                row.append(f"{float(r_q['理论精确条件概率(有限q)']):.4f} / {float(r_q['经验条件概率P(j尾|i尾)']):.4f}")
+                row.append(
+                    f"{float(r_q['理论精确条件概率(有限q)']):.4f} / {float(r_q['经验条件概率P(j尾|i尾)']):.4f}"
+                )
             else:
                 row.append("—")
         rows_a.append(row)
     lines = _md_table(
-        ["方案（代表对：电价×CAPEX）", "极限 λ_∞", "q=0.20 理论/经验", "q=0.10 理论/经验", "q=0.05 理论/经验", "q=0.02 理论/经验", "q=0.01 理论/经验"],
+        [
+            "方案（代表对：电价×CAPEX）",
+            "极限 λ_∞",
+            "q=0.20 理论/经验",
+            "q=0.10 理论/经验",
+            "q=0.05 理论/经验",
+            "q=0.02 理论/经验",
+            "q=0.01 理论/经验",
+        ],
         rows_a,
     )
 
@@ -1740,17 +2208,40 @@ def build_tcopula_tail_dep_markdown(res) -> str:
             ]
         )
     lines += ["", "**表 B：28 个因子对的 Kendall τ 公平性控制与边际精确分层核验**", ""]
-    lines += _md_table(["方案", "理论 τ 均值(28对)", "经验 τ 均值(28对)", "28对平均绝对偏差", "28对最大绝对偏差", "边际分层最大偏差"], k_rows)
+    lines += _md_table(
+        [
+            "方案",
+            "理论 τ 均值(28对)",
+            "经验 τ 均值(28对)",
+            "28对平均绝对偏差",
+            "28对最大绝对偏差",
+            "边际分层最大偏差",
+        ],
+        k_rows,
+    )
     rp_valid = rp.loc[rp["理论精确条件概率(有限q)"].notna()].copy()
     rp_valid["se_binom"] = np.sqrt(
-        rp_valid["理论精确条件概率(有限q)"] * (1.0 - rp_valid["理论精确条件概率(有限q)"]) / (50000.0 * rp_valid["尾部概率阈值q"])
+        rp_valid["理论精确条件概率(有限q)"]
+        * (1.0 - rp_valid["理论精确条件概率(有限q)"])
+        / (50000.0 * rp_valid["尾部概率阈值q"])
     )
-    rp_valid["z_score"] = (rp_valid["经验条件概率P(j尾|i尾)"] - rp_valid["理论精确条件概率(有限q)"]).abs() / rp_valid["se_binom"]
+    rp_valid["z_score"] = (
+        rp_valid["经验条件概率P(j尾|i尾)"] - rp_valid["理论精确条件概率(有限q)"]
+    ).abs() / rp_valid["se_binom"]
     main_q = rp_valid.loc[rp_valid["尾部概率阈值q"] >= 0.05]
-    max_gap_main = float((main_q["经验条件概率P(j尾|i尾)"] - main_q["理论精确条件概率(有限q)"]).abs().max())
-    max_gap_all = float((rp_valid["经验条件概率P(j尾|i尾)"] - rp_valid["理论精确条件概率(有限q)"]).abs().max())
+    max_gap_main = float(
+        (main_q["经验条件概率P(j尾|i尾)"] - main_q["理论精确条件概率(有限q)"]).abs().max()
+    )
+    max_gap_all = float(
+        (rp_valid["经验条件概率P(j尾|i尾)"] - rp_valid["理论精确条件概率(有限q)"]).abs().max()
+    )
     max_z_all = float(rp_valid["z_score"].max())
-    ga_emp_q001 = float(rp_valid.loc[(rp_valid["方案键"] == "gaussian") & (rp_valid["尾部概率阈值q"] == 0.01), "经验条件概率P(j尾|i尾)"].iloc[0])
+    ga_emp_q001 = float(
+        rp_valid.loc[
+            (rp_valid["方案键"] == "gaussian") & (rp_valid["尾部概率阈值q"] == 0.01),
+            "经验条件概率P(j尾|i尾)",
+        ].iloc[0]
+    )
     lines += [
         "",
         (
@@ -1786,7 +2277,15 @@ def build_cvar_resolution_markdown(res) -> str:
             ]
         )
     lines = _md_table(
-        ["总样本量 N", "CVaR 尾部样本数 k", "总样本扩容倍数", "尾部样本 k 扩容倍数", "CVaR 重复均值(元)", "实测标准误 SE(元)", "90% 区间宽度(元)"],
+        [
+            "总样本量 N",
+            "CVaR 尾部样本数 k",
+            "总样本扩容倍数",
+            "尾部样本 k 扩容倍数",
+            "CVaR 重复均值(元)",
+            "实测标准误 SE(元)",
+            "90% 区间宽度(元)",
+        ],
         rows,
     )
     r_first, r_last = rs.iloc[0], rs.iloc[-1]
@@ -1838,7 +2337,17 @@ def build_cvar_bid_frontier_markdown(res) -> str:
             ]
         )
     lines = _md_table(
-        ["方案", "w", "样本内期望(元)", "样本内尾部均值(元)", "样本外期望(元)", "样本外尾部均值(元)", "样本外最坏(元)", "样本外罚款均值(元)", "求解状态"],
+        [
+            "方案",
+            "w",
+            "样本内期望(元)",
+            "样本内尾部均值(元)",
+            "样本外期望(元)",
+            "样本外尾部均值(元)",
+            "样本外最坏(元)",
+            "样本外罚款均值(元)",
+            "求解状态",
+        ],
         rows,
     )
     idx = df.set_index("方案键")
@@ -1846,9 +2355,13 @@ def build_cvar_bid_frontier_markdown(res) -> str:
     w1 = idx.loc["cvar_w_1.00"]
     da = idx.loc["da_static"]
     s = res.summary
-    gain_tail_w1_vs_w0 = float(w1["样本外尾部平均净收益(元)"]) - float(w0["样本外尾部平均净收益(元)"])
+    gain_tail_w1_vs_w0 = float(w1["样本外尾部平均净收益(元)"]) - float(
+        w0["样本外尾部平均净收益(元)"]
+    )
     gain_mean_w1_vs_w0 = float(w1["样本外期望净收益(元)"]) - float(w0["样本外期望净收益(元)"])
-    gain_tail_w1_vs_da = float(w1["样本外尾部平均净收益(元)"]) - float(da["样本外尾部平均净收益(元)"])
+    gain_tail_w1_vs_da = float(w1["样本外尾部平均净收益(元)"]) - float(
+        da["样本外尾部平均净收益(元)"]
+    )
     lines += [
         "",
         (
@@ -1909,7 +2422,9 @@ def compute_auto_tables() -> dict[str, str]:
     combo_results: dict[str, ProjectResult] = {}
     combo_labels: dict[str, str] = {}
     for spec in COMBO_SCENARIOS:
-        combo_results[spec.filename] = simulate_project(build_combo_config(spec.key), keep_hourly=False)
+        combo_results[spec.filename] = simulate_project(
+            build_combo_config(spec.key), keep_hourly=False
+        )
         combo_labels[spec.filename] = spec.label
     combo_md = build_combo_scenarios_markdown(combo_results, combo_labels)
 
@@ -1970,9 +2485,7 @@ def compute_auto_tables() -> dict[str, str]:
     # 7. 新增：手算 2（含防逆流机会损失）
     hc_cfg = build_load_hand_check_config(load_enabled=True)
     hc_res = simulate_project(hc_cfg, keep_hourly=True)
-    hc_free = simulate_project(
-        build_load_hand_check_config(load_enabled=False), keep_hourly=False
-    )
+    hc_free = simulate_project(build_load_hand_check_config(load_enabled=False), keep_hourly=False)
     hc_md = build_load_hand_check_markdown(
         hc_res, float(hc_free.metrics["first_year_gross_arbitrage_yuan"])
     )
@@ -2017,7 +2530,11 @@ def compute_auto_tables() -> dict[str, str]:
     res_day_b = simulate_project(cfg_day_b, keep_hourly=True)
     tradeoff_rows: list[dict] = []
     for label, res_t, cap_t in (
-        ("方案 A：按需量自由权衡 LP（基准，购电上限 950 kW）", res_day_hr, float(cfg_day_a.load.max_grid_import_kw)),
+        (
+            "方案 A：按需量自由权衡 LP（基准，购电上限 950 kW）",
+            res_day_hr,
+            float(cfg_day_a.load.max_grid_import_kw),
+        ),
         ("方案 B：硬限制关口净负荷不超过原负荷峰值（反事实对照）", res_day_b, peak_load_orig),
     ):
         h1_t = res_t.hourly(1)
@@ -2062,8 +2579,12 @@ def compute_auto_tables() -> dict[str, str]:
         "AUTO_DEMAND_TRADEOFF_PROOF": tradeoff_md,
         # v0.4.0 新增 8 张进阶自动表（与 README 图 22–26 同源，全部真实运行计算）
         "AUTO_2D_SIZING": build_2d_sizing_markdown(pack["two_d"]),
-        "AUTO_EMC_CONTRACT_COMPARE": build_emc_contract_compare_markdown(pack["emc_compare"], pack["emc"]),
-        "AUTO_EMC_INVESTOR_FINANCING": build_emc_investor_financing_markdown(_v4_day_result(), default_emc_contract_suite(demand_price=42.0)),
+        "AUTO_EMC_CONTRACT_COMPARE": build_emc_contract_compare_markdown(
+            pack["emc_compare"], pack["emc"]
+        ),
+        "AUTO_EMC_INVESTOR_FINANCING": build_emc_investor_financing_markdown(
+            _v4_day_result(), default_emc_contract_suite(demand_price=42.0)
+        ),
         "AUTO_VAT_GRACE": build_vat_grace_markdown(pack["vat_reports"]),
         "AUTO_RISK_QUANTILES": build_risk_quantiles_markdown(pack["unc"]),
         "AUTO_RISK_STRESS": build_risk_stress_markdown(pack["unc"]),
@@ -2072,14 +2593,22 @@ def compute_auto_tables() -> dict[str, str]:
         "AUTO_SPOT_MPC": build_spot_mpc_markdown(v5_pack["spot"]),
         "AUTO_REVENUE_STACKING": build_revenue_stacking_markdown(v5_pack["stacking"]),
         "AUTO_DSCR_SCULPT_BASE": build_dscr_sculpt_base_markdown(v5_pack["sculpt_base"]),
-        "AUTO_DSCR_SCULPT_STRESS": build_dscr_sculpt_stress_markdown(v5_pack["sculpt_stress"], v5_pack["sculpt_grace1"]),
+        "AUTO_DSCR_SCULPT_STRESS": build_dscr_sculpt_stress_markdown(
+            v5_pack["sculpt_stress"], v5_pack["sculpt_grace1"]
+        ),
         "AUTO_AUGMENTATION": build_augmentation_markdown(v5_pack["augmentation"]),
         "AUTO_COPULA_RISK": build_copula_risk_markdown(v5_pack["copula"]),
         # v0.6.0 新增 6 张硬核自动表（零墙钟指标、固定种子逐字可复算）
-        "AUTO_ENSEMBLE_RECONCILIATION": build_ensemble_reconciliation_markdown(get_v060_table_inputs()["ensemble"]),
+        "AUTO_ENSEMBLE_RECONCILIATION": build_ensemble_reconciliation_markdown(
+            get_v060_table_inputs()["ensemble"]
+        ),
         "AUTO_ENSEMBLE_RISK": build_ensemble_risk_markdown(get_v060_table_inputs()["ensemble"]),
         "AUTO_TCOPULA_SCHEMES": build_tcopula_schemes_markdown(get_v060_table_inputs()["tcopula"]),
-        "AUTO_TCOPULA_TAIL_DEP": build_tcopula_tail_dep_markdown(get_v060_table_inputs()["tcopula"]),
+        "AUTO_TCOPULA_TAIL_DEP": build_tcopula_tail_dep_markdown(
+            get_v060_table_inputs()["tcopula"]
+        ),
         "AUTO_CVAR_RESOLUTION": build_cvar_resolution_markdown(get_v060_table_inputs()["tcopula"]),
-        "AUTO_CVAR_BID_FRONTIER": build_cvar_bid_frontier_markdown(get_v060_table_inputs()["cvar_bid_det"]),
+        "AUTO_CVAR_BID_FRONTIER": build_cvar_bid_frontier_markdown(
+            get_v060_table_inputs()["cvar_bid_det"]
+        ),
     }

@@ -5,7 +5,7 @@
 ## 自适应重调度策略包络引擎实测（真·万倍级形态重排、MILP 保守下界与双层保本认证）
 
 > 本节为 v0.1.0 同版本后向兼容深度强化成果（版本号保持 `0.6.0`，未改 `SimulationConfig` 字段，未新增 `requirements.txt` 依赖，原有 36 个 `AUTO_*` 自动表区块逐字未动）。
-> **数据来源与计时口径先讲清**：本节表格与图 46、图 47 统一引用离线冻结基准文件 [`docs/adaptive_envelope_benchmark.json`](docs/adaptive_envelope_benchmark.json)（由 `python scripts/export_adaptive_envelope_charts.py` 在 Python 3.12.11、4 逻辑 CPU 环境下独占 CPU 实跑生成）。价格形态扰动全部为**合成演示参数**（非电力交易中心实录价格、非统计预测分布）；基准算例预设为 `two_charge_two_discharge`（1,000 kWh / 500 kW，演示电价，`load.enabled=False`）。模型指标以实际运行为准。
+> **数据来源与计时口径先讲清**：本节表格与图 46、图 47 统一引用离线冻结基准文件 [`docs/adaptive_envelope_benchmark.json`](./adaptive_envelope_benchmark.json)（由 `python scripts/export_adaptive_envelope_charts.py` 在 Python 3.12.11、4 逻辑 CPU 环境下独占 CPU 实跑生成）。价格形态扰动全部为**合成演示参数**（非电力交易中心实录价格、非统计预测分布）；基准算例预设为 `two_charge_two_discharge`（1,000 kWh / 500 kW，演示电价，`load.enabled=False`）。模型指标以实际运行为准。
 
 ### 1. 核心结果 1 分钟速览
 
@@ -59,7 +59,7 @@ $$V_{\text{env}}(p) = \max_{1 \le j \le K} p^\top w_j = \max\!\big(p\, W^\top\bi
 
 ### 3. 真实图表与结果解读（引擎图 46、47）
 
-![图46 自适应策略包络引擎四联图：合成价格形态扰动、MILP真值与包络下界散点、百万情景墙钟对数轴对比、支柱数K精度-速度权衡](docs/assets/46_adaptive_envelope_engine.png)
+![图46 自适应策略包络引擎四联图：合成价格形态扰动、MILP真值与包络下界散点、百万情景墙钟对数轴对比、支柱数K精度-速度权衡](./assets/46_adaptive_envelope_engine.png)
 
 **图 46 怎么看（核心信息速读）**：
 - **左上①**：黑虚线是基准分时电价（两充两放形态），蓝实线是扰动后的合成电价——午间光伏深谷被进一步压低、早/晚峰位置发生平移、个别时段出现尖峰，价格“形状”已经明显不同于基准日。
@@ -67,7 +67,7 @@ $$V_{\text{env}}(p) = \max_{1 \le j \le K} p^\top w_j = \max\!\big(p\, W^\top\bi
 - **左下③（对数刻度）**：完成 **1,000,000** 个情景重排，包络纯矩阵乘墙钟仅 **`0.93` 秒**（精确 `0.9304 s`），同粒度预建矩阵 LP 串行外推需 **`4.72` 小时**（`4.7215 h`），实测加速比 **`18,270×`**（精确 `18,269.66×`）。
 - **右下④（双轴）**：蓝实线（左轴）为平均缺口随支柱数 $K$ 增加单调不增，橙虚线（右轴）为实测加速比——$K$ 越大精度越高但矩阵乘成本也线性上升，$K=12\dots48$ 全部实测加速比 **`> 11,600×`**。
 
-![图47 自适应重排与固定轨迹15年NPV风险对比、双层保本认证通过率与差异化支柱策略曲线](docs/assets/47_reopt_flexibility_value.png)
+![图47 自适应重排与固定轨迹15年NPV风险对比、双层保本认证通过率与差异化支柱策略曲线](./assets/47_reopt_flexibility_value.png)
 
 **图 47 怎么看（能源业务价值）**：
 - **左上① 直方图 + 中性竖线**：固定轨迹（橙色）在面对价格形态冲击时大幅左偏（大量情景跌入负收益区，NPV 均值仅 `28.6` 万）；自适应重排（绿色）整体右移并收紧到中性基准线 `111.91` 万右侧（均值 `125.9` 万）。
@@ -144,7 +144,7 @@ $$V_{\text{env}}(p) = \max_{1 \le j \le K} p^\top w_j = \max\!\big(p\, W^\top\bi
 
 Streamlit 保持 **11 个顶层标签页**与原有第 11 页 **3 个子面板单选不变**，在 `⚡ v0.1 极速推演与CVaR` 页底部新增默认收起的扩展专区「🧠 自适应 LP 重调度策略包络引擎」。参数（支柱数 K、年度情景数、季节/月度代表日分组）可调，点击按钮后才执行计算（不偷跑重任务），结果存入会话缓存并支持 CSV / 多 Sheet Excel 下载，同时自动并入「导出」页的 `v6包络*` 扩展表（表名严格以 `v6` 开头且长度 ≤ 31）。
 
-![图48 Streamlit第11页自适应策略包络引擎专区真实浏览器实跑截图](docs/assets/48_streamlit_adaptive_envelope.png)
+![图48 Streamlit第11页自适应策略包络引擎专区真实浏览器实跑截图](./assets/48_streamlit_adaptive_envelope.png)
 
 > **图 48 与图 46/47 的数值对账说明（真机实跑铁证）**：图 48 是 Playwright 驱动真实运行的 `streamlit run app.py` 页面、点击专区运行按钮后实跑截取的原图（默认 `K=28`、`N=100,000`、`season`、预设两充两放）。可以看到：常规中位缺口 `1.22%`、重排 NPV 均值 `125.86` 万元、灵活性增益 `+97.23` 万元、下界违例 `0` 次、MAPE `42.28% / 59.84%`、P(NPV<0) `24.90% → 0.00%` 与离线冻结基准**完全一致**；而实时吞吐加速比截图本次为 **`15,665×`**（包络墙钟 `0.9409` 秒、LP 串行外推 `4.094` 小时），与离线独占 CPU 冻结基准的 **`18,269.66×`**（`0.9304` 秒、`4.7215` 小时）略有差异——**差异 100% 来自吞吐墙钟计时受机器瞬时负载影响**，模型与随机种子确定性保证所有非计时指标逐位相同。右下第④面板在网页模式下展示样本外缺口 **Violin + 箱体 + 离群点分布**，直观呈现“中位极低、右偏长尾”的缺口形态。
 
@@ -240,7 +240,7 @@ PYTHONPATH=src python examples/demo_adaptive_envelope.py --full
 
 ## 片段重组束搜索精调引擎实测（突破包络覆盖高原：亚毫秒逼近 MILP 真值、双侧夹逼与纯包络严格保底）
 
-> **定位与数据来源声明**：本模块（`src/bess_arbitrage/beam_recompose.py`）是包络引擎之上的**第二级精度精调引擎**，**后向兼容扩展，版本号保持 `0.6.0`**。价格形态扰动全部为**合成演示参数（非电力交易中心实录电价）**，基准电价为内置两充两放演示分时电价（`load.enabled=False` 纯套利口径）。全项目收益金标准统一为**严格互斥 0-1 MILP 全局最优（`solve_milp_exact`，`mip_rel_gap=1e-9`）**。本节全部数字直接取自冻结基准 [`docs/fragment_beam_benchmark.json`](docs/fragment_beam_benchmark.json)（`PYTHONPATH=src python examples/demo_fragment_beam_recompose.py --full --update-docs --render-png` 实测生成），与图 49、图 50 严格同源；模型指标以实际运行为准。
+> **定位与数据来源声明**：本模块（`src/bess_arbitrage/beam_recompose.py`）是包络引擎之上的**第二级精度精调引擎**，**后向兼容扩展，版本号保持 `0.6.0`**。价格形态扰动全部为**合成演示参数（非电力交易中心实录电价）**，基准电价为内置两充两放演示分时电价（`load.enabled=False` 纯套利口径）。全项目收益金标准统一为**严格互斥 0-1 MILP 全局最优（`solve_milp_exact`，`mip_rel_gap=1e-9`）**。本节全部数字直接取自冻结基准 [`docs/fragment_beam_benchmark.json`](./fragment_beam_benchmark.json)（`PYTHONPATH=src python examples/demo_fragment_beam_recompose.py --full --update-docs --render-png` 实测生成），与图 49、图 50 严格同源；模型指标以实际运行为准。
 >
 > **跨进程复现性与墙钟口径如实披露**：同一配置、同一种子（`seed=2026`）两次独立进程完整重跑实测——`reconciliation_table`（400 条独立样本全部 MILP/包络/束搜索收益与缺口）与 `npv_compare_table`（10,000 条年度情景全部 NPV/IRR/CVaR/EFC 指标）**逐字节完全相同（0 行差异）**；唯一存在小幅波动的是物理墙钟耗时列（如束搜索单代表日平均耗时两次实测分别为 `0.6072 ms` 与 `0.6663 ms`），因此 README 所列墙钟耗时与加速比与当前磁盘上的冻结 JSON 及图 49/50 严格一致，在不同 CPU 负载下重跑后请以当次实测输出为准。
 
@@ -330,7 +330,7 @@ PYTHONPATH=src python examples/demo_adaptive_envelope.py --full
 
 > 图 49② 对数墙钟轴上，纯包络点积在极左端（`0.0063 ms` 量级，适合百万情景海量粗筛），严格互斥 MILP 在右端（`13.27 ms` 量级），片段束搜索各档位于中间亚毫秒带（约 `0.3–0.9 ms`）。**工程上的最佳范式是“两级火箭”**：先用纯包络在毫秒级完成百万级情景粗筛与极端风险分层，再对需要精确估值的代表性情景用束搜索以约 1/20 的 MILP 耗时逼近真值。
 
-![图 49 片段重组束搜索精度-延迟前沿实测](docs/assets/49_fragment_beam_frontier.png)
+![图 49 片段重组束搜索精度-延迟前沿实测](./assets/49_fragment_beam_frontier.png)
 
 ### 6. 15 年 NPV 同情景配对财务价值（全投资税前口径，N=10,000）
 
@@ -352,13 +352,13 @@ PYTHONPATH=src python examples/demo_adaptive_envelope.py --full
 - **相对纯包络的配对胜出比例**：`summary` 实测 `npv_beam_win_vs_env_prob_pct = 100.0%`（在 10,000 条同路径配对情景中，束搜索 NPV 均高于纯包络；配对增益中位数 `+35,883.97` 元，图 50③ 直方图全部位于 0 右侧，未出现包络反超束搜索的情景）。
 - **寿命占用不增反微降**：日均 EFC 从包络的 `1.6463` 微降至束搜索的 `1.6445`（变化 `-0.0018` 次/日），比固定轨迹的 `1.6000` 仅高 `+0.0445` 次/日，同时 IRR 均值由固定轨迹的 `13.34%` 提升至 `32.14%`（包络为 `31.22%`）。
 
-![图 50 片段重组束搜索 15 年 NPV 配对财务价值](docs/assets/50_fragment_beam_npv_value.png)
+![图 50 片段重组束搜索 15 年 NPV 配对财务价值](./assets/50_fragment_beam_npv_value.png)
 
 ### 7. 真实网页运行截图（图 51：Streamlit 第 11 页束搜索专区实跑）
 
 在 Streamlit 界面第 11 页「⚡ 多情景、肥尾与投标」底部扩展专区中，新增独立的「🚀 片段重组束搜索精调引擎」折叠面板（与上方自适应包络专区完全独立、互不篡改 session_state），支持调节分块数 `B`（4–12）、SOC 桶数（32–256）、每组测试样本数（10/20/50）与年度 NPV 情景规模（1 万 / 5 万 / 10 万）。点击按钮真实调用核心 `run_fragment_beam_analysis`（不触碰 LP 求解器在线循环），展示 KPI、图 49、图 50，并支持单独下载 CSV 或独立 4-Sheet Excel。
 
-![图 51 Streamlit 片段束搜索专区真实浏览器截图](docs/assets/51_streamlit_fragment_beam.png)
+![图 51 Streamlit 片段束搜索专区真实浏览器截图](./assets/51_streamlit_fragment_beam.png)
 
 > 图 51 为 Playwright 驱动真实浏览器运行 `python scripts/capture_streamlit_screenshots.py --only 51` 实测生成（网页默认快档：每组 10 个独立测试样本、年度 NPV 10,000 情景；与上方冻结基准档每组 50 样本、NPV 10,000 情景的测试样本规模不同，各自口径内部自洽，模型指标以实际运行为准）：网页默认快档实跑 KPI 卡片显示：常规中位缺口（束搜索）`0.146%`（包络原值 `1.60%`）、压力均值缺口（束搜索）`1.55%`（包络原值 `4.36%`）、相对严格互斥 MILP 加速 `24.8×`（单代表日 `0.588 ms`）、年度 NPV 均值（束搜索）`131.39 万元`（较纯包络 `+5.46` 万元）；绿色核验框显示：下界违例 `0` 次、低于纯包络 `0` 次，物理约束最大残差 `2.84e-13`，本抽样集上束搜索常规均值缺口 `1.34%` 低于全候选池整柱照搬（约 370 柱）的 `1.51%`（页面运行期间墙钟会受本机负载影响，重跑后数字以界面当次实际输出为准）。
 
@@ -497,9 +497,9 @@ print(out["summary"]["std_beam_mean_gap_pct"])   # 常规独立测试集平均�
 | PWL-ADP 蒸馏快速策略（在线零求解器） | 826.32 | 808.07 | 0.14 | 1.5005 | +0.41 |
 | 完美预见上界（固定日前申报 MILP，不可在线实现） | 837.90 | 815.78 | 19.91 | 1.4886 | +11.99 |
 
-![图52：因果非预见双结算策略审计四联图](docs/assets/52_causal_market_strategy_audit.png)
+![图52：因果非预见双结算策略审计四联图](./assets/52_causal_market_strategy_audit.png)
 
-![图53：信息价值链式增益桥与PWL在线零求解推理加速](docs/assets/53_causal_market_value_bridge.png)
+![图53：信息价值链式增益桥与PWL在线零求解推理加速](./assets/53_causal_market_value_bridge.png)
 
 **信息价值链式闭合桥（单位：元/日）**：刚性日前执行被动基线 825.91 → 日前价外推MPC净收益 785.56 → AR(1)因果MPC净收益 827.98 → 预留+AR(1)MPC净收益 829.49 → 完美预见日内物理上界 837.90。链式桥逐步对账闭合残差 **`0.00e+00` 元**。
 
@@ -610,7 +610,7 @@ PYTHONPATH=src python -m bess_arbitrage spot --days 1 --causal-audit --causal-pa
 - **一键参数实时重算与导出**：支持调整路径数（2~8）、每路径天数（4~14）、随机种子、波动率分层（固定采用与冻结基准一致的 1000 kWh / 500 kW 物理参数保证可比），点击按钮现场调用 `run_causal_market_analysis` 重算，并支持下载**实时策略对比 CSV** 与**完整审计摘要 JSON**；
 - **双重实测验证**：① AppTest 自动化测试 `test_streamlit_causal_panel_live_button_apptest` 实际点击 `causal_ui_run_btn` 跑通实时重算并核验 7 行策略结果；② 真实 Chromium 浏览器截图脚本 `scripts/capture_causal_screenshot.py` 在真实网页上点击实时重算按钮、等到页面出现“实时因果重算完成”且无异常框后截取下图（下图中实时结果已跑出：实时预留+AR(1) 日均 `827.73` 元/日，较该超小档被动 `+3.43` 元/日）。
 
-![图54：Streamlit 第10页因果非预见双结算审计专区真实浏览器截图（含统计显著性表与块 Bootstrap 解读）](docs/assets/54_streamlit_causal_market.png)
+![图54：Streamlit 第10页因果非预见双结算审计专区真实浏览器截图（含统计显著性表与块 Bootstrap 解读）](./assets/54_streamlit_causal_market.png)
 
 #### 7.4 一键复现本节新增实验与截图
 
@@ -629,7 +629,7 @@ PYTHONPATH=src python scripts/capture_causal_screenshot.py
 <!-- BEGIN:MASSIVE_MC_SECTION -->
 ### 8. 大规模因果蒙特卡洛与极限压力测试（v0.1 深度强化：万级路径、因子消融与吞吐压测）
 
-> **数学推导索引**：本节 Student-t 区间与标度律、2×2 双差分交互恒等式、含充电附加费的双结算被动波动免疫定理（定理 16.3）及跨路径向量化等价性证明，已完整写入 [`docs/methodology.md`](docs/methodology.md) 第 16 章。
+> **数学推导索引**：本节 Student-t 区间与标度律、2×2 双差分交互恒等式、含充电附加费的双结算被动波动免疫定理（定理 16.3）及跨路径向量化等价性证明，已完整写入 [`docs/methodology.md`](./methodology.md) 第 16 章。
 
 > **数据与真实性铁律声明**
 > - **数据性质**：本节全部价格序列由 `generate_causal_price_process` 生成（日前日内形态 + AR(1) 实时残差 + 稀疏尖峰/深跌），属于**演示数据（合成演示价格过程）**，不是任何省份电力交易中心的历史实录或官方出清价。**模型指标以实际运行为准**。
@@ -677,7 +677,7 @@ PYTHONPATH=src python scripts/capture_causal_screenshot.py
 
 - **大样本下的真实锚定**：全量 20,000 条路径下，非预留被动基线日均收益为 **`831.7086`** 元/日（95% CI `[831.5966, 831.8206]`），标准误从 n=8 前缀的 `3.498` 元/日压缩到 **`0.0571` 元/日**（95% CI 半宽仅 **`±0.112`** 元）。对于最受关注的 PWL 策略，全量同种子配对结果为：配对差均值 **`+0.0473`** 元/日（95% CI `[+0.0261, +0.0685]`，p=`1.22e-05`）在万级样本下方向保持且统计显著，但幅度占基线仅约 `0.006%`。
 
-![图55：大规模因果蒙特卡洛样本收敛、标准误标度律与尾部 CVaR 分辨力四联图](docs/assets/55_massive_mc_sample_convergence.png)
+![图55：大规模因果蒙特卡洛样本收敛、标准误标度律与尾部 CVaR 分辨力四联图](./assets/55_massive_mc_sample_convergence.png)
 
 #### 8.2 2×2 因果因子消融：揭示“预留功率 × 滚动 MPC”的交互协同（n=8 噪声 vs N=128 真跑）
 
@@ -717,7 +717,7 @@ $$I_{AB} = \bigl(\bar m_{A1B1} - \bar m_{A0B1}\bigr) - \bigl(\bar m_{A1B0} - \ba
 2. **交互项的真实检验结果**：在 `N=128` 子集上，交互协同项 $I_{AB}$ 点估计为 **`+4.7239`** 元/日，95% CI 为 `[+4.4029, +5.0450]`，双侧 p = **`4.75e-58`**（n=8 前缀时 p = `0.0001`）——95% 置信区间完全位于 0 以上，“预留与滚动 MPC 互补协同”在大子集上获得统计支持。 从机理上理解：预留让渡的功率头寸留给滚动 MPC 灵活调度后，使其在实时价格有利偏离时不再受原满额申报计划刚性的束缚。这种“先拆解正交因子、再用同路径配对差检验交互”的框架，正是只看策略排行榜无法替代的结构化分析方法。
 3. **小样本与策略差距再审视**：在 `N=128` 子集上，PWL 与被动的配对差均值亦呈同样的大样本收敛特征（具体数值见表 8-4 与 Streamlit 面板配对表，n=8 前缀配对的子集切片的抽样波动更大）。所有策略间的微弱差异都放在日内柔性走廊仅约 `21.69` 元/日的物理背景下理解，绝不夸大百分比收益。子集串行原版 `run_causal_rollout` 的 PWL 与同一批 128 条路径跨路径向量化核逐日净收益最大绝对误差仅 **`3.41e-13`** 元（纯浮点求和顺序差异），证明全量向量化结果与原版串行内核严格等价。
 
-![图56：2×2 因果因子消融、主效应交互森林图与波动率压力阶梯四联图](docs/assets/56_massive_mc_factorial_stress.png)
+![图56：2×2 因果因子消融、主效应交互森林图与波动率压力阶梯四联图](./assets/56_massive_mc_factorial_stress.png)
 
 #### 8.3 波动率压力阶梯：揭示双结算下“被动波动免疫”与“主动策略尾部暴露”定律
 
@@ -755,7 +755,7 @@ $$I_{AB} = \bigl(\bar m_{A1B1} - \bar m_{A0B1}\bigr) - \bigl(\bar m_{A1B0} - \ba
 
 > **外推声明（绝不混淆）**：我们没有串行空耗数小时去跑完 20,000 条在线 LP-MPC，因此**不声称串行 LP 的全量总时间是直接实测值**。表中“全量等效加速比”的分子严格由 `LP_AR1 在 N_sub 条上的实测纯决策总耗时 ÷ N_sub × N_full` 计算，分母则是全量 20,000 条真实跑完的墙钟；按此保守方式折算，PWL 零 LP 引擎的同任务吞吐实现 **8,051 倍**量级跃升，使过去需要约 **3.9 小时**的蒙特卡洛压力评估缩短到 **秒级（约 1.72 秒）**完成。运行环境为 Linux 2 逻辑核（数值库单线程约束），Python `3.12.11`。
 
-![图57：零 LP 向量化引擎吞吐压测双口径加速比与收益耗时 Pareto 走廊四联图](docs/assets/57_massive_mc_throughput_pareto.png)
+![图57：零 LP 向量化引擎吞吐压测双口径加速比与收益耗时 Pareto 走廊四联图](./assets/57_massive_mc_throughput_pareto.png)
 
 #### 8.5 Streamlit 大规模蒙特卡洛专区、一键复现与已知局限
 
@@ -763,7 +763,7 @@ $$I_{AB} = \bigl(\bar m_{A1B1} - \bar m_{A0B1}\bigr) - \bigl(\bar m_{A1B0} - \ba
 - 默认读取 `docs/massive_mc_benchmark.json` 秒级展示全量 20,000 策略表、配对检验表、`N=128` LP 子集表、2×2 因子表、压力阶梯表及与图 55/56/57 **同一绘图函数**生成的可交互 Plotly 图（支持悬停查数），并提供一键下载完整 JSON；
 - 内置实时向量化演示重算（滑块调节路径数 `100~2000`、天数 `3~14`、波动率倍率 `0.5x~8.0x`），使用独立演示种子区间起点 `990,000`（与主测试及压力测试种子均不重叠），点击按钮现场生成价格、求解日前 LP 并运行向量化双策略，展示物理/结算对账残差并支持下载实时结果 CSV 与 JSON。
 
-![图58：Streamlit 大规模因果蒙特卡洛专区真实浏览器运行截图](docs/assets/58_streamlit_massive_mc.png)
+![图58：Streamlit 大规模因果蒙特卡洛专区真实浏览器运行截图](./assets/58_streamlit_massive_mc.png)
 
 **一键复现命令（仓库根目录执行）**：
 
@@ -801,7 +801,7 @@ PYTHONPATH=src pytest tests/test_massive_mc.py -q
 
 ### 1. 深层机理审计：为什么教科书式的 CVaR-MPC 在现货双结算下会“越控风险越亏”？
 
-我们对项目已有的 `stochastic_cvar_mpc` 做了逐行代码审计与受控实验，发现了两个相互独立、但叠加致错的深层原因（完整数学证明与反例见 [`docs/methodology.md`](docs/methodology.md) 第 17 章）：
+我们对项目已有的 `stochastic_cvar_mpc` 做了逐行代码审计与受控实验，发现了两个相互独立、但叠加致错的深层原因（完整数学证明与反例见 [`docs/methodology.md`](./methodology.md) 第 17 章）：
 
 - **根源一：风险对象口径错配（旧毛电量口径 `gross_rt` 对冲了“幻影风险”）**。现货双结算下，现金净收益为 $R(s) = R_{\mathrm{DA}} + \sum_t (q^{\mathrm{real}}_t(s) - q^{\mathrm{DA}}_t) P^{\mathrm{RT}}_t(s) - \text{Penalty}(s)$。将 $q^{\mathrm{real}} = q^{\mathrm{DA}} + \Delta q$ 代入可知，日内调度真正改变的是**偏差结算项** $C_{\mathrm{dev}}$；而原版 LP 目标最小化的却是未加 `Σ q_DA·P_RT(s)` 的外生差项、相当于毛电量口径 `gross_rt` 的成本 $C_{\mathrm{gross}} = C_{\mathrm{dev}} + Z$，其中 $Z = \sum_t q^{\mathrm{DA}}_t P^{\mathrm{RT}}_t(s)$ 是**随场景波动的外生随机变量**（并非确定性常数！）。对纯期望 $\mathbb{E}[\cdot]$，$\mathbb{E}[Z]$ 与决策无关所以均值目标最优解不变；但对非线性的 $\mathrm{CVaR}$，$\mathrm{CVaR}(C_{\mathrm{dev}} + Z) \ne \mathrm{CVaR}(C_{\mathrm{dev}})$！优化器会逼迫日内计划去对冲“已锁死日前头寸的实时市值外生波动 $Z$”，反而主动制造本不必要的偏差电量 $\Delta q$ 并触发考核罚款。
   - **可手算的闭式反例（`α=0.5`，两个场景 `s=0,1` 等概率，由 `empirical_cvar` 现场验算）**：设候选计划 A 的偏差成本 $C_{\mathrm{dev}}^A = [100, 110]$，计划 B 的偏差成本 $C_{\mathrm{dev}}^B = [180, 40]$，外生随机项 $Z = (150, -150)$。在正确口径下 $\mathrm{CVaR}(C_{\mathrm{dev}}^A) = 110.0 < \mathrm{CVaR}(C_{\mathrm{dev}}^B) = 180.0$，**应选 A**；按毛电量漏项口径 $C_{\mathrm{gross}} = C_{\mathrm{dev}} - Z$ 得到 $C_{\mathrm{gross}}^A = (-50, 260)$、$C_{\mathrm{gross}}^B = (30, 190)$，旧口径算得 $\mathrm{CVaR}$ 分别为 **260.0 > 190.0**，**最优策略排序被彻底反转、反而选差计划 B**！
@@ -856,9 +856,9 @@ PYTHONPATH=src pytest tests/test_massive_mc.py -q
 | 8 | `parb_snap` | 893.12 | 337.67 | 494.32 | 131.73 | -1298.45 | 71.75 | 0.0000 |
 <!-- END:ROBUST_STRESS_TABLE -->
 
-![图 59：高波动临床对照——9 策略在 1x/4x/8x 波动阶梯下的日均收益与尾部最差 5% 收益](docs/assets/59_parbsnap_stress_ladder.png)
+![图 59：高波动临床对照——9 策略在 1x/4x/8x 波动阶梯下的日均收益与尾部最差 5% 收益](./assets/59_parbsnap_stress_ladder.png)
 
-![图 60：机理消融与 PARB 预算前沿解剖](docs/assets/60_parbsnap_ablation_frontier.png)
+![图 60：机理消融与 PARB 预算前沿解剖](./assets/60_parbsnap_ablation_frontier.png)
 
 **怎么读表 9-1（三条经得起复算的行业洞察）**：
 - **“被动波动免疫”精确成立**：被动日前基线（`passive_da`）在 1x、4x、8x 三档下日均净收益均为 **`831.45` 元**、日标准差均为 **`30.31` 元**（1x 与 8x 打印到两位小数完全相同，因为 $q^{\mathrm{real}} = q^{\mathrm{DA}} \Rightarrow \Delta q = 0$，实时价格风暴无法穿透无偏差头寸）。
@@ -985,7 +985,7 @@ $$C_{\mathrm{in}} = \frac{\Delta E}{\eta_c} = \frac{800}{0.938} = 852.8785\ \tex
 - **冬季两循环叠加**（早循环低谷 $0.35$ 充→早峰 $1.00$ 放，加午晚循环深谷 $0.25$ 充→尖峰 $1.20$ 放）：早循环净收益 $750.40 - 298.51 = 451.8925$ 元，晚循环 $687.2604$ 元，合计 $\mathbf{1139.1529}$ 元/日；
 - **现金流恒等式逐季核验**（$\sum_t p_t d_t - \sum_t p_t c_t$，按 JSON 导出保留 4 位小数的 24h 充放电向量逐时相乘求和）：冬 `1650.8800 - 511.7271 = 1139.1529` 元、春 `900.4800 - 213.2196 = 687.2604` 元、夏 `900.4800 - 298.5075 = 601.9725` 元、秋 `900.4800 - 213.2196 = 687.2604` 元，与未舍入 LP 日净解的最大绝对差仅 `2.11e-05` 元（纯由导出向量保留 4 位小数舍入所致）；按未舍入 LP 日净收益做全年天数加权：`90×1139.1529 + 122×687.2604 + 62×601.9725 + 91×687.2604 = 286232.52` 元，与年净收益真值 **`286232.52` 元**完全一致（未舍入总残差 `< 1e-10` 元）。
 
-![图 61：2026年10月山东五段分时电价四季时段、充放曲线与折旧成本阶梯退出](docs/assets/61_shandong_2026_10_tou_study.png)
+![图 61：2026年10月山东五段分时电价四季时段、充放曲线与折旧成本阶梯退出](./assets/61_shandong_2026_10_tou_study.png)
 
 #### 9.2 折旧成本盈亏平衡解析门槛与 13 档 LP 阶梯验证
 
@@ -1035,7 +1035,7 @@ $$c_{\mathrm{deg}} < p_{\mathrm{dis}} - \frac{p_{\mathrm{ch}}}{\eta_c \eta_d}$$
 2. **实时 PARB 配对实验台**：滑块调节实时波动倍数、CVaR 风险厌恶权重 λ、PARB 预算松弛 δ、仿真天数、场景数与罚款单价，一键同种子配对仿真并画累计收益曲线；一键执行“非预见因果扰动审计”，实时验证篡改未来价格后 cutoff 前动作差严格为 `0.0`；
 3. **山东五段电价精算台**：切换电价口径、调节平段电价、单位放电折旧成本 `c_deg` 与容量/功率，实时输出四季净收益、EFC、充放电块数、解析折旧门槛与四项年度小时上限合规表，支持 CSV / JSON 导出。
 
-![图 62：Streamlit 高波动风控 PARB-SNAP 与山东五段电价专区真实浏览器运行截图](docs/assets/62_streamlit_robust_policy_panel.png)
+![图 62：Streamlit 高波动风控 PARB-SNAP 与山东五段电价专区真实浏览器运行截图](./assets/62_streamlit_robust_policy_panel.png)
 
 ```bash
 # 快速体验示例（无需 PYTHONPATH，quick 模式约数十秒）
@@ -1082,7 +1082,7 @@ $$q^* \in C = \mathrm{unique}\!\Big(\mathrm{clip}\!\big(\{q_{\mathrm{lo}},\ q_{\
 
 **非整数尾部样本的精确处理**：当尾部质量 $T = (1-\alpha)S$ 非整数（如 $S=32, \alpha=0.95$ 时 $T=1.6$）时，设成本升序排列 $c_{(1)} \le \dots \le c_{(S)}$、$k = \lfloor T \rfloor$、余数 $\phi = T-k$，严格按 $\mathrm{CVaR}_\alpha = \frac{1}{T}\big(\sum_{j=S-k+1}^{S} c_{(j)} + \phi\,c_{(S-k)}\big)$ 计算（与 R-U 变分最优解等价，不向下取整粗化尾部）。完整形式化证明、代数漏项踩坑复盘与 LP 公式见 `docs/methodology.md` 第 18 章。
 
-![图 63：6 折点凸分段线性定理几何示意与闭式/LP 解点重合实证](docs/assets/63_closed_form_kink_geometry.png)
+![图 63：6 折点凸分段线性定理几何示意与闭式/LP 解点重合实证](./assets/63_closed_form_kink_geometry.png)
 
 ### 3. 闭式引擎精度审计与跨数量级 LP 加速实测
 
@@ -1127,7 +1127,7 @@ $$q^* \in C = \mathrm{unique}\!\Big(\mathrm{clip}\!\big(\{q_{\mathrm{lo}},\ q_{\
 - **为什么两个口径倍数差这么大？** 独立场景版（`B` 个矩阵题各有不同的价格分布）必须对每道题的候选成本分别做 `S` 点排序（$O(B \cdot K \cdot S \log S)$），向量化消除 Python 循环后实测为千倍级（上表全部 `B` 题 LP 逐一实跑，**零外推**）。共享场景组合版（多储能单元面对同一现货市场分布）将批量计算压进 NumPy 底层 C 级二维广播，消除了逐题 Python 循环、稀疏矩阵装配与 `B` 次 LP 求解器调用开销，单问题摊薄时间降至亚微秒级，在 `B=1,024` 下全量 LP 实跑零外推即达 `22,077.5×`（`S=256`）与 `156,711.4×`（`S=1,024`）。
 - **诚信口径硬边界**：`B > 1,024` 的组合行因串行 LP 全量运行耗时极长，采用**实跑 256 题 LP 取均时按 B 线性外推等效**的口径，表格与图 64 中均以浅色柱和“抽样实测·等效外推”字样显式标明，绝不与全量零外推数字混为一谈。绝对墙钟随机器 CPU 主频浮动，复现时加速比为同机同批实测值。
 
-![图 64：6 折点闭式精确解相对 HiGHS 串行 LP 的跨数量级加速实测（区分全量零外推与抽样外推）](docs/assets/64_closed_form_speedup_benchmark.png)
+![图 64：6 折点闭式精确解相对 HiGHS 串行 LP 的跨数量级加速实测（区分全量零外推与抽样外推）](./assets/64_closed_form_speedup_benchmark.png)
 
 ### 4. 深层机理发现：现货双结算下的“跨日 SOC 可交割陷阱”
 
@@ -1242,9 +1242,9 @@ $$\mathrm{Alpha}_{\mathrm{NAV}}(t) = \big(R_{\mathrm{act}}^{\mathrm{cum}}(t) - R
 
 （单元格格式为 `b5% 最差5%日均值 / 日均净收益`，单位均为元/日。低波动 `1x` 档下所有主动策略与被动基线收敛至相近水平——`deliver_safe` 在 `1x` 日均 `831.30` 元，相对被动 `831.52` 元的拖累仅 `-0.23 元/日`，呈现理想的“**低波动零拖累、高波动锁左尾**”非对称特征。`12x` 列为超出基准波动范围的超极端外推压力测试：其中 `deliver_safe` 的最差 5% 日均值（b5%）为 **`218.50` 元/日**（同期 PARB-SNAP 为 `-656.62` 元/日），左尾均值优势依然坚挺；但单路径最差单日 `min` 在 `reopt_hours` 重优化间隔的价格跳空冲击下可穿透至 `-1700.40` 元（如实对应第 11 节的跳空穿透局限披露），该超极端档不作为常态预期收益参考。）
 
-![图 65：DELIVER-Guard 独立样本外盲测风险-收益象限与波动阶梯 b5% 韧性曲线](docs/assets/65_deliver_guard_oos_frontier.png)
+![图 65：DELIVER-Guard 独立样本外盲测风险-收益象限与波动阶梯 b5% 韧性曲线](./assets/65_deliver_guard_oos_frontier.png)
 
-![图 66：DELIVER-Guard 样本外左尾经验分位曲线放大与样本内外过拟合对账](docs/assets/66_deliver_guard_tail_and_is_oos.png)
+![图 66：DELIVER-Guard 样本外左尾经验分位曲线放大与样本内外过拟合对账](./assets/66_deliver_guard_tail_and_is_oos.png)
 
 ### 8. 过拟合审计：样本内开发集（N=16）vs 独立样本外盲测（N=48）对照
 
@@ -1284,7 +1284,7 @@ Streamlit 第 10 页「前沿市场与风控」-> 因果非预见双结算专区
 2. **🛡️ DELIVER-Guard 实时配对实验**：可调仿真天数、波动倍率、种子、策略多选及「自定义覆盖参数」（熔断阈值滑块与走廊盾开关，直接在线验证两层防御各自的边际贡献），实点「运行同种子配对闭环仿真」与「非预见因果扰动审计」按钮获得真实结果，支持导出 CSV。
 3. **📚 冻结盲测与闭式基准**：直接读取仓库内两份冻结 JSON 浏览各档盲测指标、相对 PARB-SNAP 配对 95% CI 表、样本内/外对照与闭式吞吐表，支持导出 CSV。
 
-![图 67：Streamlit 闭式 CVaR 对拍与 DELIVER-Guard 实时防御实验真实浏览器运行截图](docs/assets/67_streamlit_closed_form_deliver_guard.png)
+![图 67：Streamlit 闭式 CVaR 对拍与 DELIVER-Guard 实时防御实验真实浏览器运行截图](./assets/67_streamlit_closed_form_deliver_guard.png)
 
 全部结果均可一键复现（仓库根目录执行）：
 

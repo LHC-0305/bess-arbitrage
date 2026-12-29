@@ -2,7 +2,7 @@
   "slug": "bess-arbitrage",
   "project_version": "0.1.0",
   "verified_on": "2026-12-29",
-  "demo_data_notice": "内置分时浮动系数来自已复核官方政策文件；默认负荷曲线、造价、运维成本与折现率等为演示/合成假设（非现场实测账单），IRR 不构成收益承诺。",
+  "demo_data_notice": "山东、浙江、广东分时浮动系数来自已复核官方政策文件；江苏 js_2024_574 为 2025-05-31 前历史组合预设（自 2025-06-01 起被苏发改价格发〔2025〕426号新比例取代），已降为待核验且不进基准政策对账。首屏专题实验所引山东明白纸与捷克 OTE 数据分别来自新浪转载页与 GitHub 第三方镜像 CSV，标待核验（used_in_model=false），仅作专题对照、不进默认基准模型。默认负荷曲线、造价、运维成本与折现率等为演示/合成假设，IRR 不构成收益承诺。",
   "sources": [
     {
       "id": "ndrc_2021_1093",
@@ -17,7 +17,8 @@
       "download_method": "打开官方原页查阅全文或自行归档",
       "verification_status": "已复核",
       "used_in_model": false,
-      "evidence_note": "本次直接打开发改委原页核对文号与正文：最大系统峰谷差率超40%地区4:1、其他3:1，尖峰在峰段基础上上浮原则不低于20%。"
+      "evidence_note": "本次直接打开发改委原页核对文号与正文：最大系统峰谷差率超40%地区4:1、其他3:1，尖峰在峰段基础上上浮原则不低于20%。",
+      "is_point_in_time": false
     },
     {
       "id": "sd_2026_68",
@@ -48,7 +49,8 @@
           "尖峰": 1500,
           "深谷": 1500
         }
-      }
+      },
+      "is_point_in_time": false
     },
     {
       "id": "zj_2026_112",
@@ -73,7 +75,8 @@
           "谷": 0.4,
           "深谷": 0.2
         }
-      }
+      },
+      "is_point_in_time": false
     },
     {
       "id": "gd_2021_331",
@@ -97,22 +100,23 @@
           "平": 1.0,
           "谷": 0.38
         }
-      }
+      },
+      "is_point_in_time": false
     },
     {
       "id": "js_2024_574",
-      "name": "江苏省分时电价政策（js_2024_574，叠加552号基础比例）",
+      "name": "江苏省历史分时浮动比例（js_2024_574：574号+552号组合，非2025-06后现行比例）",
       "metric_or_scope": "夏冬尖峰在峰段上浮20%（折平段2.06352），重大节日深谷在谷段下浮20%（0.3348）",
       "value": "2.06352 / 1.7196 / 1.0 / 0.4185 / 0.3348",
       "unit": "倍（到户平段基数）",
       "source_org": "江苏省发展改革委",
-      "url": "http://fzggw.jiangsu.gov.cn/art/2024/6/9/art_84097_11276252.html",
-      "version_or_date": "2024-07-01 起执行（苏发改价格发〔2024〕574号）",
+      "url": "https://fzggw.jiangsu.gov.cn/art/2025/4/30/art_84097_11557100.html",
+      "version_or_date": "574号自2024-07-01执行；552号比例适用至2025-05-31；426号自2025-06-01起执行",
       "license": "政府公开政策文件",
-      "download_method": "网页查阅或仓内官方政策一键载入",
-      "verification_status": "已复核",
-      "used_in_model": true,
-      "evidence_note": "原页核对文号苏发改价格发〔2024〕574号、夏冬尖峰以峰段为基础上浮20%、重大节日11:00-15:00在谷段基础上下浮20%。基础比例1.7196/0.4185出自仓内注册表所引苏发改价格发〔2023〕552号（552号原文PDF本次未单独逐页核）。",
+      "download_method": "在线查阅 426 号官方原页（及历史 552 号官方 PDF）",
+      "verification_status": "待核验",
+      "used_in_model": false,
+      "evidence_note": "【历史出处已补，但非现行比例故降待核验并移出基准】历史基础比例峰上浮71.96%（1.7196）、谷下浮58.15%（0.4185）与节日深谷下浮20%（0.3348）出处为苏发改价格发〔2023〕552号官方PDF（盐城发改委政府门户直链：https://fgw.yancheng.gov.cn/module/download/downfile.jsp?classid=0&filename=bb8de3b922a0489398ec7fc7001fc50d.pdf&showname=undefined）。但按本仓核验过的江苏省发改委官方原页《省发展改革委关于优化工商业分时电价结构促进新能源消纳降低企业用电成本支持经济社会发展的通知》（苏发改价格发〔2025〕426号，2025-04-25成文、2025-04-30发布、自2025-06-01起执行，第五条明确与现行政策不符以本通知为准），两部制工业用户峰谷比例已调整为高峰上浮80%（1.80）、低谷下浮65%（0.35），尖峰以峰段为基础上浮20%（即1.8×1.2=2.16）、315kVA及以上工业深谷以谷段下浮20%（即0.35×0.8=0.28），且浮动基础改为用户购电价格。本仓 OFFICIAL_POLICIES['js_2024_574'] 保留的是 2024-07-01 至 2025-05-31 期间的 574+552 历史组合系数与时段（未改模型 ratios 以保持既有代码接口兼容），不能作为当前现行通用比例宣传，故 manifest 降为待核验、used_in_model=false。",
       "model_values": {
         "policy_key": "js_2024_574",
         "ratios": {
@@ -120,8 +124,23 @@
           "峰": 1.7196,
           "谷": 0.4185,
           "深谷": 0.3348
+        },
+        "replacement_policy": {
+          "document_number": "苏发改价格发〔2025〕426号",
+          "official_url": "https://fzggw.jiangsu.gov.cn/art/2025/4/30/art_84097_11557100.html",
+          "effective_since": "2025-06-01",
+          "historical_valid_until": "2025-05-31",
+          "current_two_part_ratios": {
+            "尖峰": 2.16,
+            "峰": 1.8,
+            "平": 1.0,
+            "谷": 0.35,
+            "深谷": 0.28
+          },
+          "historical_552_pdf_url": "https://fgw.yancheng.gov.cn/module/download/downfile.jsp?classid=0&filename=bb8de3b922a0489398ec7fc7001fc50d.pdf&showname=undefined"
         }
-      }
+      },
+      "is_point_in_time": false
     },
     {
       "id": "ndrc_2025_1656",
@@ -131,12 +150,13 @@
       "unit": "文号",
       "source_org": "国家发展改革委、国家能源局",
       "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202512/t20251226_1402666.html",
-      "version_or_date": "2025-12-26 发布（成文 2025-12-17）",
+      "version_or_date": "成文落款 2025-12-17；官网发布 2025-12-26；自 2026-03-01 起施行（有效期 5 年）",
       "license": "政府公开规范性文件",
-      "download_method": "打开官方通知页及附件 PDF 查阅",
+      "download_method": "在线查阅官方通知页或下载附件 PDF（https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202512/P020251226622166557290.pdf）",
       "verification_status": "已复核",
       "used_in_model": false,
-      "evidence_note": "原页核实标题为《电力中长期市场基本规则》、文号发改能源规〔2025〕1656号，要求各地实施细则于2026-03-01前报国家发改委、国家能源局备案；网页通知正文未直接出现统一退出固定分时的具体日表述。"
+      "evidence_note": "已核国家发展改革委官方通知页与附件PDF（https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202512/P020251226622166557290.pdf）：《电力中长期市场基本规则》（发改能源规〔2025〕1656号）通知正文落款日期 2025-12-17，官网发布日期 2025-12-26；附件第九十八条原文载明“本规则自 2026 年 3 月 1 日起施行，有效期 5 年”。另注意通知中 2026-03-01 同时是各地实施细则报国家发改委、国家能源局备案的截止节点；规则正文未直接规定统一退出固定分时电价的具体日。",
+      "is_point_in_time": false
     },
     {
       "id": "pending_tou_exit_date",
@@ -151,7 +171,8 @@
       "download_method": "不自动下载；人工逐省核对实施细则原文",
       "verification_status": "待核验",
       "used_in_model": false,
-      "evidence_note": "本次复核1656号通知页只确认细则备案时间要求，未在通知正文确认全国统一退出固定分时执行日；故标待核验且不进入基准模型，模型继续使用各官方政策模板。"
+      "evidence_note": "本次复核1656号通知页只确认细则备案时间要求，未在通知正文确认全国统一退出固定分时执行日；故标待核验且不进入基准模型，模型继续使用各官方政策模板。",
+      "is_point_in_time": false
     },
     {
       "id": "demo_finance_discount",
@@ -160,7 +181,7 @@
       "value": 0.08,
       "unit": "年化折现率（小数）",
       "source_org": "本模型人为设定的演示参数（非央行或监管定价）",
-      "url": "https://github.com/LHC-0305/bess-arbitrage",
+      "url": "https://github.com/LHC-0305/bess-arbitrage/blob/main/src/bess_arbitrage/models.py",
       "version_or_date": "v0.1.0 当前版本默认配置",
       "license": "代码 MIT License；参数为演示假设，不构成收益承诺",
       "download_method": "修改界面参数或 SimulationConfig 字段重算",
@@ -169,7 +190,8 @@
       "evidence_note": "models.py 默认 discount_rate: float = 0.08（另有 EMC 模块默认0.06等），属演示参数。IRR 对价差、造价与利用小时高度敏感，不代表实际项目保底回报。",
       "model_values": {
         "discount_rate": 0.08
-      }
+      },
+      "is_point_in_time": false
     },
     {
       "id": "hand_check_arbitrage_closed_form",
@@ -178,7 +200,7 @@
       "value": 6679.5,
       "unit": "元/年（手算年毛收益）",
       "source_org": "仓内闭式手算模块 bess_arbitrage/hand_check.py",
-      "url": "https://github.com/LHC-0305/bess-arbitrage",
+      "url": "https://github.com/LHC-0305/bess-arbitrage/blob/main/src/bess_arbitrage/hand_check.py",
       "version_or_date": "v0.1.0 手算配置（expected_hand_check_values）",
       "license": "MIT License（手算测试配置）",
       "download_method": "调用 expected_hand_check_values(2025) 或测试模块对账",
@@ -190,7 +212,8 @@
         "daily_cost_yuan": 6.0,
         "daily_gross_yuan": 18.3,
         "annual_gross_yuan": 6679.5
-      }
+      },
+      "is_point_in_time": false
     },
     {
       "id": "negative_result_adaptive_vs_fixed",
@@ -210,6 +233,62 @@
         "daytime_adv_yuan": -1964.2966565096576,
         "continuous_adv_yuan": -57.76704000000609,
         "commercial_adv_yuan": 0.0
+      },
+      "is_point_in_time": false
+    },
+    {
+      "id": "sd_mingbaizhi_202603_repost",
+      "name": "山东 2026 年 3 月电力市场“明白纸”24 时点均价快照（新浪转载页离线快照）",
+      "metric_or_scope": "首屏专题实验日前峰谷价差（24 点日前均价 max−min，非国网官网原页直链）",
+      "value": "438.032",
+      "unit": "元/MWh",
+      "source_org": "原发布为国网山东电力（本仓实际获取渠道为新浪财经转载页）",
+      "url": "https://finance.sina.com.cn/wm/2026-04-21/doc-inhvhezh5013291.shtml",
+      "version_or_date": "数据月份 2026-03；快照记录发布日期线索 2026-04-17；新浪转载页 2026-04-21",
+      "license": "媒体转载公开报道（非官方原站直链；本仓仅离线保存研究快照并披露来源层级）",
+      "download_method": "在线打开新浪转载文章页核对，或直接使用仓内 examples/data/sd_official_profile_202603.json 快照",
+      "verification_status": "待核验",
+      "used_in_model": false,
+      "is_point_in_time": false,
+      "evidence_note": "来源层级为媒体转载页（新浪财经转载，非国网山东/95598 官网原页直链），按来源层级核验规范标为待核验、used_in_model=false。快照为 24 点均值剖面，仅用于首屏专题研究实验（实验 A/B）离线复算与模型对账，不进入默认基准模型（默认基准模型电价见 config 演示分时预设）；转载文本与原图 12:00/13:00 时段标签差异在快照 official_label_discrepancy_note 中如实披露。",
+      "model_values": {
+        "snapshot_file": "examples/data/sd_official_profile_202603.json",
+        "sha256": "dedd0a8ddefc4ebaef18ee8f1ccce96764b1adebd1699736dfb9157ad813f380",
+        "n_points": 24,
+        "da_max_yuan_per_mwh": 432.661,
+        "da_min_yuan_per_mwh": -5.371,
+        "da_spread_mwh": 438.032,
+        "rt_spread_mwh": 400.192,
+        "repost_page_url": "https://finance.sina.com.cn/wm/2026-04-21/doc-inhvhezh5013291.shtml",
+        "in_default_baseline": false
+      }
+    },
+    {
+      "id": "ote_dayahead_mirror_csv_202606",
+      "name": "捷克 OTE 2026-06 连续 28 天逐小时日前电价镜像 CSV（GitHub 第三方开源镜像）",
+      "metric_or_scope": "首屏专题实验 OTE 日前电价最低值与 28 天小时样本数（第三方镜像非 OTE 官方接口直出）",
+      "value": "-45.87",
+      "unit": "EUR/MWh",
+      "source_org": "数据原市场为 OTE a.s.（本仓实际获取渠道为 GitHub 第三方开源仓库 pvyleta/cz-electricity-spot-prices-history 镜像 CSV）",
+      "url": "https://raw.githubusercontent.com/pvyleta/cz-electricity-spot-prices-history/master/data/ote/1h/2026.csv",
+      "version_or_date": "2026-06-01 至 2026-06-28（672 小时连续样本）",
+      "license": "GitHub 第三方镜像仓数据（原始权利归 OTE a.s.；未直接核验 OTE 官方再分发许可条款，标待核验）",
+      "download_method": "下载第三方仓库 raw CSV 直链文件，或使用仓内 examples/data/ote_dayahead_hourly_20260601_20260628.csv 离线快照",
+      "verification_status": "待核验",
+      "used_in_model": false,
+      "is_point_in_time": false,
+      "evidence_note": "来源层级为 GitHub 第三方开源镜像 CSV（非 OTE 官方公开接口或官方原页直出），且 OTE 官方再分发许可条款未在 OTE 官网原页逐项核实，按来源层级核验规范标为待核验、used_in_model=false。672 行逐小时电价（2026-06-01 00:00 至 2026-06-28 24:00）仅用于跨市场专题补充实验，不进入默认基准模型；最小值 -45.87 EUR/MWh、最大值 624.06 EUR/MWh 均为镜像 CSV 实际记录。",
+      "model_values": {
+        "snapshot_file": "examples/data/ote_dayahead_hourly_20260601_20260628.csv",
+        "sha256": "09ee30eef1e40fd4c58daf37d5aaafa57450970602a3639aad6987c2c40404dd",
+        "n_hours": 672,
+        "min_price_eur_mwh": -45.87,
+        "max_price_eur_mwh": 624.06,
+        "mean_price_eur_mwh": 105.0618,
+        "start_local": "2026-06-01 00:00",
+        "end_local": "2026-06-28 24:00",
+        "mirror_raw_url": "https://raw.githubusercontent.com/pvyleta/cz-electricity-spot-prices-history/master/data/ote/1h/2026.csv",
+        "in_default_baseline": false
       }
     }
   ]

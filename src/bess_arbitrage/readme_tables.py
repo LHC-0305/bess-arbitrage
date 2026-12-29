@@ -674,6 +674,7 @@ def build_financing_compare_markdown(result: ProjectResult, fin_report) -> str:
     ]
     for r in rows:
         lines.append("| " + " | ".join(r) + " |")
+    lines.append("")
     lines.append(
         "**资本金口径边界声明**：上表资本金 IRR 为特定贷款比例、利率、期限与还款方式假设下的股东内部收益率（演示情景），叠加杠杆后显著高于全投资 IRR；不构成收益承诺，随电价政策、利用小时、贷款条件与税制参数变化而剧烈波动。"
     )
@@ -1183,6 +1184,7 @@ def build_vat_grace_markdown(reports: dict) -> str:
         for v in vals
     )
     lines += [
+        "",
         "**资本金口径边界声明**：上表资本金 IRR（约 53%–67%）高度依赖 70% 贷款比例、4.50% 利率、8 年期限与 1–2 年宽限期等特定杠杆假设（宽限期仅延后还本而不减少总本金，反推抬高股东早期现金流 IRR）及留抵参数，非无杠杆项目回报率，不构成收益承诺。",
         "",
         (

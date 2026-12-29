@@ -32,7 +32,7 @@
       "download_method": "网页查阅或用仓内官方政策一键载入",
       "verification_status": "已复核",
       "used_in_model": true,
-      "evidence_note": "原文核对高峰上浮70%、低谷下浮70%、尖峰上浮100%、深谷下浮90%；68号函原文核对年度谷/峰上限2628h、尖峰/深谷上限1500h。浮动基数不含分摊损益等非浮动项。",
+      "evidence_note": "原文核对高峰上浮70%、低谷下浮70%、尖峰上浮100%、深谷下浮90%；68号函原文核对年度谷/峰上限2628h、尖峰/深谷上限1500h。浮动基数不含分摊损益等非浮动项。 补充来源链接：主 url 为济南市发展改革委转发的山东省分时电价时段与浮动比例公告页（2026-10-01 起执行，核对 70%/100%/90% 比例）；鲁发改价格函〔2026〕68号官方原文页 http://fgw.shandong.gov.cn/art/2026/9/7/art_306787_87709.html （核对年度小时上限 2628h/1500h）。",
       "model_values": {
         "policy_key": "sd_2026_68",
         "ratios": {
@@ -196,16 +196,21 @@
       "id": "negative_result_adaptive_vs_fixed",
       "name": "负结果记录：滚动自适应包络未跑赢固定 0.92 比例基线",
       "metric_or_scope": "仓内如实公开的算法对照负结果（非本来源表计算输入）：滚动自适应策略在确定性演示负荷上优势 ≤ 0",
-      "value": -1964,
-      "unit": "元（日间单班约少省金额量级）",
+      "value": -1964.3,
+      "unit": "元（日间单班模板：滚动自适应节省 − 固定0.92节省；连续三班 -57.77 元、商业综合体 0.00 元）",
       "source_org": "本仓 README 模型边界与负结果章节",
-      "url": "https://github.com/LHC-0305/bess-arbitrage",
+      "url": "https://github.com/LHC-0305/bess-arbitrage/blob/main/docs/mfr_econ_oracle_study.json",
       "version_or_date": "v0.1.0 当前 README 记录口径",
       "license": "MIT License（算法负结果记录）",
       "download_method": "查阅 README 负结果段落及对应滚动自适应实验脚本",
       "verification_status": "演示参数",
       "used_in_model": false,
-      "evidence_note": "README 原文记录：滚动自适应虽严格非预见，但在本组确定性演示负荷上未能跑赢固定 0.92 比例（优势列 ≤ 0，日间单班少省约 1,964 元），原因为 7 天短历史回测选宽目标放松充电包络保护，典型短窗回测过拟合与滞后风险；本仓如实报告负结果不挑选跑赢窗口。"
+      "evidence_note": "仓内冻结研究文件 docs/mfr_econ_oracle_study.json（路径 demand_oracle.by_preset.<preset>.walkforward）与 README 自动表 EO_WF_TABLE 实测值：日间单班固定 0.92 比例节省 14,823.85 元、滚动自适应节省 12,859.55 元，差额精确为 -1,964.30 元（-1964.2966565096576）；连续三班差额 -57.77 元、商业综合体差额 0.00 元，三者优势列均 ≤ 0。原因为 7 天短历史回测选出偏宽目标放松了充电包络保护，本仓如实报告负结果，不挑选跑赢窗口。（属演示数据下的策略对照负结果记录。）",
+      "model_values": {
+        "daytime_adv_yuan": -1964.2966565096576,
+        "continuous_adv_yuan": -57.76704000000609,
+        "commercial_adv_yuan": 0.0
+      }
     }
   ]
 }

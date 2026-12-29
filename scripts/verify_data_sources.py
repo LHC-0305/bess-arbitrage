@@ -172,6 +172,26 @@ def repo_extra_checks(data: dict) -> None:
     )
     assert abs(_hc["annual_gross_yuan"] - _hmv["annual_gross_yuan"]) < 1e-9
     assert "未能跑赢固定 0.92 比例" in (ROOT / "README.md").read_text(encoding="utf-8")
+    # BEGIN bess neg result exact hook
+    import json as _j2
+
+    _mdoc = _j2.loads((ROOT / "docs" / "mfr_econ_oracle_study.json").read_text(encoding="utf-8"))
+    _bp = _mdoc["demand_oracle"]["by_preset"]
+    _n_mv = {s["id"]: s for s in data["sources"]}["negative_result_adaptive_vs_fixed"][
+        "model_values"
+    ]
+    for _k_p, _k_v in (
+        ("daytime_factory", "daytime_adv_yuan"),
+        ("continuous_24h", "continuous_adv_yuan"),
+        ("commercial_evening", "commercial_adv_yuan"),
+    ):
+        _wf = _bp[_k_p]["walkforward"]
+        _diff = (
+            _wf["walkforward_savings_vs_no_bess_yuan"] - _wf["fixed_ratio_savings_vs_no_bess_yuan"]
+        )
+        assert abs(_diff - _wf["wf_advantage_vs_fixed_savings_yuan"]) < 1e-6
+        assert abs(_diff - _n_mv[_k_v]) < 1e-9 and _diff <= 1e-9
+    # END bess neg hook
     # END extra handcheck hook
 
 

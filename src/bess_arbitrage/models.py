@@ -99,7 +99,7 @@ class BatteryParams:
 
     nominal_capacity_kwh: float = 1000.0
     power_kw: float = 500.0
-    round_trip_efficiency: float = 0.88
+    round_trip_efficiency: float = 0.85  # NREL ATB 2025 规划中心基准（显式教学预设保留各自演示值）
     min_soc: float = 0.10
     max_soc: float = 0.90
     initial_soc: float = 0.10

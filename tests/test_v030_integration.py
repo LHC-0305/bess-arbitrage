@@ -225,16 +225,22 @@ class TestStreamlitV030E2E:
         assert int(app.number_input(key="v3_tax_half_years").value) == 3
 
     def test_02_policy_sidebar_load_and_billing_mode_compare(self, app):
-        # 1) 侧边栏载入江苏政策（30 分钟步长）
-        app.selectbox(key="official_policy_selector").set_value("js_2024_574")
+        # 1) 侧边栏载入江苏现行 426 两部制默认政策（60 分钟步长、无默认尖峰深谷）；315 工业情景步长另做纯函数核验
+        app.selectbox(key="official_policy_selector").set_value("js_2025_426")
         app.run()
         app.button(key="btn_load_official_policy").click()
         app.run(timeout=240)
         assert not app.exception, [e.value for e in app.exception]
-        cfg_js = config_from_state(dict(app.session_state))
-        assert cfg_js.dispatch.interval_minutes == 30
-        assert cfg_js.tariff_is_official is False
-        assert any(r.period_type == "尖峰" for r in cfg_js.tariff_rules)
+        cfg_js_main = config_from_state(dict(app.session_state))
+        assert cfg_js_main.dispatch.interval_minutes == 60
+        assert cfg_js_main.tariff_is_official is False
+        assert {r.period_type for r in cfg_js_main.tariff_rules} == {"峰", "平", "谷"}
+
+        from bess_arbitrage.policy_tariffs import policy_to_config as _p2c
+
+        cfg_ind315 = _p2c("js_2025_426_ind315", floating_base_yuan_per_kwh=0.60, fixed_component_yuan_per_kwh=0.10)
+        assert cfg_ind315.dispatch.interval_minutes == 30
+        assert any(r.period_type == "尖峰" for r in cfg_ind315.tariff_rules)
 
         # 2) 载入日间工厂负荷组合，切到月度账单视图做比选
         btn_day = next(b for b in app.button if "日间工厂防逆流与需量协同" in b.label)

@@ -170,6 +170,10 @@ from .models import (
     TariffRule,
 )
 from .policy_tariffs import (
+    ALL_POLICIES,
+    COMPARISON_POLICIES,
+    HISTORICAL_POLICIES,
+    INDUSTRIAL_315_POLICIES,
     OFFICIAL_POLICIES,
     OfficialPolicy,
     get_official_policy,
@@ -279,6 +283,10 @@ __all__ = [
     "FinancingParams",
     "FinancingReport",
     "compute_financing_report",
+    "ALL_POLICIES",
+    "COMPARISON_POLICIES",
+    "HISTORICAL_POLICIES",
+    "INDUSTRIAL_315_POLICIES",
     "OFFICIAL_POLICIES",
     "OfficialPolicy",
     "list_official_policies",

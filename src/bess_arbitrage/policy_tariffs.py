@@ -249,6 +249,257 @@ OFFICIAL_POLICIES: dict[str, OfficialPolicy] = {
             "official_prices_yuan": {"尖峰": 0.9626, "峰": 0.7701, "平": 0.453, "谷": 0.1721},
         },
     ),
+    "js_2025_426": OfficialPolicy(
+        key="js_2025_426",
+        province="江苏省",
+        short_label="江苏 · 426号(2025-06-01起现行两部制)",
+        document_number="苏发改价格发〔2025〕426号",
+        title="省发展改革委关于优化工商业分时电价结构促进新能源消纳降低企业用电成本支持经济社会发展的通知",
+        effective_date="2025-06-01",
+        validity_status="现行有效（苏发改价格发〔2025〕426号，落款2025-04-25、2025-04-30发布、自2025-06-01起执行；冲突条款取代原552+574时段与比例）",
+        scope_note=(
+            "默认模板为两部制一般工商业常规峰谷口径（峰上浮80%即1.80、谷下浮65%即0.35，不默认叠加尖峰/深谷）；"
+            "尖峰与深谷法定仅适用于315 kVA及以上工业用电（见 js_2025_426_ind315 专门工业情景），"
+            "由电网企业代理购电的工商业用户按本通知执行；零售市场交易用户价差按零售合同及市场规则确定，不由426号固定锁定。"
+        ),
+        base_float_note=(
+            "官方原文：以“用户购电价格”为分时浮动基数（平段基数）；两部制高峰上浮80%（1.80）、低谷下浮65%（0.35）。"
+            "315 kVA及以上工业尖峰在峰段电价基础上再上浮20%（1.8×1.2=2.16），深谷在谷段电价基础上再下浮20%（0.35×0.8=0.28）。"
+            "（第三方对非浮动分项的解读不作为官方原文入模；工程测算请将 B_float 填官方口径的用户平段购电价格、C_fixed 按实际电价构成设置。）"
+        ),
+        ratios={"峰": 1.8, "平": 1.0, "谷": 0.35},
+        segments=(
+            # 夏、冬两季（每年 6-8 月、12 月-次年 2 月）：峰 14-22，谷 0-6/11-13，其余平段
+            PolicySegment((1, 2, 6, 7, 8, 12), "谷", "00:00", "06:00"),
+            PolicySegment((1, 2, 6, 7, 8, 12), "谷", "11:00", "13:00"),
+            PolicySegment((1, 2, 6, 7, 8, 12), "峰", "14:00", "22:00"),
+            # 春、秋两季（每年 3-5 月、9-11 月）：峰 15-22，谷 2-6/10-14，平 6-10/14-15/22-次日2（默认平段铺底）
+            PolicySegment((3, 4, 5, 9, 10, 11), "谷", "02:00", "06:00"),
+            PolicySegment((3, 4, 5, 9, 10, 11), "谷", "10:00", "14:00"),
+            PolicySegment((3, 4, 5, 9, 10, 11), "峰", "15:00", "22:00"),
+        ),
+        source_urls=(
+            "https://fzggw.jiangsu.gov.cn/art/2025/4/30/art_284_11557001.html",
+            "http://www.sipac.gov.cn/szgyyq/jgsf/202507/8714a982343d413dab9fde8aafe19626.shtml",
+        ),
+        slot_minutes=60,
+        related_documents=(
+            "苏发改价格发〔2023〕552号（历史输配与非冲突条款背景，待核验）",
+            "苏发改价格发〔2024〕574号（历史时段与尖深谷补丁，冲突部分已被426号覆盖）",
+            "发改能源规〔2025〕1656号（直接交易主体分时市场化背景）",
+        ),
+        simplifications_note=(
+            "① 尖峰与深谷法定适用对象为 315 kVA 及以上工业用户，本默认模板为不叠加尖深谷的两部制一般工商业口径，"
+            "尖峰系数与深谷窗口请调用 js_2025_426_ind315 工业情景；"
+            "② 春节、“五一”、国庆节（以国家公布放假日期为准）10:00–14:00 深谷未在普通静态日历展开；"
+            "③ 单一制用户比例（≥100kVA 1.70/0.35，<100kVA 1.60/0.35）在 base_float_note 披露但未设独立默认模板；"
+            "④ V2G 反送电过渡期至2026年底，2027年延续政策待观察；代理购电轨与零售合同轨严格分离。"
+        ),
+        reference_checks={
+            "base_float_text": "用户购电价格",
+            "summer_winter_peak_hours": 2737,
+            "valley_annual_hours": 2920,
+            "flat_annual_hours": 3103,
+            "ind315_peak_spot_ratio": 1.8 * 1.2,
+            "ind315_deep_valley_ratio": 0.35 * 0.8,
+            "ind315_deep_valley_window": "10:00-14:00（春节、五一、国庆）",
+            "v2g_transition_reference_yuan_per_kwh": 0.391,
+        },
+    ),
+}
+
+
+# 315 kVA 及以上工业专属尖峰/深谷情景（与默认两部制一般工商业口径严格分离，不默认叠加）
+INDUSTRIAL_315_POLICIES: dict[str, OfficialPolicy] = {
+    "js_2025_426_ind315": OfficialPolicy(
+        key="js_2025_426_ind315",
+        province="江苏省",
+        short_label="江苏 · 426号315kVA+工业情景(含尖峰)",
+        document_number="苏发改价格发〔2025〕426号",
+        title="省发展改革委关于优化工商业分时电价结构促进新能源消纳降低企业用电成本支持经济社会发展的通知（315kVA及以上工业情景）",
+        effective_date="2025-06-01",
+        validity_status="现行有效（苏发改价格发〔2025〕426号 315 千伏安及以上工业用电专属尖峰/深谷情景）",
+        scope_note="仅适用于变压器容量 315 kVA 及以上的工业用电用户（代理购电轨）；含尖峰时段覆盖，春节/五一/国庆 10:00–14:00 深谷按实际假期配置。",
+        base_float_note=(
+            "两部制峰 1.80、谷 0.35；尖峰在峰段电价基础上上浮20%（1.8×1.2=2.16），"
+            "深谷在谷段电价基础上再下浮20%（0.35×0.8=0.28），浮动基数为“用户购电价格”。"
+        ),
+        ratios={"尖峰": 1.8 * 1.2, "峰": 1.8, "平": 1.0, "谷": 0.35, "深谷": 0.35 * 0.8},
+        segments=(
+            PolicySegment((1, 2, 6, 7, 8, 12), "谷", "00:00", "06:00"),
+            PolicySegment((1, 2, 6, 7, 8, 12), "谷", "11:00", "13:00"),
+            PolicySegment((1, 2, 6, 7, 8, 12), "峰", "14:00", "22:00"),
+            PolicySegment((3, 4, 5, 9, 10, 11), "谷", "02:00", "06:00"),
+            PolicySegment((3, 4, 5, 9, 10, 11), "谷", "10:00", "14:00"),
+            PolicySegment((3, 4, 5, 9, 10, 11), "峰", "15:00", "22:00"),
+            # 315kVA+ 尖峰覆盖：7–8 月 14:00–15:00、19:30–21:30；12–次年 1 月 18:00–20:00
+            PolicySegment((7, 8), "尖峰", "14:00", "15:00", override=True),
+            PolicySegment((7, 8), "尖峰", "19:30", "21:30", override=True),
+            PolicySegment((12, 1), "尖峰", "18:00", "20:00", override=True),
+        ),
+        source_urls=(
+            "https://fzggw.jiangsu.gov.cn/art/2025/4/30/art_284_11557001.html",
+            "http://www.sipac.gov.cn/szgyyq/jgsf/202507/8714a982343d413dab9fde8aafe19626.shtml",
+        ),
+        slot_minutes=30,
+        simplifications_note=(
+            "仅适用 315 kVA 及以上工业用电；春节、“五一”、国庆深谷 10:00–14:00（系数0.28）因法定假期日期逐年公布，"
+            "静态模板保留深谷系数供 PriceWindowOverride 按真实放假日期覆盖，不默认铺入常规日历。"
+        ),
+        reference_checks={"deep_valley_window": "10:00-14:00", "industrial_min_kva": 315},
+    ),
+}
+
+# 其他四省已核官方分时对照政策（对照研究用，不改变 OFFICIAL_POLICIES 的 4 省基准口径）
+COMPARISON_POLICIES: dict[str, OfficialPolicy] = {
+    "bj_2023_11": OfficialPolicy(
+        key="bj_2023_11",
+        province="北京市",
+        short_label="北京 · 11号(2023-09-01起)",
+        document_number="京发改规〔2023〕11号",
+        title="关于进一步完善本市分时电价机制等有关事项的通知",
+        effective_date="2023-09-01",
+        validity_status="现行有效（北京市政府官网公开政策文件）",
+        scope_note=(
+            "代理购电工商业用户执行；默认模板采用两部制 1.6:1:0.4 比例（不满1kV单一制 1.71:1:0.36、"
+            "1kV及以上单一制 1.8:1:0.3 见备注）；尖峰适用 100kVA 及以上且 1kV 及以上工商业用户，在峰价基础上再上浮20%。"
+        ),
+        base_float_note=(
+            "官方比例：不满1kV单一制 1.71:1:0.36、1kV及以上单一制 1.8:1:0.3、两部制 1.6:1:0.4；"
+            "尖峰电价在高峰电价基础上上浮20%（两部制折算平段系数 1.6×1.2=1.92）。"
+        ),
+        ratios={"尖峰": 1.6 * 1.2, "峰": 1.6, "平": 1.0, "谷": 0.4},
+        segments=(
+            PolicySegment(tuple(range(1, 13)), "谷", "00:00", "07:00"),
+            PolicySegment(tuple(range(1, 13)), "谷", "23:00", "24:00"),
+            PolicySegment(tuple(range(1, 13)), "峰", "10:00", "13:00"),
+            PolicySegment(tuple(range(1, 13)), "峰", "17:00", "22:00"),
+            PolicySegment((7, 8), "尖峰", "11:00", "13:00", override=True),
+            PolicySegment((7, 8), "尖峰", "16:00", "17:00", override=True),
+            PolicySegment((1, 12), "尖峰", "18:00", "21:00", override=True),
+        ),
+        source_urls=(
+            "https://www.beijing.gov.cn/gate/big5/www.beijing.gov.cn/zhengce/zhengcefagui/202308/t20230822_3227443.html",
+            "https://www.gov.cn/zhengce/zhengceku/202307/content_6894778.htm",
+        ),
+        slot_minutes=60,
+        simplifications_note="尖峰适用 100kVA 及以上且 1kV 及以上用户，不满 1kV 或 <100kVA 用户请勿叠加尖峰；本模板默认 ratios 取两部制口径。",
+        reference_checks={"peak_valley_flat_hours": [8.0, 8.0, 8.0]},
+    ),
+    "jibei_2025_1275": OfficialPolicy(
+        key="jibei_2025_1275",
+        province="河北省（冀北电网）",
+        short_label="冀北 · 1275号(分季五段)",
+        document_number="冀发改能价〔2025〕1275号",
+        title="冀北电网分时电价机制（政府站公布的代理购电电价表注3载明时段与浮动比例）",
+        effective_date="2026-06-01",
+        validity_status="已核时段比例文本（政府站2026-06月度代理购电电价表注3转引冀发改能价〔2025〕1275号；该月表执行期2026-06-01至2026-06-30，1275/1375红头原页未另核，跨月延续不作默认保证）",
+        scope_note="冀北电网代理购电工商业用户；浮动基数为代理购电当月平均购电价格（引〔2023〕646号输配目录）；仅作四省政策对照库模板，不进默认基准。",
+        base_float_note=(
+            "峰谷在平段基数基础上 ±70%（1.70 / 0.30），尖峰在峰价基础上再上浮20%（1.7×1.2=2.04），"
+            "深谷在谷价基础上再下浮20%（0.3×0.8=0.24）；浮动基数=代理购电当月平均购电价格。"
+            "注3原文：上网环节线损、输配电价、系统运行费、历史偏差电费、政府性基金及附加不参与峰谷浮动（注3同时引〔2023〕646号与〔2025〕1375号）。"
+        ),
+        ratios={"尖峰": 1.7 * 1.2, "峰": 1.7, "平": 1.0, "谷": 0.3, "深谷": 0.3 * 0.8},
+        segments=(
+            # 6–8月：谷 0–7/23–24，平 7–10/12–16/22–23，峰 10–12/16–18/21–22，尖峰 18–21
+            PolicySegment((6, 7, 8), "谷", "00:00", "07:00"),
+            PolicySegment((6, 7, 8), "谷", "23:00", "24:00"),
+            PolicySegment((6, 7, 8), "峰", "10:00", "12:00"),
+            PolicySegment((6, 7, 8), "峰", "16:00", "18:00"),
+            PolicySegment((6, 7, 8), "峰", "21:00", "22:00"),
+            PolicySegment((6, 7, 8), "尖峰", "18:00", "21:00"),
+            # 1/11/12月：深谷 12–15，谷 1–6，峰 7–9/16–17/19–22，尖峰 17–19
+            PolicySegment((1, 11, 12), "深谷", "12:00", "15:00"),
+            PolicySegment((1, 11, 12), "谷", "01:00", "06:00"),
+            PolicySegment((1, 11, 12), "峰", "07:00", "09:00"),
+            PolicySegment((1, 11, 12), "峰", "16:00", "17:00"),
+            PolicySegment((1, 11, 12), "峰", "19:00", "22:00"),
+            PolicySegment((1, 11, 12), "尖峰", "17:00", "19:00"),
+            # 2月：深谷 12–15，谷 1–6，峰 16–22（无尖峰）
+            PolicySegment((2,), "深谷", "12:00", "15:00"),
+            PolicySegment((2,), "谷", "01:00", "06:00"),
+            PolicySegment((2,), "峰", "16:00", "22:00"),
+            # 3/4/5/9/10月：谷 1–6/12–15，峰 16–22（无尖峰深谷）
+            PolicySegment((3, 4, 5, 9, 10), "谷", "01:00", "06:00"),
+            PolicySegment((3, 4, 5, 9, 10), "谷", "12:00", "15:00"),
+            PolicySegment((3, 4, 5, 9, 10), "峰", "16:00", "22:00"),
+        ),
+        source_urls=(
+            "https://lflkq.lf.gov.cn/uploads/file/20260629/20260629163336123288.pdf",
+            "https://www.gov.cn/zhengce/zhengceku/202307/content_6894778.htm",
+        ),
+        slot_minutes=30,
+        simplifications_note=(
+            "时段与浮动比例均实载于政府站2026年6月代理购电电价表 PDF 第1页注3原文（补正审核底稿‘PDF未给时段/比例’的误判）；"
+            "该 PDF 执行期为 2026-06-01 至 2026-06-30，注3同时引 1275 与 1375 号文号，未另核红头全文原页，跨期延续须复核官方最新月度电价表。"
+        ),
+        reference_checks={"summer_flat_hours": 8.0, "winter_deep_valley_window": "12:00-15:00"},
+    ),
+    "sx_2025_1034": OfficialPolicy(
+        key="sx_2025_1034",
+        province="陕西省",
+        short_label="陕西 · 1034号(2025-08-01起)",
+        document_number="陕发改价格〔2025〕1034号",
+        title="陕西省发展和改革委员会关于调整陕西电网分时电价政策有关事项的通知",
+        effective_date="2025-08-01",
+        validity_status="现行有效（2025-08-01起执行，1034号文现行基准；2027年衔接文另列待核验）",
+        scope_note="电网企业代理购电工商业用户；2027-01-01 起一年期后续调整通知文号未核，不纳入现行基准。",
+        base_float_note=(
+            "平段电价为代理工商业购电价格，峰段上浮70%（1.70）、谷段下浮70%（0.30）、尖峰在平段基础上上浮90%（1.90）；"
+            "输配电价、线损、系统运行费用、政府性基金及附加不参与浮动（对应模型固定分量 C_fixed）。"
+        ),
+        ratios={"尖峰": 1.9, "峰": 1.7, "平": 1.0, "谷": 0.3},
+        segments=(
+            PolicySegment(tuple(range(1, 13)), "谷", "00:00", "06:00"),
+            PolicySegment(tuple(range(1, 13)), "谷", "11:00", "14:00"),
+            PolicySegment(tuple(range(1, 13)), "峰", "16:00", "23:00"),
+            PolicySegment((7, 8), "尖峰", "19:00", "21:00", override=True),
+            PolicySegment((1, 12), "尖峰", "18:00", "20:00", override=True),
+        ),
+        source_urls=(
+            "https://sndrc.shaanxi.gov.cn/zfxxgk/zc/fgwj/sfzggwwj/2025/202507/t20250723_3546317.html",
+            "https://www.gov.cn/zhengce/zhengceku/202307/content_6894778.htm",
+        ),
+        slot_minutes=60,
+        simplifications_note="浮动基数仅为代理工商业购电价格（输配/线损/系统运行费/基金须计入 C_fixed）；2027 后续文未核。",
+        reference_checks={"peak_spot_flat_ratio": 1.9},
+    ),
+    "xj_2023_11": OfficialPolicy(
+        key="xj_2023_11",
+        province="新疆维吾尔自治区",
+        short_label="新疆 · 11号(2023-10-01起5年)",
+        document_number="新发改规〔2023〕11号",
+        title="自治区发展改革委关于进一步完善分时电价有关事宜的通知",
+        effective_date="2023-10-01",
+        validity_status="现行有效（新发改规〔2023〕11号，自2023-10-01起执行、有效期5年）",
+        scope_note="新疆电网工商业用户分时电价；含 7 月 21–23 时夏季晚尖峰（由峰调尖）与 5–8 月 14–16 时深谷（由谷调深谷）。",
+        base_float_note=(
+            "峰段在平段基础上上浮75%（1.75）、谷段下浮75%（0.25）、尖峰在平段基础上上浮100%（2.00）、"
+            "深谷在平段基础上下浮90%（0.10）。"
+        ),
+        ratios={"尖峰": 2.0, "峰": 1.75, "平": 1.0, "谷": 0.25, "深谷": 0.1},
+        segments=(
+            PolicySegment(tuple(range(1, 13)), "峰", "08:00", "11:00"),
+            PolicySegment(tuple(range(1, 13)), "峰", "19:00", "24:00"),
+            PolicySegment(tuple(range(1, 13)), "谷", "04:00", "08:00"),
+            PolicySegment(tuple(range(1, 13)), "谷", "13:00", "17:00"),
+            PolicySegment((1, 11, 12), "尖峰", "19:00", "21:00", override=True),
+            PolicySegment((7,), "尖峰", "21:00", "23:00", override=True),
+            PolicySegment((5, 6, 7, 8), "深谷", "14:00", "16:00", override=True),
+        ),
+        source_urls=(
+            "http://www.xj.sgcc.com.cn/u/cms/xjyl/other/202312/0a5b68ef69024593a7dc29b2d9e2d3ef.pdf",
+            "https://www.gov.cn/zhengce/zhengceku/202307/content_6894778.htm",
+        ),
+        slot_minutes=60,
+        simplifications_note="依据国网新疆官网电价表文件 PDF 核对的时段与比例；深谷与尖峰均由常规峰谷时段替换生成。",
+        reference_checks={"july_spot_hours": 2.0, "may_aug_deep_valley_daily_hours": 2.0},
+    ),
+}
+
+# 历史政策对照库（已废止或被新文覆盖，仅供历史复算/研究测试调用，不进默认现行政策清单）
+HISTORICAL_POLICIES: dict[str, OfficialPolicy] = {
     "js_2024_574": OfficialPolicy(
         key="js_2024_574",
         province="江苏省",
@@ -300,6 +551,14 @@ OFFICIAL_POLICIES: dict[str, OfficialPolicy] = {
     ),
 }
 
+# 全量政策索引（支持政策比例查询、配置构建与历史复算；OFFICIAL_POLICIES 本身严格保持 4 省现行基准）
+ALL_POLICIES: dict[str, OfficialPolicy] = {
+    **OFFICIAL_POLICIES,
+    **INDUSTRIAL_315_POLICIES,
+    **COMPARISON_POLICIES,
+    **HISTORICAL_POLICIES,
+}
+
 
 def list_official_policies() -> list[OfficialPolicy]:
     """返回全部内置官方政策对象列表。"""
@@ -307,10 +566,10 @@ def list_official_policies() -> list[OfficialPolicy]:
 
 
 def get_official_policy(key: str) -> OfficialPolicy:
-    """按 key 获取官方政策对象，未知 key 抛出带可选列表的 ``KeyError``。"""
-    if key not in OFFICIAL_POLICIES:
-        raise KeyError(f"未知官方分时电价政策 key {key!r}，可选：{list(OFFICIAL_POLICIES)}")
-    return OFFICIAL_POLICIES[key]
+    """按 key 获取政策对象（含现行 4 省、315 工业情景、4 省对照与历史对照），未知 key 抛出 ``KeyError``。"""
+    if key not in ALL_POLICIES:
+        raise KeyError(f"未知分时电价政策 key {key!r}，可选（含对照/历史）：{list(ALL_POLICIES)}")
+    return ALL_POLICIES[key]
 
 
 def _format_months(months: list[int]) -> str:

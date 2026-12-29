@@ -68,7 +68,7 @@ from .market_calendar import (
     run_monthly_policy_calendar_simulation,
 )
 from .models import SimulationConfig
-from .policy_tariffs import OFFICIAL_POLICIES, get_official_policy, policy_to_config
+from .policy_tariffs import ALL_POLICIES, OFFICIAL_POLICIES, get_official_policy, policy_to_config
 from .sensitivity import (
     FACTOR_META,
     SUPPORTED_FACTORS,
@@ -344,10 +344,10 @@ def _cmd_policies_impl(args: argparse.Namespace, *, mode: str) -> int:
                 "省份": df["省份/地区"],
                 "政策文号": df["政策文号"],
                 "执行日期": df["执行日期"],
-                "尖峰k": df["尖峰系数"],
-                "峰k": df["高峰系数"],
-                "平k": df["平段系数"],
-                "谷k": df["低谷系数"],
+                "尖峰k": df["尖峰系数"].map(lambda v: "—" if pd.isna(v) or float(v) == 0 else f"{float(v):g}"),
+                "峰k": df["高峰系数"].map(lambda v: f"{float(v):g}"),
+                "平k": df["平段系数"].map(lambda v: f"{float(v):g}"),
+                "谷k": df["低谷系数"].map(lambda v: f"{float(v):g}"),
                 "深谷k": df["深谷系数"].map(lambda v: "—" if pd.isna(v) else f"{float(v):g}"),
                 "尖峰h": df["尖峰年小时(h)"].map(lambda v: int(v)),
                 "深谷h": df["深谷年小时(h)"].map(lambda v: int(v)),
@@ -368,7 +368,7 @@ def _cmd_policies_impl(args: argparse.Namespace, *, mode: str) -> int:
         for key in OFFICIAL_POLICIES:
             pol = get_official_policy(key)
             print(f"- {pol.province} [{key}] {pol.document_number}（{pol.effective_date} 起）：{pol.source_urls[0]}")
-        print("提示：“—”表示无常规深谷系数；加 --output overview.csv 导出完整 17 列 CSV；加 --key <政策key> --run 可直接一键测算。")
+        print("提示：“—”表示该政策常规时段无尖峰或无深谷系数；加 --output overview.csv 导出完整 17 列 CSV；加 --key <政策key> --run 可直接一键测算。")
         return 0
 
     pol = get_official_policy(args.key)
@@ -2005,7 +2005,7 @@ def build_parser() -> argparse.ArgumentParser:
     ver_p.set_defaults(func=_cmd_verify)
 
     pol_p = sub.add_parser("policies", help="查询官方分时电价政策比例模板、导出 JSON 或直接测算（官方时段比例 + 可设演示基准价）")
-    pol_p.add_argument("--key", default=None, choices=sorted(OFFICIAL_POLICIES.keys()), help="政策模板 key；不指定则列出 4 省政策总览")
+    pol_p.add_argument("--key", default=None, choices=sorted(ALL_POLICIES.keys()), help="政策模板 key（含 4 省现行、4 省对照、315 工业情景与历史对照）；不指定则列出 4 省政策总览")
     pol_p.add_argument("--base-price", type=float, default=0.60, help="参与浮动的平段基数电价 B（元/kWh，演示默认 0.60，非官方当月代理购电价）")
     pol_p.add_argument("--fixed-price", type=float, default=0.10, help="不参与浮动的固定电价分量 C（元/kWh，演示默认 0.10）")
     pol_p.add_argument("--strategy", choices=["lp", "rule"], default=None, help="载入政策后使用的调度策略（默认继承 lp）")

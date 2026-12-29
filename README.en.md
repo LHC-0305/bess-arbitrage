@@ -5,6 +5,7 @@
 ## What the project does
 A pure-Python, solver-driven techno-economic toolkit for commercial & industrial (C&I) battery energy storage systems (BESS):
 - **Core dispatch & sizing**: HiGHS LP (8760/8784 hourly and 15/30-min resolution) vs rule-based schedules with transformer import/export limits, anti-backflow, behind-the-meter load curves, demand charges, and capacity × duration optimization.
+- **Official TOU policy library**: four verified current provincial tariff templates in `OFFICIAL_POLICIES` (Shandong 68, Zhejiang 112, Guangdong 331, and **Jiangsu 426** effective 2025-06-01 with valley 1.80/peak-off ratios `1.80/1.0/0.35`), with separate 315 kVA+ industrial spot-valley templates (`js_2025_426_ind315`), four provincial comparison templates (`COMPARISON_POLICIES`) and historical `js_2024_574` archived in `HISTORICAL_POLICIES`. Default `BatteryParams` round-trip efficiency center follows NREL ATB 2025 at **0.85**.
 - **Financial & asset layer**: monthly bill bridge, VAT carry-forward credits, loan amortization, tax holidays, DSCR debt sculpting, rainflow fatigue lifetime, EMC contract modes.
 - **Advanced market & risk layer**: spot MPC with binary charge/discharge exclusion, multi-market revenue stacking MILP, tail-risk Copula & CVaR stress, non-anticipative causal evaluation, demand-shield MFR regulators, and the newly added **three-layer (mid/long-term contract + day-ahead + real-time imbalance) settlement and minimum-variance hedging engine**.
 

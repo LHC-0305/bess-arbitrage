@@ -15,6 +15,10 @@ import pytest
 
 from bess_arbitrage.models import SimulationConfig
 from bess_arbitrage.policy_tariffs import (
+    ALL_POLICIES,
+    COMPARISON_POLICIES,
+    HISTORICAL_POLICIES,
+    INDUSTRIAL_315_POLICIES,
     OFFICIAL_POLICIES,
     build_policy_rules,
     build_policy_type_grid,
@@ -51,22 +55,89 @@ def test_policy_library_registry_and_metadata() -> None:
     for p in policies:
         assert "〔" in p.document_number and "〕" in p.document_number
         assert p.effective_date
-        if p.key == "js_2024_574":
-            # 江苏 574+552 组合比例自 2025-06-01 被 426 号新比例取代，仅作历史对照预设
-            assert (
-                "历史" in p.validity_status
-                and "2025-05-31" in p.validity_status
-                and "426号" in p.validity_status
-            )
+        if p.key == "js_2025_426":
+            assert p.effective_date == "2025-06-01" and "现行有效" in p.validity_status
+            assert p.ratios == {"峰": 1.8, "平": 1.0, "谷": 0.35}
+            assert "尖峰" not in p.ratios and "深谷" not in p.ratios  # 默认两部制模板不叠加限315kVA+的尖深谷
         else:
             assert "现行有效" in p.validity_status
         assert len(p.source_urls) >= 2
         for u in p.source_urls:
             assert u.startswith(("http://", "https://"))
         assert len(p.simplifications_note) >= 10
-        # 所有来源链接中至少一条 gov.cn 官方域名（江浙粤鲁发改委/政府站）
+        # 所有来源链接中至少一条 gov.cn 官方域名（各省发改/政府站）
         assert any("gov.cn" in u for u in p.source_urls)
 
+
+    # 政策库分层完整性：4 省现行基准与对照库/315工业库/历史库互不混用
+    assert set(ALL_POLICIES) == (
+        set(OFFICIAL_POLICIES) | set(INDUSTRIAL_315_POLICIES) | set(COMPARISON_POLICIES) | set(HISTORICAL_POLICIES)
+    )
+    assert len(ALL_POLICIES) == (
+        len(OFFICIAL_POLICIES) + len(INDUSTRIAL_315_POLICIES) + len(COMPARISON_POLICIES) + len(HISTORICAL_POLICIES)
+    )
+    assert set(COMPARISON_POLICIES) == {"bj_2023_11", "jibei_2025_1275", "sx_2025_1034", "xj_2023_11"}
+    assert set(INDUSTRIAL_315_POLICIES) == {"js_2025_426_ind315"}
+    assert "js_2024_574" in HISTORICAL_POLICIES and "js_2024_574" not in OFFICIAL_POLICIES
+    assert HISTORICAL_POLICIES["js_2024_574"].ratios["谷"] == pytest.approx(0.4185)
+    assert HISTORICAL_POLICIES["js_2024_574"].ratios["深谷"] == pytest.approx(0.3348)
+    for k in ALL_POLICIES:
+        h = policy_annual_hours(k, calendar_year=2025)
+        assert h["合计"] == pytest.approx(8760.0), f"{k} 时段展开小时数未铺满全年"
+        assert sum(v for kk, v in h.items() if kk != "合计") == pytest.approx(8760.0)
+        assert get_official_policy(k).key == k
+
+    # 江苏 426 现行时段半点抽查（春秋平段跨午夜至次日2点、午间谷11-13）
+    assert _period_at("js_2025_426", 7, "13:30") == "平"
+    assert _period_at("js_2025_426", 7, "14:30") == "峰"
+    assert _period_at("js_2025_426", 7, "11:30") == "谷"
+    assert _period_at("js_2025_426", 7, "21:30") == "峰"
+    assert _period_at("js_2025_426", 7, "22:30") == "平"
+    assert _period_at("js_2025_426", 4, "01:30") == "平"
+    assert _period_at("js_2025_426", 4, "02:30") == "谷"
+    assert _period_at("js_2025_426", 4, "11:30") == "谷"
+    assert _period_at("js_2025_426", 4, "14:30") == "平"
+    assert _period_at("js_2025_426", 4, "15:30") == "峰"
+
+    # 江苏 315kVA+ 专属尖峰情景（尖峰2.16、深谷0.28、10:00-14:00假期窗口）
+    ind = get_official_policy("js_2025_426_ind315")
+    assert ind.ratios["尖峰"] == pytest.approx(2.16) and ind.ratios["深谷"] == pytest.approx(0.28)
+    assert _period_at("js_2025_426_ind315", 7, "14:00") == "尖峰"
+    assert _period_at("js_2025_426_ind315", 7, "20:00") == "尖峰"
+    assert _period_at("js_2025_426_ind315", 1, "18:30") == "尖峰"
+    assert _period_at("js_2025_426_ind315", 12, "19:30") == "尖峰"
+    assert "10:00" in str(ind.reference_checks["deep_valley_window"])
+
+    # 四省已核对照政策时段与比例抽查
+    bj = get_official_policy("bj_2023_11")
+    assert bj.ratios["峰"] == pytest.approx(1.6) and bj.ratios["谷"] == pytest.approx(0.4) and bj.ratios["尖峰"] == pytest.approx(1.92)
+    assert _period_at("bj_2023_11", 7, "11:30") == "尖峰"
+    assert _period_at("bj_2023_11", 7, "16:30") == "尖峰"
+    assert _period_at("bj_2023_11", 1, "19:30") == "尖峰"
+    assert _period_at("bj_2023_11", 4, "12:30") == "峰"
+
+    jb = get_official_policy("jibei_2025_1275")
+    assert jb.slot_minutes == 30 and jb.effective_date == "2026-06-01"
+    assert jb.ratios["尖峰"] == pytest.approx(2.04) and jb.ratios["深谷"] == pytest.approx(0.24)
+    assert _period_at("jibei_2025_1275", 7, "18:00") == "尖峰"
+    assert _period_at("jibei_2025_1275", 1, "13:00") == "深谷"
+    assert _period_at("jibei_2025_1275", 2, "13:00") == "深谷"
+    assert _period_at("jibei_2025_1275", 4, "13:00") == "谷"
+    assert _period_at("jibei_2025_1275", 4, "18:00") == "峰"
+
+    sx = get_official_policy("sx_2025_1034")
+    assert sx.ratios["峰"] == pytest.approx(1.7) and sx.ratios["谷"] == pytest.approx(0.3) and sx.ratios["尖峰"] == pytest.approx(1.9)
+    assert _period_at("sx_2025_1034", 7, "19:30") == "尖峰"
+    assert _period_at("sx_2025_1034", 1, "18:30") == "尖峰"
+    assert _period_at("sx_2025_1034", 4, "12:00") == "谷"
+    assert _period_at("sx_2025_1034", 4, "20:00") == "峰"
+
+    xj = get_official_policy("xj_2023_11")
+    assert xj.ratios["尖峰"] == pytest.approx(2.0) and xj.ratios["深谷"] == pytest.approx(0.1)
+    assert _period_at("xj_2023_11", 7, "21:30") == "尖峰"
+    assert _period_at("xj_2023_11", 11, "19:30") == "尖峰"
+    assert _period_at("xj_2023_11", 6, "14:30") == "深谷"
+    assert _period_at("xj_2023_11", 5, "05:30") == "谷"
 
 def test_zhejiang_uses_current_112_not_abolished_21() -> None:
     zj = get_official_policy("zj_2026_112")
@@ -110,6 +181,50 @@ def test_price_formula_b_float_k_plus_c_fixed() -> None:
             k = pol.ratios[r.period_type]
             assert r.price == pytest.approx(round(b_val * k + c_val, 6), abs=1e-12)
 
+
+    # 公开储能参数基准与江苏 426 头条一致性校验（绑定 storage_benchmarks.py 与 NREL ATB 2025 中心）
+    from bess_arbitrage.models import BatteryParams
+    from bess_arbitrage.storage_benchmarks import (
+        CNESA_2025_10_COST_TIERS,
+        NREL_ATB_2025_RTE,
+        RTE_SENSITIVITY_POINTS,
+        evaluate_capex_tier_sensitivity,
+        evaluate_rte_sensitivity,
+        nrel_atb_default_battery_params,
+        throughput_warranty_check,
+    )
+    from bess_arbitrage.tariff import get_preset
+
+    assert BatteryParams().round_trip_efficiency == pytest.approx(0.85)
+    assert nrel_atb_default_battery_params().round_trip_efficiency == NREL_ATB_2025_RTE == pytest.approx(0.85)
+    assert get_preset("two_charge_two_discharge").to_config().battery.round_trip_efficiency == pytest.approx(0.88)
+
+    rte_rows = evaluate_rte_sensitivity("js_2025_426")
+    assert [round(r["rte_pct"], 2) for r in rte_rows] == [82.21, 85.0, 89.23, 92.5]
+    assert tuple(r["rte"] for r in rte_rows) == RTE_SENSITIVITY_POINTS
+    assert all(rte_rows[i]["npv_wan"] < rte_rows[i + 1]["npv_wan"] for i in range(len(rte_rows) - 1))
+    assert all(rte_rows[i]["irr_pct"] < rte_rows[i + 1]["irr_pct"] for i in range(len(rte_rows) - 1))
+
+    center_row = next(r for r in rte_rows if abs(r["rte"] - 0.85) < 1e-9)
+    base_cfg = get_preset("two_charge_two_discharge").to_config()
+    cfg_js85 = policy_to_config(
+        "js_2025_426", base_cfg, floating_base_yuan_per_kwh=0.60, fixed_component_yuan_per_kwh=0.10
+    ).clone_with(battery={"round_trip_efficiency": 0.85})
+    sim_js85 = simulate_project(cfg_js85, keep_hourly=False)
+    assert center_row["npv_yuan"] == pytest.approx(sim_js85.metrics["npv_yuan"], rel=1e-9, abs=1e-4)
+    assert center_row["avg_charge_price_yuan_per_kwh"] == pytest.approx(round(0.60 * 0.35 + 0.10, 4), abs=1e-3)
+
+    assert CNESA_2025_10_COST_TIERS["system_device"]["4h_mean_cny_per_kwh"] < CNESA_2025_10_COST_TIERS["epc_turnkey"]["4h_mean_cny_per_kwh"]
+    cap_rows = evaluate_capex_tier_sensitivity("js_2025_426")
+    assert len(cap_rows) == 5 and cap_rows[0]["npv_wan"] > cap_rows[2]["npv_wan"]
+    base_cap = next(r for r in cap_rows if r["unit_capex_cny_per_kwh"] == 1050.0)
+    assert base_cap["npv_wan"] == pytest.approx(round(sim_js85.metrics["npv_yuan"] / 1e4, 4), abs=1e-3)
+
+    tw_ok = throughput_warranty_check(annual_cycles=299, life_years=15)
+    assert tw_ok["total_efc"] == pytest.approx(4485.0) and tw_ok["within_rated_cycle_life"] is True
+    assert throughput_warranty_check(annual_cycles=600, life_years=15)["within_rated_cycle_life"] is False
+    with pytest.raises(ValueError):
+        throughput_warranty_check(annual_cycles=0)
 
 def test_shandong_2026_hours_limits_and_spot_windows() -> None:
     pol = get_official_policy("sd_2026_68")
@@ -213,7 +328,7 @@ def test_jiangsu_half_hour_boundaries_and_peak_to_flat() -> None:
         ("sd_2026_68", "surplus_export"),
         ("zj_2026_112", "surplus_export"),
         ("gd_2021_331", "daytime_demand"),
-        ("js_2024_574", "daytime_demand"),
+        ("js_2025_426", "daytime_demand"),
     ],
 )
 def test_policy_to_config_runs_lp_and_preserves_non_tariff_params(key: str, scenario: str) -> None:

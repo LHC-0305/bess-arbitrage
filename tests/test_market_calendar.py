@@ -72,7 +72,8 @@ def test_constant_monthly_bc_matches_native_series_exactly(pkey: str) -> None:
 
 
 def test_monthly_formula_hand_check_spot_rows() -> None:
-    pol = OFFICIAL_POLICIES["js_2024_574"]
+    from bess_arbitrage.policy_tariffs import get_official_policy
+    pol = get_official_policy("js_2024_574")
     b_m = [0.50 + 0.02 * m for m in range(1, 13)]
     c_m = [0.08 + 0.005 * m for m in range(1, 13)]
     s = build_monthly_policy_price_series("js_2024_574", b_m, c_m, calendar_year=2025)

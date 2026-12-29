@@ -1546,8 +1546,8 @@ def official_policies_day_profile_figure(
     from .tariff import build_price_series
 
     m_winter, m_summer = int(months[0]), int(months[1])
-    ordered = [k for k in ("sd_2026_68", "zj_2026_112", "gd_2021_331", "js_2024_574") if k in OFFICIAL_POLICIES]
-    short_names = {"sd_2026_68": "山东", "zj_2026_112": "浙江", "gd_2021_331": "广东(非深)", "js_2024_574": "江苏(30min)"}
+    ordered = [k for k in ("sd_2026_68", "zj_2026_112", "gd_2021_331", "js_2025_426") if k in OFFICIAL_POLICIES]
+    short_names = {"sd_2026_68": "山东", "zj_2026_112": "浙江", "gd_2021_331": "广东(非深)", "js_2025_426": "江苏"}
 
     grids: dict[tuple[int, int], pd.DataFrame] = {}
     for r_idx, m in enumerate((m_winter, m_summer)):
@@ -1657,12 +1657,12 @@ def official_policies_lp_comparison_figure(
         lp_results: ``{policy_key: ProjectResult}``（各值必须来自各自政策模板配置的真实仿真）。
         source_label: 图底来源说明（必须注明演示基准电价口径）。
     """
-    ordered = [k for k in ("sd_2026_68", "zj_2026_112", "gd_2021_331", "js_2024_574") if k in lp_results]
+    ordered = [k for k in ("sd_2026_68", "zj_2026_112", "gd_2021_331", "js_2025_426") if k in lp_results]
     short_names = {
         "sd_2026_68": "山东",
         "zj_2026_112": "浙江",
         "gd_2021_331": "广东*",
-        "js_2024_574": "江苏",
+        "js_2025_426": "江苏",
     }
     from .policy_tariffs import OFFICIAL_POLICIES
 

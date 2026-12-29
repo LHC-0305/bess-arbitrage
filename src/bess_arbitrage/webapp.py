@@ -93,7 +93,7 @@ from .load_profile import (
     typical_load_to_csv_bytes,
 )
 from .models import SimulationConfig
-from .policy_tariffs import OFFICIAL_POLICIES, get_official_policy, policy_to_config
+from .policy_tariffs import ALL_POLICIES, OFFICIAL_POLICIES, get_official_policy, policy_to_config
 from .scenarios import COMBO_SCENARIOS, build_combo_config, get_combo_spec
 from .sensitivity import (
     FACTOR_META,
@@ -298,7 +298,7 @@ def _cached_html_bytes(
         life_res = analyze_project_year_life(res, year=life_year, dod_exponent=dod_exponent)
     except (KeyError, ValueError):
         life_res = None
-    pol_obj = get_official_policy(policy_key) if policy_key and policy_key in OFFICIAL_POLICIES else None
+    pol_obj = get_official_policy(policy_key) if policy_key and policy_key in ALL_POLICIES else None
     html_str = build_html_report(res, financing_report=fin_rep, bill_result=bill_res, life_analysis=life_res, policy=pol_obj, extra_tables=extra_tables)
     return html_str.encode("utf-8")
 
@@ -559,13 +559,13 @@ def _render_sidebar() -> None:
             help=spec.description,
         )
 
-    with st.sidebar.expander("🏛️ 官方分时电价政策模板（4 省现行）", expanded=False):
+    with st.sidebar.expander("🏛️ 分时电价政策模板（4省现行 + 对照/历史）", expanded=False):
         st.caption("时段划分与浮动比例源自官方政策文件；绝对电价由下方基数计算（默认值为演示参数，非官方当月代理购电价）。")
-        ordered_pol_keys = [k for k in ("sd_2026_68", "zj_2026_112", "gd_2021_331", "js_2024_574") if k in OFFICIAL_POLICIES]
+        ordered_pol_keys = list(ALL_POLICIES.keys())
         st.selectbox(
             "选择省份官方政策",
             options=ordered_pol_keys,
-            format_func=lambda k: f"{OFFICIAL_POLICIES[k].province}（{OFFICIAL_POLICIES[k].document_number}）",
+            format_func=lambda k: ALL_POLICIES[k].short_label,
             key="official_policy_selector",
         )
         st.number_input(
@@ -587,7 +587,7 @@ def _render_sidebar() -> None:
             help="按公式 P = B×k + C 计算。若 B 直接填到户平段电价（如山东口径），C 建议填 0；若 B 填代理购电价格基数，C 可填输配电价+政府基金等固定部分（演示默认 0.10）。",
         )
         st.button("载入官方政策时段与比例", key="btn_load_official_policy", on_click=_cb_load_official_policy, width="stretch")
-        st.caption("载入保留当前电池/负荷/投资参数，自动匹配时间步长（江苏 30 分钟，其余 60 分钟）与充放电标签。")
+        st.caption("载入保留当前电池/负荷/投资参数，自动匹配政策时间步长（现行 4 省基准为 60 分钟，含半点边界的工业/对照/历史情景为 30 分钟）与充放电标签。")
 
     with st.sidebar.expander("导入 / 导出 JSON 配置", expanded=False):
         st.file_uploader("上传项目 JSON 配置", type=["json"], key="json_uploader")
@@ -1830,8 +1830,8 @@ def _render_v030_deep_analysis_tab(tabs: list[Any], result: ProjectResult | None
             d1, d2 = st.columns([2, 1])
             d1.selectbox(
                 "查看政策详情",
-                options=[k for k in ("sd_2026_68", "zj_2026_112", "gd_2021_331", "js_2024_574") if k in OFFICIAL_POLICIES],
-                format_func=lambda k: f"{OFFICIAL_POLICIES[k].province} — {OFFICIAL_POLICIES[k].document_number}",
+                options=list(ALL_POLICIES.keys()),
+                format_func=lambda k: f"{ALL_POLICIES[k].short_label} — {ALL_POLICIES[k].document_number}",
                 key="pol_lib_key",
             )
             d2.button("将此政策载入当前测算", key="btn_load_lib_policy", on_click=_cb_load_lib_policy, type="primary", width="stretch")
@@ -1893,7 +1893,7 @@ def _render_export_tab(tabs: list[Any], result: ProjectResult | None, config: Si
             exp_dod_k = float(st.session_state.get("v3_dod_exponent", 1.0))
             exp_life_res = _cached_life(cfg_json, exp_life_yr, exp_dod_k) if exp_years else None
             exp_policy_key = next(
-                (pk for pk, po in OFFICIAL_POLICIES.items() if po.document_number in (r_cfg.tariff_source_note or "")),
+                (pk for pk, po in ALL_POLICIES.items() if po.document_number in (r_cfg.tariff_source_note or "")),
                 None,
             )
             extra_tables.update(

@@ -25,6 +25,7 @@ from .financing import (
 )
 from .html_report import build_html_report
 from .policy_tariffs import (
+    ALL_POLICIES,
     OFFICIAL_POLICIES,
     get_official_policy,
     policy_annual_hours,
@@ -220,7 +221,7 @@ def build_extended_tables(
     if life_analysis is not None:
         tables["雨流寿命指标"] = life_summary_df(life_analysis)
         tables["DOD寿命分箱分布"] = life_analysis.dod_bins_df
-    if policy_key is not None and policy_key in OFFICIAL_POLICIES:
+    if policy_key is not None and policy_key in ALL_POLICIES:
         tables["政策浮动系数表"] = policy_ratios_table(policy_key, policy_b, policy_c)
     return tables
 

@@ -154,16 +154,40 @@ def repo_extra_checks(data: dict) -> None:
 
     by_id = {s["id"]: s for s in data["sources"]}
     sys.path.insert(0, str(ROOT / "src"))
-    from bess_arbitrage.policy_tariffs import OFFICIAL_POLICIES
+    from bess_arbitrage.policy_tariffs import (
+        ALL_POLICIES,
+        COMPARISON_POLICIES,
+        INDUSTRIAL_315_POLICIES,
+        OFFICIAL_POLICIES,
+        get_official_policy,
+        policy_annual_hours,
+    )
 
-    for sid in ("sd_2026_68", "zj_2026_112", "gd_2021_331", "js_2024_574"):
+    assert set(OFFICIAL_POLICIES) == {"sd_2026_68", "zj_2026_112", "gd_2021_331", "js_2025_426"}
+    for sid in ("sd_2026_68", "zj_2026_112", "gd_2021_331", "js_2025_426"):
         mv = by_id[sid]["model_values"]
         pol = OFFICIAL_POLICIES[mv["policy_key"]]
+        assert by_id[sid]["verification_status"] == "已复核" and by_id[sid]["used_in_model"] is True
         for k, v in mv["ratios"].items():
             assert abs(float(pol.ratios[k]) - v) < 1e-12, f"{sid} 比例 {k} 与来源表不一致"
         if "annual_hour_limits" in mv:
             for hk, hv in mv["annual_hour_limits"].items():
                 assert pol.reference_checks["annual_hour_limits"][hk] == hv
+
+    # 对照政策库（4 省）与 315 工业专属情景与代码实时对账，仅作模板参照不进默认基准
+    for dct in (COMPARISON_POLICIES, INDUSTRIAL_315_POLICIES):
+        for pk, pol in dct.items():
+            it = by_id[pk]
+            assert it["model_values"]["policy_key"] == pk
+            for k, v in it["model_values"]["ratios"].items():
+                assert abs(float(pol.ratios[k]) - v) < 1e-12, f"{pk} 对照比例与来源表不一致"
+            assert it["used_in_model"] is False
+
+    # 历史 574 政策存于 HISTORICAL_POLICIES，通过统一查询接口对账
+    _h574 = get_official_policy("js_2024_574")
+    assert "js_2024_574" not in OFFICIAL_POLICIES and "js_2024_574" in ALL_POLICIES
+    for k, v in by_id["js_2024_574"]["model_values"]["ratios"].items():
+        assert abs(float(_h574.ratios[k]) - v) < 1e-12, f"js_2024_574 历史比例 {k} 不一致"
     disc_src = (ROOT / "src" / "bess_arbitrage" / "models.py").read_text(encoding="utf-8")
     assert "discount_rate: float = 0.08" in disc_src
     assert by_id["demo_finance_discount"]["model_values"]["discount_rate"] == 0.08
@@ -252,6 +276,89 @@ def repo_extra_checks(data: dict) -> None:
     _otmv = _bmap["ote_dayahead_mirror_csv_202606"]["model_values"]
     assert len(_prices) == _otmv["n_hours"] == 672
     assert min(_prices) == _otmv["min_price_eur_mwh"] and max(_prices) == _otmv["max_price_eur_mwh"]
+
+    # BEGIN batch-2 storage & policy benchmark hard checks
+    import json as _json
+    import re as _re
+
+    from bess_arbitrage.models import BatteryParams
+    from bess_arbitrage.storage_benchmarks import (
+        CNESA_2025_10_COST_TIERS,
+        NREL_ATB_2025_RTE,
+        evaluate_rte_sensitivity,
+    )
+
+    # (a) 核心源码文件 SHA-256 完整性对账（改源码字节即拦截）
+    ci = data.get("code_integrity") or {}
+    assert set(ci) == {
+        "src/bess_arbitrage/policy_tariffs.py",
+        "src/bess_arbitrage/storage_benchmarks.py",
+    }, "code_integrity 键集合不符"
+    for rel, expected_sha in ci.items():
+        actual_sha = _hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
+        assert actual_sha == expected_sha, f"{rel} 源码 SHA-256 与 manifest code_integrity 不一致"
+
+    # (b) 江苏 426 现行政策关键参数与时段年度小时对账
+    js426 = by_id["js_2025_426"]
+    assert js426["verification_status"] == "已复核" and js426["used_in_model"] is True
+    pol426 = OFFICIAL_POLICIES["js_2025_426"]
+    assert pol426.slot_minutes == 60 and pol426.ratios == {"峰": 1.8, "平": 1.0, "谷": 0.35}
+    h426 = policy_annual_hours("js_2025_426", calendar_year=2025)
+    for hk, hv in js426["model_values"]["annual_hours"].items():
+        assert h426[hk] == hv, f"江苏 426 {hk} 年度小时与实时展开不符"
+
+    # (c) 包 1 指定的 18 条待核验政策全部齐套、一律待核验且 used_in_model=False
+    pkg1_pending_ids = {
+        "ndrc_2026_1077_transmission_pending", "js_552_transmission_pending", "js_2027_retail_11_pending",
+        "ah_25_2026_pending", "hebei_south_tou_pending", "shanxi_tou_reform_pending",
+        "mengxi_tou_pending", "mengdong_tou_pending", "liaoning_tou_reform_pending",
+        "jilin_tou_reform_pending", "hubei_tou_reform_pending", "chongqing_tou_reform_pending",
+        "hunan_tou_docno_pending", "hlj_2024_291_pending", "henan_2024_283_pending",
+        "guizhou_481_47_tou_pending", "yunnan_2026_51_tou_pending", "shaanxi_2027_followup_tou_pending",
+    }
+    assert pkg1_pending_ids.issubset(set(_bmap.keys())), "包1待核验条目缺失"
+    for pid in pkg1_pending_ids:
+        assert _bmap[pid]["verification_status"] == "待核验", f"{pid} 不得标已复核"
+        assert _bmap[pid]["used_in_model"] is False, f"{pid} 禁止进基准模型"
+    # 552 专属输配底盘条目不得携带政策时段模板键
+    mv552 = _bmap["js_552_transmission_pending"]["model_values"]
+    assert "policy_key" not in mv552 and "ratios" not in mv552
+
+    # (d) 通用纪律：待核验一律不进模型；政府与商业来源许可字段严禁误标 CC BY
+    for s in data["sources"]:
+        if s["verification_status"] == "待核验":
+            assert s["used_in_model"] is False, f"待核验条目 {s['id']} 不得 used_in_model=True"
+        assert not _re.search(r"cc[\s\-_]*by", str(s["license"]), flags=_re.I), f"{s['id']} license 误标 CC BY"
+
+    # (e) NREL ATB 2025 RTE 中心、BatteryParams 默认效率与 RTE 敏感性实测 NPV 对账
+    nrel_it = by_id["nrel_atb_2025_bess_rte"]
+    assert nrel_it["verification_status"] == "已复核" and nrel_it["used_in_model"] is True
+    nrel_mv = nrel_it["model_values"]
+    assert BatteryParams().round_trip_efficiency == nrel_mv["rte"] == NREL_ATB_2025_RTE == 0.85
+    assert nrel_mv["life_years"] == 15.0 and nrel_mv["fom_pct"] == 0.04
+    live_rte = evaluate_rte_sensitivity("js_2025_426")
+    assert [round(r["rte"], 4) for r in live_rte] == [round(x, 4) for x in nrel_mv["sensitivity_rte_points"]]
+    for lr, mv_npv in zip(live_rte, nrel_mv["sensitivity_npvs_wan"], strict=True):
+        assert abs(lr["npv_wan"] - float(mv_npv)) < 1e-6, f"RTE={lr['rte']} 敏感性 NPV 与 manifest 记录不一致"
+
+    # (f) CNESA 三层造价参数对账
+    cn_mv = by_id["cnesa_2025_10_bess_cost_tiers"]["model_values"]
+    _sys_t = CNESA_2025_10_COST_TIERS["system_device"]
+    _epc_t = CNESA_2025_10_COST_TIERS["epc_turnkey"]
+    assert cn_mv["4h_system_mean_cny_kwh"] == _sys_t["4h_mean_cny_per_kwh"]
+    assert cn_mv["4h_system_low_cny_kwh"] == _sys_t["4h_low_cny_per_kwh"]
+    assert cn_mv["4h_epc_mean_cny_kwh"] == _epc_t["4h_mean_cny_per_kwh"]
+    assert cn_mv["4h_epc_high_cny_kwh"] == _epc_t["4h_high_cny_per_kwh"]
+
+    # (g) 弃用具体数值禁写检查（连否定句中也不出现审核明令弃用的数值）
+    raw_txt = _json.dumps(data, ensure_ascii=False)
+    for banned_literal in ("0.3" + "\u2013" + "0.5", "0.3" + "-" + "0.5", "1.72" + ":1:" + "0.45"):
+        assert banned_literal not in raw_txt, f"来源表出现禁写数字 {banned_literal}"
+
+    # (h) README 同步包含 426 政策、RTE 中心、storage_benchmarks 及源码 SHA-256 指纹
+    _readme_txt = README_PATH.read_text(encoding="utf-8")
+    for token in ("苏发改价格发〔2025〕426号", "NREL ATB 2025", "storage_benchmarks.py", *ci.values()):
+        assert token in _readme_txt, f"README 缺少政策/源码绑定要素：{token}"
 
 
 def _replace_or_insert_block(readme_text: str, full_block: str, anchor_h2: str) -> str:

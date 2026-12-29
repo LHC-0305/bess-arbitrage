@@ -127,11 +127,11 @@ def test_data_sources_manifest_offline_check_and_policy_reconciliation() -> None
     assert proc.returncode == 0, proc.stdout + proc.stderr
     assert "DATA_SOURCE_CHECK_PASS" in proc.stdout
 
-    from bess_arbitrage.policy_tariffs import OFFICIAL_POLICIES
+    from bess_arbitrage.policy_tariffs import OFFICIAL_POLICIES, get_official_policy
 
     data = json.loads((root / "docs" / "data_sources.json").read_text(encoding="utf-8"))
     by_id = {s["id"]: s for s in data["sources"]}
-    for sid in ("sd_2026_68", "zj_2026_112", "gd_2021_331"):
+    for sid in ("sd_2026_68", "zj_2026_112", "gd_2021_331", "js_2025_426"):
         item = by_id[sid]
         assert item["verification_status"] == "已复核" and item["used_in_model"] is True
         for pk, pv in item["model_values"]["ratios"].items():
@@ -142,11 +142,24 @@ def test_data_sources_manifest_offline_check_and_policy_reconciliation() -> None
     js_item = by_id["js_2024_574"]
     assert js_item["verification_status"] == "待核验"
     assert js_item["used_in_model"] is False
-    assert "426号" in js_item["evidence_note"] or "426" in js_item["evidence_note"]
+    assert "426" in js_item["evidence_note"]
+    assert "js_2024_574" not in OFFICIAL_POLICIES
     for pk, pv in js_item["model_values"]["ratios"].items():
-        assert OFFICIAL_POLICIES[js_item["model_values"]["policy_key"]].ratios[pk] == pytest.approx(
-            pv
-        )
+        assert get_official_policy(js_item["model_values"]["policy_key"]).ratios[pk] == pytest.approx(pv)
+    # 包1指定18条待核验与 NREL 效率中心一致性
+    for pid in (
+        "ndrc_2026_1077_transmission_pending", "js_552_transmission_pending", "js_2027_retail_11_pending",
+        "ah_25_2026_pending", "hebei_south_tou_pending", "shanxi_tou_reform_pending",
+        "mengxi_tou_pending", "mengdong_tou_pending", "liaoning_tou_reform_pending",
+        "jilin_tou_reform_pending", "hubei_tou_reform_pending", "chongqing_tou_reform_pending",
+        "hunan_tou_docno_pending", "hlj_2024_291_pending", "henan_2024_283_pending",
+        "guizhou_481_47_tou_pending", "yunnan_2026_51_tou_pending", "shaanxi_2027_followup_tou_pending",
+    ):
+        assert by_id[pid]["verification_status"] == "待核验" and by_id[pid]["used_in_model"] is False
+    assert by_id["nrel_atb_2025_bess_rte"]["model_values"]["rte"] == pytest.approx(0.85)
+    assert by_id["nrel_atb_2025_bess_rte"]["used_in_model"] is True
+    for s in data["sources"]:
+        assert "CC BY" not in s["license"] and "cc-by" not in s["license"].lower()
     assert by_id["pending_tou_exit_date"]["verification_status"] == "待核验"
     assert by_id["pending_tou_exit_date"]["used_in_model"] is False
 

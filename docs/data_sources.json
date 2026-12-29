@@ -532,7 +532,7 @@
     },
     {
       "id": "js_2025_5_mechanism_price_bg",
-      "name": "江苏省新能源上网电价市场化改革实施方案（苏发改价格发〔2025〕5号）",
+      "name": "江苏省新能源上网电价市场化改革实施方案（苏发改规发〔2025〕5号）",
       "metric_or_scope": "政策背景边界参照（非分时浮动价格模板）",
       "value": "存量项目机制电价参照燃煤基准价 0.391 元/kWh；增量竞价执行（1208 竞价结果另列待核验）",
       "unit": "元/kWh",
@@ -543,7 +543,7 @@
       "download_method": "官方网页阅读核验",
       "verification_status": "已复核",
       "used_in_model": false,
-      "evidence_note": "江苏省人民政府公报官方页面已核（与426号文V2G反送电参照0.391元/kWh口径一致）。上网侧机制电价与用户侧分时浮动严格分离，不进分时套利基准。",
+      "evidence_note": "江苏省人民政府公报官方页面已核（与426号文V2G反送电参照0.391元/kWh口径一致）。上网侧机制电价与用户侧分时浮动严格分离，不进分时套利基准。；文号按江苏省政府公报原文核正为 苏发改规发〔2025〕5号（省发展改革委规范性文件）",
       "model_values": {
         "used_in_baseline": false,
         "boundary_only": true
@@ -659,7 +659,7 @@
       "id": "sungrow_pt2_rte_upper_ref",
       "name": "阳光电源 PowerTitan 2.0 产品白皮书性能上沿",
       "metric_or_scope": "4h 方案额定往返效率上限与电芯温差/性能寿命",
-      "value": "4h RTE 最高 92.5%、电芯温差 ≤2.5℃、20 年性能寿命",
+      "value": "4h RTE 官方白皮书标称最高 92.5%（早期市场口径 89.5% 存在版本冲突）；电芯温差 ≤2.5℃、20 年性能寿命",
       "unit": "（厂商产品规格上限）",
       "source_org": "阳光电源（Sungrow）",
       "url": "https://us.sungrowpower.com/upload/file/20240821/PowerTitan%202%20WhitePaper.pdf",
@@ -668,7 +668,7 @@
       "download_method": "厂商官网公开白皮书 PDF 查阅",
       "verification_status": "已复核",
       "used_in_model": false,
-      "evidence_note": "厂商官方英文白皮书 PDF 原文核对 “round-trip efficiency (RTE) up to 92.5% ... for 4 hour solution”、“Cell temperature difference ≤ 2.5°C”、“20-year system performance life”。注：该数值为特定厂商产品最优工况上沿，与行业早期发布宣传口径（曾标 89.5%）存在版本口径差异；仅作 RTE 敏感性上沿参考，不进默认基准效率（默认基准取 NREL 85%）。",
+      "evidence_note": "厂商官方英文白皮书 PDF 原文核对 “round-trip efficiency (RTE) up to 92.5% ... for 4 hour solution”、“Cell temperature difference ≤ 2.5°C”、“20-year system performance life”。注：该数值为特定厂商产品最优工况上沿，与行业早期发布宣传口径（曾标 89.5%）存在版本口径差异；仅作 RTE 敏感性上沿参考，不进默认基准效率（默认基准取 NREL 85%）。；口径冲突说明：部分早期资料转述 PowerTitan 系列 4h 效率为 89.5%，与阳光电源官方 2024 白皮书标称 up to 92.5% 存在差异冲突，本仓仅采用官方白皮书原页可核的 92.5% 作厂商特定工况上沿对照（不进默认模型效率），89.5% 不采用",
       "model_values": {
         "rte_upper_ref": 0.925,
         "cell_temp_diff_max_c": 2.5,
@@ -1138,10 +1138,58 @@
         "single_case_only": true
       },
       "is_point_in_time": false
+    },
+    {
+      "id": "js_426_single_ge100_policy",
+      "name": "江苏426号单一制分时电价比例（100千伏安及以上）",
+      "metric_or_scope": "单一制≥100kVA 高峰上浮70%（比例1.70）、平段1.00、低谷下浮65%（比例0.35），以用户购电价格作为平段电价上下浮动；尖峰深谷仅适用315kVA及以上工业",
+      "value": "峰1.70 / 平1.00 / 谷0.35",
+      "unit": "浮动比例",
+      "source_org": "江苏省发展和改革委员会",
+      "url": "https://fzggw.jiangsu.gov.cn/art/2025/4/30/art_284_11557001.html",
+      "version_or_date": "苏发改价格发〔2025〕426号（2025-06-01起执行）",
+      "license": "政府公开规范性文件（引用文号与浮动比例，未标开放内容许可）",
+      "download_method": "江苏省发改委官网政策原文页公开阅读下载",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "经 pandas 实读官方附表原页确认：单一制100千伏安及以上峰1.7/平1/谷0.35；对应仓内 SINGLE_PART_POLICIES['js_2025_426_single_ge100'] 独立模板，不进两部制默认基准",
+      "is_point_in_time": true,
+      "boundary": "仅作单一制用户独立政策模板，不替代默认两部制基准（OFFICIAL_POLICIES 保持4项），比例引用政府文件不标开放内容许可",
+      "model_values": {
+        "peak_ratio": 1.7,
+        "flat_ratio": 1.0,
+        "valley_ratio": 0.35,
+        "capacity_class_kva": ">=100",
+        "policy_key": "js_2025_426_single_ge100"
+      }
+    },
+    {
+      "id": "js_426_single_lt100_policy",
+      "name": "江苏426号单一制分时电价比例（100千伏安以下）",
+      "metric_or_scope": "单一制<100kVA 高峰上浮60%（比例1.60）、平段1.00、低谷下浮65%（比例0.35），以用户购电价格作为平段电价上下浮动；不叠加工业尖峰深谷",
+      "value": "峰1.60 / 平1.00 / 谷0.35",
+      "unit": "浮动比例",
+      "source_org": "江苏省发展和改革委员会",
+      "url": "https://fzggw.jiangsu.gov.cn/art/2025/4/30/art_284_11557001.html",
+      "version_or_date": "苏发改价格发〔2025〕426号（2025-06-01起执行）",
+      "license": "政府公开规范性文件（引用文号与浮动比例，未标开放内容许可）",
+      "download_method": "江苏省发改委官网政策原文页公开阅读下载",
+      "verification_status": "已复核",
+      "used_in_model": false,
+      "evidence_note": "经 pandas 实读官方附表原页确认：单一制100千伏安以下峰1.6/平1/谷0.35；对应仓内 SINGLE_PART_POLICIES['js_2025_426_single_lt100'] 独立模板",
+      "is_point_in_time": true,
+      "boundary": "仅作100kVA以下单一制用户独立政策模板，不进默认两部制基准，比例引用政府文件不标开放内容许可",
+      "model_values": {
+        "peak_ratio": 1.6,
+        "flat_ratio": 1.0,
+        "valley_ratio": 0.35,
+        "capacity_class_kva": "<100",
+        "policy_key": "js_2025_426_single_lt100"
+      }
     }
   ],
   "code_integrity": {
-    "src/bess_arbitrage/policy_tariffs.py": "1b2bf279219fdbc76cd4b0b332a464b77b24b7afb48e788b3f2021440e136324",
+    "src/bess_arbitrage/policy_tariffs.py": "955590b169a1993c6088072c041e3beb25be60c87e7ec9a96c99317058919deb",
     "src/bess_arbitrage/storage_benchmarks.py": "47fd9b051def0aefdfacaeb9eb5aa4c8e54b7b196e3cfe32ea48e3662714cfda"
   }
 }

@@ -551,12 +551,94 @@ HISTORICAL_POLICIES: dict[str, OfficialPolicy] = {
     ),
 }
 
+
+# 江苏 426 号文单一制分时电价独立模板（与两部制基准分离，不进 OFFICIAL_POLICIES 默认基准）
+# 依据苏发改价格发〔2025〕426号官方表3及注：以用户购电价格作为平段电价并以此为基础上下浮动；
+# 100千伏安及以上单一制：峰上浮70%（1.70）、谷下浮65%（0.35）；
+# 100千伏安以下单一制：峰上浮60%（1.60）、谷下浮65%（0.35）。
+# 尖峰/深谷法定适用315千伏安及以上工业用户，单一制通用模板不叠加尖峰或深谷。
+SINGLE_PART_POLICIES: dict[str, OfficialPolicy] = {
+    "js_2025_426_single_ge100": OfficialPolicy(
+        key="js_2025_426_single_ge100",
+        province="江苏省",
+        short_label="江苏426·单一制≥100kVA",
+        document_number="苏发改价格发〔2025〕426号",
+        title="省发展改革委关于优化工商业分时电价结构促进新能源消纳降低企业用电成本支持经济社会发展的通知",
+        effective_date="2025-06-01",
+        validity_status="现行有效（单一制100千伏安及以上通用模板）",
+        scope_note="执行工商业单一制电价且变压器容量100千伏安及以上的用户；与两部制工业基准模板相互独立",
+        base_float_note=(
+            "官方原文：“以用户购电价格作为平段电价，并以此为基础上下浮动”；"
+            "单一制100千伏安及以上高峰上浮70%（比例1.70）、低谷下浮65%（比例0.35）。"
+            "模型演示基数 B=0.60 元/kWh 为用户购电价格演示拆分，非官方当月公告购电价格。"
+        ),
+        ratios={"峰": 1.7, "平": 1.0, "谷": 0.35},
+        segments=(
+            PolicySegment((1, 2, 6, 7, 8, 12), "谷", "00:00", "06:00"),
+            PolicySegment((1, 2, 6, 7, 8, 12), "谷", "11:00", "13:00"),
+            PolicySegment((1, 2, 6, 7, 8, 12), "峰", "14:00", "22:00"),
+            PolicySegment((3, 4, 5, 9, 10, 11), "谷", "02:00", "06:00"),
+            PolicySegment((3, 4, 5, 9, 10, 11), "谷", "10:00", "14:00"),
+            PolicySegment((3, 4, 5, 9, 10, 11), "峰", "15:00", "22:00"),
+        ),
+        source_urls=(
+            "https://fzggw.jiangsu.gov.cn/art/2025/4/30/art_284_11557001.html",
+            "https://www.jiangsu.gov.cn/art/2025/11/18/art_64797_11676529.html",
+        ),
+        related_documents=("苏发改价格发〔2025〕426号表3（单一制分时电价浮动比例）",),
+        slot_minutes=60,
+        simplifications_note=(
+            "① 时段划分沿用426号官方时段；基数为官方原文“用户购电价格（平段电价）”，模型 B/C 为演示参数非当月公告值；"
+            "② 尖峰与深谷法定仅适用315千伏安及以上工业用户，本单一制通用模板不叠加尖峰/深谷；"
+            "③ 春节、“五一”、国庆节深谷安排以国家公布放假日期及官方通知为准，静态模板未展开。"
+        ),
+        reference_checks={"peak_ratio": 1.7, "valley_ratio": 0.35, "summer_peak_hours": 8.0},
+    ),
+    "js_2025_426_single_lt100": OfficialPolicy(
+        key="js_2025_426_single_lt100",
+        province="江苏省",
+        short_label="江苏426·单一制<100kVA",
+        document_number="苏发改价格发〔2025〕426号",
+        title="省发展改革委关于优化工商业分时电价结构促进新能源消纳降低企业用电成本支持经济社会发展的通知",
+        effective_date="2025-06-01",
+        validity_status="现行有效（单一制100千伏安以下通用模板）",
+        scope_note="执行工商业单一制电价且变压器容量100千伏安以下的用户",
+        base_float_note=(
+            "官方原文：“以用户购电价格作为平段电价，并以此为基础上下浮动”；"
+            "单一制100千伏安以下高峰上浮60%（比例1.60）、低谷下浮65%（比例0.35）。"
+            "模型演示基数 B=0.60 元/kWh 为用户购电价格演示拆分，非官方当月公告购电价格。"
+        ),
+        ratios={"峰": 1.6, "平": 1.0, "谷": 0.35},
+        segments=(
+            PolicySegment((1, 2, 6, 7, 8, 12), "谷", "00:00", "06:00"),
+            PolicySegment((1, 2, 6, 7, 8, 12), "谷", "11:00", "13:00"),
+            PolicySegment((1, 2, 6, 7, 8, 12), "峰", "14:00", "22:00"),
+            PolicySegment((3, 4, 5, 9, 10, 11), "谷", "02:00", "06:00"),
+            PolicySegment((3, 4, 5, 9, 10, 11), "谷", "10:00", "14:00"),
+            PolicySegment((3, 4, 5, 9, 10, 11), "峰", "15:00", "22:00"),
+        ),
+        source_urls=(
+            "https://fzggw.jiangsu.gov.cn/art/2025/4/30/art_284_11557001.html",
+            "https://www.jiangsu.gov.cn/art/2025/11/18/art_64797_11676529.html",
+        ),
+        related_documents=("苏发改价格发〔2025〕426号表3（单一制分时电价浮动比例）",),
+        slot_minutes=60,
+        simplifications_note=(
+            "① 时段划分沿用426号官方时段；基数为官方原文“用户购电价格（平段电价）”，模型 B/C 为演示参数非当月公告值；"
+            "② 尖峰与深谷法定仅适用315千伏安及以上工业用户，本单一制通用模板不叠加尖峰/深谷；"
+            "③ 春节、“五一”、国庆节深谷安排以国家公布放假日期及官方通知为准，静态模板未展开。"
+        ),
+        reference_checks={"peak_ratio": 1.6, "valley_ratio": 0.35, "summer_peak_hours": 8.0},
+    ),
+}
+
 # 全量政策索引（支持政策比例查询、配置构建与历史复算；OFFICIAL_POLICIES 本身严格保持 4 省现行基准）
 ALL_POLICIES: dict[str, OfficialPolicy] = {
     **OFFICIAL_POLICIES,
     **INDUSTRIAL_315_POLICIES,
     **COMPARISON_POLICIES,
     **HISTORICAL_POLICIES,
+    **SINGLE_PART_POLICIES,
 }
 
 

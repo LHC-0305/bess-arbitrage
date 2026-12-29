@@ -20,6 +20,7 @@ from bess_arbitrage.policy_tariffs import (
     HISTORICAL_POLICIES,
     INDUSTRIAL_315_POLICIES,
     OFFICIAL_POLICIES,
+    SINGLE_PART_POLICIES,
     build_policy_rules,
     build_policy_type_grid,
     get_official_policy,
@@ -72,9 +73,10 @@ def test_policy_library_registry_and_metadata() -> None:
     # 政策库分层完整性：4 省现行基准与对照库/315工业库/历史库互不混用
     assert set(ALL_POLICIES) == (
         set(OFFICIAL_POLICIES) | set(INDUSTRIAL_315_POLICIES) | set(COMPARISON_POLICIES) | set(HISTORICAL_POLICIES)
+        | set(SINGLE_PART_POLICIES)
     )
     assert len(ALL_POLICIES) == (
-        len(OFFICIAL_POLICIES) + len(INDUSTRIAL_315_POLICIES) + len(COMPARISON_POLICIES) + len(HISTORICAL_POLICIES)
+        len(OFFICIAL_POLICIES) + len(INDUSTRIAL_315_POLICIES) + len(COMPARISON_POLICIES) + len(HISTORICAL_POLICIES) + len(SINGLE_PART_POLICIES)
     )
     assert set(COMPARISON_POLICIES) == {"bj_2023_11", "jibei_2025_1275", "sx_2025_1034", "xj_2023_11"}
     assert set(INDUSTRIAL_315_POLICIES) == {"js_2025_426_ind315"}
@@ -358,3 +360,26 @@ def test_policy_to_config_runs_lp_and_preserves_non_tariff_params(key: str, scen
         < res.metrics["actual_ac_round_trip_efficiency"]
         <= cfg.battery.round_trip_efficiency + 1e-6
     )
+
+
+def test_jiangsu_single_part_templates_ratios_and_independence():
+    """江苏 426 单一制独立模板：官方浮动比例、购电价格基数与不叠加尖峰深谷边界。"""
+    from bess_arbitrage.policy_tariffs import build_policy_type_grid
+
+    assert len(OFFICIAL_POLICIES) == 4
+    assert all(k not in OFFICIAL_POLICIES for k in SINGLE_PART_POLICIES)
+    g100 = get_official_policy("js_2025_426_single_ge100")
+    l100 = get_official_policy("js_2025_426_single_lt100")
+    assert g100.ratios["峰"] == pytest.approx(1.7) and g100.ratios["谷"] == pytest.approx(0.35)
+    assert l100.ratios["峰"] == pytest.approx(1.6) and l100.ratios["谷"] == pytest.approx(0.35)
+    assert "用户购电价格作为平段电价" in g100.base_float_note
+    assert "尖峰" not in g100.ratios and "深谷" not in l100.ratios
+    grid_ge = build_policy_type_grid(g100)
+    # 夏冬 14:00-22:00 为峰（1.7），22:00 后回归平段（不叠加尖峰），11:00-13:00 为谷（0.35）
+    assert grid_ge[7][14] == ("峰", pytest.approx(1.7))
+    assert grid_ge[7][22][1] == pytest.approx(1.0)
+    assert grid_ge[7][11][1] == pytest.approx(0.35)
+    grid_lt = build_policy_type_grid(l100)
+    assert grid_lt[3][16][1] == pytest.approx(1.6)
+    cfg = policy_to_config("js_2025_426_single_lt100")
+    assert cfg.dispatch.interval_minutes == 60 and cfg.tariff_is_official is False

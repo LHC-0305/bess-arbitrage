@@ -387,7 +387,8 @@ def check_all() -> str:
         "README 来源表与 docs/data_sources.json 不一致，请运行 --update-readme"
     )
 
-    # 测试规模声明防漂移：README 三处用例数须与已验证全量收集数 648 一致
+    # 测试规模字符串锁边界说明：以下断言仅锁定 README 三处用例数文本声明彼此一致、防止局部漏改；
+    # 字符串锁本身不等于运行时实测收集证明，真实收集数与通过数须以独占全量 pytest 运行日志汇总行为准。
     assert 'pytest-648%20passed' in readme and '**648 项**测试用例' in readme and '648 项 pytest 用例' in readme, 'README 测试数声明未同步为 648'
     assert '647 项' not in readme and 'pytest-647%20passed' not in readme, 'README 残留旧测试数 647'
     # 禁止本机绝对路径泄露

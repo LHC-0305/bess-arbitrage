@@ -3,7 +3,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
 [![CI](https://github.com/LHC-0305/bess-arbitrage/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LHC-0305/bess-arbitrage/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
-[![pytest](https://img.shields.io/badge/pytest-647%20passed-brightgreen)](tests/)
+[![pytest](https://img.shields.io/badge/pytest-648%20passed-brightgreen)](tests/)
 [![release](https://img.shields.io/badge/release-v0.1.0-blue)](CHANGELOG.md)
 
 <!-- BEGIN:QUICK_PITCH_60S -->
@@ -20,7 +20,7 @@
 
 > **一句话定位**：面向工商业储能与电力交易测算场景的纯 Python 工具——以 **HiGHS LP / MILP** 与规则双策略完成全年逐时充放电仿真，覆盖 **企业负荷防逆流、两部制需量协同、容量×时长配比寻优、投融资与税务账单对账、山东/浙江/广东/江苏 4 省现行已核官方分时比例（含江苏苏发改价格发〔2025〕426号）、现货滚动 MPC 与 CVaR 风险投标**，并提供 Streamlit 交互界面与离线可复算导出。
 
-> **数据与指标声明**：未特别注明官方文件的电价与负荷均为**演示/合成数据**（非现场实测结算账单）；模型指标以实际运行为准，所有核心结果表均与代码实时输出由 pytest 逐字锁定。当前全量 **647 项**测试用例、54 个测试文件。
+> **数据与指标声明**：未特别注明官方文件的电价与负荷均为**演示/合成数据**（非现场实测结算账单）；模型指标以实际运行为准，所有核心结果表均与代码实时输出由 pytest 逐字锁定。当前全量 **648 项**测试用例、54 个测试文件。
 
 ## 30 秒看懂这个项目（核心功能与性能速览）
 
@@ -2449,7 +2449,7 @@ python examples/demo_v050_modules.py --full
 
 ## 测试与质量保障
 
-- **测试规模**：`tests/` 下 **54 个测试文件、647 项 pytest 用例**（含能量守恒、现金流对账、36 个 README 自动表实时同源锁、冻结 JSON 幂等生成、CLI 快照重放与 Streamlit AppTest 端到端测试）。
+- **测试规模**：`tests/` 下 **54 个测试文件、648 项 pytest 用例**（含能量守恒、现金流对账、36 个 README 自动表实时同源锁、冻结 JSON 幂等生成、CLI 快照重放与 Streamlit AppTest 端到端测试）。
 - **复算与质量命令**：
 
 ```bash

@@ -383,8 +383,13 @@ def check_all() -> str:
     i = readme.index(BEGIN)
     j = readme.index(END, i) + len(END)
     assert readme[i:j] == expected_block, (
+
         "README 来源表与 docs/data_sources.json 不一致，请运行 --update-readme"
     )
+
+    # 测试规模声明防漂移：README 三处用例数须与已验证全量收集数 648 一致
+    assert 'pytest-648%20passed' in readme and '**648 项**测试用例' in readme and '648 项 pytest 用例' in readme, 'README 测试数声明未同步为 648'
+    assert '647 项' not in readme and 'pytest-647%20passed' not in readme, 'README 残留旧测试数 647'
     # 禁止本机绝对路径泄露
     assert ("/" + "home/user/") not in json.dumps(data, ensure_ascii=False), "来源表含本机绝对路径"
     slug = data.get("slug", "repo")

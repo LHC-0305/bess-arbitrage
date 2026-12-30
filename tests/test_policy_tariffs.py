@@ -140,6 +140,102 @@ def test_policy_library_registry_and_metadata() -> None:
     assert _period_at("xj_2023_11", 11, "19:30") == "尖峰"
     assert _period_at("xj_2023_11", 6, "14:30") == "深谷"
     assert _period_at("xj_2023_11", 5, "05:30") == "谷"
+    # 五省可选模板护栏断言（追加到现有测试函数内，保持测试总数不变）
+    from bess_arbitrage import province_templates as P
+
+    assert set(P.PROVINCE_TEMPLATE_KEYS) == {"sh_50", "zj_112", "gd_331", "sd_68", "ln_441"}
+    for k, tpl in P.PROVINCE_TEMPLATES.items():
+        for fld in ("province", "doc_no", "effective_from", "effective_to", "regulatory_period_version",
+                    "user_identity", "user_class", "voltage_level", "season_months", "holiday_rule",
+                    "segments", "floating_components", "capacity_charge", "source_url", "source_level", "verified", "schema_version"):
+            assert fld in tpl and tpl[fld] is not None, (k, fld)
+        assert tpl["capacity_charge"]["participates_in_tou_float"] is False
+        assert set(tpl["floating_components"].keys()) == {
+            "agency_price", "line_loss", "transmission_energy", "system_op", "capacity_compensation", "fund"
+        }
+        for m in range(1, 13):
+            slots = P.expand_half_hour_slots(k, m, user_class_group=tpl["user_class_groups"][0])
+            assert len(slots) == 48
+            assert slots[0][0] == "00:00" and slots[-1][1] == "24:00"
+            for idx, (s1, e1, _, _) in enumerate(slots):
+                if idx < 47:
+                    assert e1 == slots[idx + 1][0], (k, m, s1, e1, slots[idx + 1])
+
+    # 上海单一制无平段
+    for m in range(1, 13):
+        s_slots = P.expand_half_hour_slots("sh_50", m, user_class_group="single_part")
+        assert {x[2] for x in s_slots} == {"峰", "谷"}
+
+    # 浙江不双计：输配不浮动，代理购电价只加一次
+    zj_c = {"agency_price": 0.4, "line_loss": 0.01, "transmission_energy": 0.2, "system_op": 0.05, "fund": 0.03}
+    zj_r = P.compute_prices_from_components("zj_112", zj_c, "峰")
+    assert abs(zj_r["base_float"] - (0.4 + 0.01 + 0.05)) < 1e-12
+    assert abs(zj_r["non_float"] - (0.2 + 0.03)) < 1e-12
+    assert abs(zj_r["flat_price"] - (zj_r["non_float"] + zj_r["base_float"])) < 1e-12
+
+    # 上海快照两行回归（容差 1e-4，non_float 守恒且残差项注明只作校验）
+    sh_snap = P.PROVINCE_TEMPLATES["sh_50"]["snapshot_samples_2025_03"]
+    assert "列名未确认" in sh_snap["other_non_float_note"]
+    sh_c = {
+        "agency_price": sh_snap["agency_base_yuan_per_kwh"],
+        "transmission_energy": sh_snap["transmission_energy_yuan_per_kwh"],
+        "fund": sh_snap["fund_yuan_per_kwh"],
+        "other_non_float": sh_snap["other_non_float_yuan_per_kwh"],
+    }
+    nf_seen = set()
+    for row in sh_snap["rows"]:
+        for pt, pub in (("平", row["published_flat_yuan"]), ("峰", row["published_peak_yuan"]), ("谷", row["published_valley_yuan"])):
+            res = P.compute_prices_from_components("sh_50", sh_c, pt, user_identity=row["user_identity"], month=3)
+            assert abs(res["period_price"] - pub) <= 1e-4, (row["user_identity"], pt, res["period_price"], pub)
+        nf_seen.add(round(P.compute_prices_from_components("sh_50", sh_c, "平", user_identity=row["user_identity"], month=3)["non_float"], 10))
+    assert len(nf_seen) == 1 and abs(next(iter(nf_seen)) - 0.0752) < 1e-12
+
+    # 辽宁快照八行回归（容差 1e-6，制度浮动基数不被快照改写）
+    ln_tpl = P.PROVINCE_TEMPLATES["ln_441"]
+    assert ln_tpl["template_status"] == "experimental" and ln_tpl["verified"] is False and ln_tpl["base_conflict_unresolved"] is True
+    assert ln_tpl["floating_components"]["transmission_energy"] is True
+    ln_snap = ln_tpl["snapshot_2026_12"]
+    assert ln_snap["snapshot_month"] == "2026-12" and ln_snap["source_level"] == "层级B"
+    meta_ln = {"snapshot_month": "2026-12", "source_level": "层级B"}
+    for row in ln_snap["rows"]:
+        lc = {x: row[x] for x in ("agency_price", "line_loss", "transmission_energy", "system_op", "fund")}
+        for pt, pk in (("平", "flat_price"), ("峰", "published_peak_yuan"), ("谷", "published_valley_yuan"), ("尖峰", "published_tip_yuan")):
+            res = P.compute_prices_from_components("ln_441", lc, pt, use_snapshot_base=True, snapshot_meta=meta_ln)
+            assert abs(res["period_price"] - row[pk]) <= 1e-6, (row["voltage_level"], pt, res["period_price"], row[pk])
+        pk_v = P.compute_prices_from_components("ln_441", lc, "峰", use_snapshot_base=True, snapshot_meta=meta_ln)["period_price"]
+        vl_v = P.compute_prices_from_components("ln_441", lc, "谷", use_snapshot_base=True, snapshot_meta=meta_ln)["period_price"]
+        assert abs((pk_v - vl_v) - 0.301044) < 1e-6
+
+    # 节假日/高温覆盖护栏
+    assert all(x[2] != "深谷" for x in P.apply_special_overrides("sh_50", 5, holiday_deep_valley=True, is_large_industrial=False))
+    assert sum(1 for x in P.apply_special_overrides("sh_50", 5, holiday_deep_valley=True, is_large_industrial=True) if x[2] == "深谷") == 16
+    assert sum(1 for x in P.apply_special_overrides("zj_112", 7, holiday_deep_valley=True) if x[2] == "深谷") == 12
+    assert sum(1 for x in P.apply_special_overrides("gd_331", 5, is_high_temp=True) if x[2] == "尖峰") == 6
+    assert sum(1 for x in P.apply_special_overrides("gd_331", 5, is_high_temp=False) if x[2] == "尖峰") == 0
+
+    # 深圳套广东拦截（E-03 ⑦ 实证直接针对该断言块）
+    for bad_call in (
+        lambda: P.get_province_template("gd_331", city="深圳"),
+        lambda: P.get_province_template("gd_331", city="深圳市"),
+        lambda: P.compute_prices_from_components("gd_331", {"agency_price": 0.5, "transmission_energy": 0.2}, "峰", city="深圳", month=7),
+        lambda: P.compute_prices_from_components("gd_331", {"agency_price": 0.5, "transmission_energy": 0.2}, "峰", city="深圳市", month=7),
+    ):
+        with pytest.raises(ValueError):
+            bad_call()
+
+    # 直接交易身份拦截与未知身份报错
+    with pytest.raises(ValueError):
+        P.compute_prices_from_components("gd_331", {"agency_price": 0.5}, "峰", user_identity="direct_market", month=7)
+    with pytest.raises(ValueError):
+        P.get_province_template("gd_331", user_identity="not_a_valid_identity")
+
+    # 广东征求意见稿无参数泄漏：模板只保留 draft_lineage 文本线索，无 draft_params/ratios 字段
+    assert "draft_params" not in P.PROVINCE_TEMPLATES["gd_331"] and "draft_ratios" not in P.PROVINCE_TEMPLATES["gd_331"]
+    assert P.PROVINCE_TEMPLATES["gd_331"]["ratios"] == {"尖峰": 2.125, "峰": 1.7, "平": 1.0, "谷": 0.38}
+
+    # 江苏默认与头条 anti-drift（比例与默认基数锁）
+    js_pol = OFFICIAL_POLICIES["js_2025_426"]
+    assert js_pol.ratios == {"峰": 1.8, "平": 1.0, "谷": 0.35}
 
 def test_zhejiang_uses_current_112_not_abolished_21() -> None:
     zj = get_official_policy("zj_2026_112")

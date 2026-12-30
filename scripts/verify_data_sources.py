@@ -375,8 +375,11 @@ def _replace_or_insert_block(readme_text: str, full_block: str, anchor_h2: str) 
 def check_all() -> str:
     """执行离线全量校验，返回标准通过摘要字符串。"""
     data = load_data()
+    _check_jiangsu_headline_anti_drift()
     n_ver, n_demo, n_pend = validate_data(data)
     repo_extra_checks(data)
+    _check_b6_lfp_finance_locks(data)
+    _check_b6_province_template_locks(data)
     readme = README_PATH.read_text(encoding="utf-8")
     expected_block = render_full_block(data)
     assert BEGIN in readme and END in readme, "README 缺少 DATA_SOURCE_TABLE 标记块"
@@ -440,6 +443,240 @@ def main() -> None:
         online_probe()
     else:
         print(check_all())
+
+
+
+
+
+# --- 合并增量锚点、折现政策与五省可选模板守卫（离线校验） ---
+
+def _b6_load_src_module(mod_name: str):
+    import importlib
+    import sys
+    src_dir = str(ROOT / "src")
+    if src_dir not in sys.path:
+        sys.path.insert(0, src_dir)
+    return importlib.import_module(mod_name)
+
+
+def _check_jiangsu_headline_anti_drift() -> None:
+    """江苏 426 默认场景分项与头条 NPV anti-drift 守卫（优先于其他增量守卫执行）。"""
+    import inspect
+    pt = _b6_load_src_module("bess_arbitrage.policy_tariffs")
+    sb = _b6_load_src_module("bess_arbitrage.storage_benchmarks")
+    js = pt.OFFICIAL_POLICIES["js_2025_426"]
+    assert js.ratios == {"峰": 1.8, "平": 1.0, "谷": 0.35}, (
+        f"JS_HEADLINE_ANTI_DRIFT: js_2025_426 ratios 被改动: {js.ratios}"
+    )
+    sig = inspect.signature(sb.evaluate_rte_sensitivity)
+    fb = sig.parameters["floating_base_yuan_per_kwh"].default
+    fc = sig.parameters["fixed_component_yuan_per_kwh"].default
+    assert abs(float(fb) - 0.60) < 1e-12 and abs(float(fc) - 0.10) < 1e-12, (
+        f"JS_HEADLINE_ANTI_DRIFT: evaluate_rte_sensitivity 默认浮动/固定分项被改动: fb={fb}, fc={fc}"
+    )
+    rows = sb.evaluate_rte_sensitivity("js_2025_426", rte_points=(0.85,))
+    assert isinstance(rows, list) and len(rows) == 1, "JS_HEADLINE_ANTI_DRIFT: 敏感性返回结构异常"
+    npv_wan = rows[0]["npv_wan"]
+    assert abs(float(npv_wan) - 79.3849) < 1e-9, (
+        f"JS_HEADLINE_ANTI_DRIFT: 江苏头条 RTE=0.85 NPV 漂移: {npv_wan} != 79.3849"
+    )
+    readme = README_PATH.read_text(encoding="utf-8")
+    assert "79.38" in readme, "JS_HEADLINE_ANTI_DRIFT: README 头条 79.38 万元表述缺失"
+
+
+def _b6_scan_banned_tokens(text: str) -> None:
+    """扫描禁值/禁时段/计算器特征串；禁值以拼接构造避免源码自匹配。"""
+    banned_literals = [
+        "2.3%" + "/年",
+        "7" + "–" + "9/18" + "–" + "24",
+        "7" + "-" + "9/18" + "-" + "24",
+        "2" + "–" + "6/12" + "–" + "16",
+        "2" + "-" + "6/12" + "-" + "16",
+        "8" + "–" + "9%",
+        "8" + "-" + "9%",
+        "230" + "Ah",
+        "10" + "年至" + "70%",
+        "15" + "年末SOH" + "55.0%",
+    ]
+    for b in banned_literals:
+        assert b not in text, f"B6_BANNED_LITERAL_LEAK: 检出禁值/禁串片段 {b!r}"
+    import re
+    for pat in (r"(?<![\d.])45\.1(?!\d)", r"(?<![\d.])1\.5614(?!\d)"):
+        m = re.search(pat, text)
+        assert m is None, f"B6_BANNED_NUMBER_LEAK: 检出弃用独立数值 {m.group(0) if m else ''}"
+
+
+def _b6_check_repo_texts_banned() -> None:
+    roots = [ROOT / "docs", ROOT / "src", ROOT / "scripts", ROOT / "tests", ROOT / "examples"]
+    for root in roots:
+        if not root.exists():
+            continue
+        for p in root.rglob("*"):
+            if not p.is_file() or "__pycache__" in p.parts or ".git" in p.parts:
+                continue
+            if p.suffix not in (".py", ".md", ".json"):
+                continue
+            try:
+                txt = p.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                continue
+            _b6_scan_banned_tokens(txt)
+    for name in ("README.md", "README.en.md", "CHANGELOG.md"):
+        p = ROOT / name
+        if p.exists():
+            _b6_scan_banned_tokens(p.read_text(encoding="utf-8"))
+
+
+def _check_b6_lfp_finance_locks(data: dict) -> None:
+    L = _b6_load_src_module("bess_arbitrage.lfp_anchors")
+    F = _b6_load_src_module("bess_arbitrage.financing_anchors")
+    by_id = {s["id"]: s for s in data["sources"]}
+    readme = README_PATH.read_text(encoding="utf-8")
+
+    # 1) LFP 锚点三方一致 + 硬编码期望值快照（防代码与 manifest 同改）
+    sandia_mv = by_id["lfp_sandia_preger_2020_efc_window"]["model_values"]
+    assert (sandia_mv["efc_low"], sandia_mv["efc_high"], sandia_mv["eol_soh"]) == (2500, 9000, 0.80), "Sandia 区间快照不匹配"
+    assert (sandia_mv["efc_low"], sandia_mv["efc_high"]) == (L.SANDIA_EFC_LOW, L.SANDIA_EFC_HIGH), "Sandia 代码与 manifest 不一致"
+
+    tener = by_id["lfp_catl_tener_first_5y_zero_degradation_claim"]
+    assert tener["used_in_model"] is False and tener["model_values"]["used_in_model"] is False, "天恒厂商宣称 used_in_model 必须为 False"
+    assert tener["model_values"]["first_years_claim"] == 5 and tener["model_values"]["physical_zero_annual_rate"] is False
+    assert tener["model_values"]["first_years_claim"] == L.TENER_CLAIM_FIRST_YEARS
+
+    pnnl_cal = by_id["lfp_pnnl_33283_calendar_16y_and_eol60"]["model_values"]
+    assert pnnl_cal["calendar_life_years"] == 16 and pnnl_cal["eol_soh_definition_example"] == 0.60
+    assert pnnl_cal["calendar_life_years"] == L.PNNL_CALENDAR_LIFE_YEARS and pnnl_cal["eol_soh_definition_example"] == L.PNNL_EOL_SOH_DEFINITION_EXAMPLE
+    pnnl_cyc = by_id["lfp_pnnl_cycle_2400efc_80dod"]["model_values"]
+    assert pnnl_cyc["efc_at_80_dod_approx"] == 2400 and pnnl_cyc["efc_at_60_dod_approx"] == L.PNNL_EFC_AT_60_DOD_APPROX
+
+    atb_mv = by_id["lfp_nrel_atb_2025_system_life_15y"]["model_values"]
+    assert atb_mv["system_life_years"] == 15 and atb_mv["daily_cycle_assumption"] == 1 and atb_mv["annual_degradation_pct_disclosed"] is False
+    assert atb_mv["system_life_years"] == L.ATB_SYSTEM_LIFE_YEARS
+
+    blast_mv = by_id["lfp_blast_lite_pack_life_derate_20_30"]["model_values"]
+    assert (blast_mv["pack_life_reduction_low"], blast_mv["pack_life_reduction_high"]) == (0.20, 0.30)
+    assert blast_mv["caveats"] == list(L.BLAST_LIFETIME_CAVEATS)
+    for c in L.BLAST_LIFETIME_CAVEATS:
+        assert c in readme, f"README 缺少 BLAST caveat: {c}"
+
+    for frac in ("lfp_keil_soc_step_70pct", "lfp_sungrow_powertitan_2_20y_frame", "lfp_tesla_megapack_25y_design_frame", "lfp_naumann_calendar_2018_dataset", "lfp_naumann_cycle_2020_dataset"):
+        assert by_id[frac]["used_in_model"] is False
+    assert by_id["lfp_keil_soc_step_70pct"]["model_values"]["soc_step_threshold_pct"] == 70 == L.KEIL_SOC_STEP_THRESHOLD_PCT
+    assert by_id["lfp_sungrow_powertitan_2_20y_frame"]["model_values"]["lifecycle_frame_years"] == 20 == L.SUNGROW_FRAMEWORK_YEARS
+    assert by_id["lfp_tesla_megapack_25y_design_frame"]["model_values"]["design_frame_years_max"] == 25 == L.TESLA_FRAMEWORK_YEARS
+
+    demo_mv = by_id["lfp_demo_annual_degradation_rate_assumption"]
+    assert demo_mv["verification_status"] == "演示参数" and demo_mv["model_values"]["assumption_label"] == L.DEMO_DEGRADATION_ASSUMPTION_LABEL
+    cmp_expected = L.demo_lfp_anchor_comparison(0.02, 6000)
+    assert demo_mv["model_values"]["anchor_comparison"] == cmp_expected, "演示衰减锚点对照表与代码实算不一致"
+    for tok in ("演示假设（非有来源年率）", "11.05", "23.56", "53.85", "73.86", "72.38", "2,500", "9,000"):
+        assert tok in readme, f"README LFP 专节缺少 token: {tok}"
+
+    cases = L.build_lfp_sensitivity_cases()
+    assert by_id["lfp_anchor_endpoint_sensitivity_bands"]["model_values"]["cases"] == cases
+    assert by_id["lfp_anchor_endpoint_sensitivity_bands"]["model_values"]["uses_unsourced_blog_rates"] is False
+
+    # 2) 折现率/融资政策三方一致与护栏
+    fin_ids = tuple(sid for sid in by_id if sid.startswith("fin_") or sid.startswith("std_fin_"))
+    F.validate_manifest_finance_entries(by_id, fin_ids)
+    lpr1 = by_id["fin_lpr_1y_300"]
+    lpr5 = by_id["fin_lpr_5y_plus_350"]
+    assert abs(lpr1["model_values"]["lpr_1y"] - 0.03) < 1e-12 and lpr1["model_values"]["as_of"] == "2026-12-21"
+    assert abs(lpr5["model_values"]["lpr_5y_plus"] - 0.035) < 1e-12 and lpr5["model_values"]["as_of"] == "2026-12-21"
+    assert F.FINANCE_TIME_ANCHORS["fin_lpr_1y_300"]["values"]["lpr_1y"] == lpr1["model_values"]["lpr_1y"]
+    assert F.FINANCE_TIME_ANCHORS["fin_lpr_5y_plus_350"]["values"]["lpr_5y_plus"] == lpr5["model_values"]["lpr_5y_plus"]
+    assert F.FINANCE_TIME_ANCHORS["fin_lpr_1y_300"]["as_of"] == lpr1["model_values"]["as_of"] and F.FINANCE_TIME_ANCHORS["fin_lpr_1y_300"]["as_of"] == "2026-12-21"
+    assert lpr1["model_values"]["time_value_label"] == "时点值、非长期常数" and lpr1["model_values"]["validity_note"]
+
+    for k, item in F.FINANCE_TIME_ANCHORS.items():
+        m = by_id[k]["model_values"]
+        for vk, vv in item["values"].items():
+            assert m[vk] == vv, f"时点锚 {k} 字段 {vk} 与代码常量不一致"
+        assert m["as_of"] == item["as_of"] and m["validity_note"] == item["validity_note"]
+
+    m136 = by_id["fin_mechanism_doc_136"]["model_values"]
+    assert m136 == F.FINANCE_MECHANISMS["fin_mechanism_doc_136"]["model_values"]
+    assert m136["written_date_note"] == "2025 年 1 月印发（精确日待核）" and m136["cutoff_date"] == "2025-06-01" and m136["scenario_switch_enabled"] is False
+    m114 = by_id["fin_mechanism_doc_114"]["model_values"]
+    assert m114 == F.FINANCE_MECHANISMS["fin_mechanism_doc_114"]["model_values"]
+    assert m114["written_date"] == "2026-01-27" and m114["published_date"] == "2026-01-30"
+    assert m114["uniform_capacity_price_amount"] is None and m114["scenario_switch_enabled"] is False and m114["conversion_ratio_cap"] == 1.0
+
+    wacc_slot = by_id["fin_wacc_field_input_guard_slot"]["model_values"]
+    for wkey in ("wacc", "ic", "wacc_from_is", "wacc_from_policy_rate"):
+        assert wacc_slot.get(wkey) is None, f"WACC 护栏占位槽 {wkey} 必须保持 None，不得填入数值"
+
+    iea_mv = by_id["fin_iea_techno_econ_wacc_bands"]["model_values"]
+    assert (iea_mv["pv_onshore_wind_wacc_low"], iea_mv["pv_onshore_wind_wacc_high"]) == (0.04, 0.07) == F.IEA_WACC_BANDS["pv_onshore_wind_wacc"]
+    assert (iea_mv["offshore_wind_wacc_low"], iea_mv["offshore_wind_wacc_high"]) == (0.05, 0.08) == F.IEA_WACC_BANDS["offshore_wind_wacc"]
+    irena_mv = by_id["fin_irena_2024_global_wacc_band"]["model_values"]
+    assert (irena_mv["wacc_band_low_europe"], irena_mv["wacc_band_high_africa"]) == (0.038, 0.12) == F.IRENA_2024_GLOBAL_WACC_BAND
+    active = F.active_wacc_sensitivity_bands()
+    assert 0.075 not in [v for pair in active.values() for v in pair], "IRENA 2016 历史对照值不得混入现行敏感性带"
+    assert by_id["fin_irena_2016_china_wacc_historical_only"]["model_values"]["china_2016_historical_wacc"] == 0.075
+    for sid in ("fin_iea_china_point_wacc_pending", "fin_irena_china_point_wacc_pending"):
+        it = by_id[sid]
+        assert it["verification_status"] == "待核验" and it["used_in_model"] is False and it["model_values"]["wacc_point_value"] is None
+    for s in F.STANDARD_METADATA_REGISTRY:
+        sid = "std_fin_" + "".join(ch.lower() if ch.isalnum() else "_" for ch in s["standard_no"]).strip("_")
+        it = by_id[sid]
+        assert it["verification_status"] == "待核验" and it["used_in_model"] is False and it["model_values"]["param_value"] is None
+
+    bess_disc = by_id["demo_finance_discount"]["model_values"]["discount_rate"]
+    assert bess_disc == 0.08, "bess 默认演示折现率 discount_rate 须保持 0.08 不改"
+    assert F.SOCIAL_DISCOUNT_RATE_ENPV == 0.08 and F.SOCIAL_DISCOUNT_RATE_CONTEXT == "ENPV"
+    for tok in ("2025—2026 年无全国统一商业新能源财务基准收益率常数", "4%–7%", "5%–8%", "3.8%", "12.0%", "7.5%", "时点值、非长期常数", "2026-12-21", "2026-11-02", "2027-12-31", "2026-01-27", "2026-01-30"):
+        assert tok in readme, f"README 折现专节缺少 token: {tok}"
+
+    # 3) 全仓禁值/禁串扫描
+    _b6_check_repo_texts_banned()
+
+
+def _check_b6_province_template_locks(data: dict) -> None:
+    P = _b6_load_src_module("bess_arbitrage.province_templates")
+    by_id = {s["id"]: s for s in data["sources"]}
+    docs_file = ROOT / "docs" / "province_tou_templates.md"
+    assert docs_file.exists(), "缺少 docs/province_tou_templates.md 明细登记文档"
+    docs_text = docs_file.read_text(encoding="utf-8")
+
+    expected_sh_float = {
+        "agency_price": True, "line_loss": False, "transmission_energy": True,
+        "system_op": False, "capacity_compensation": False, "fund": False,
+    }
+    assert P.PROVINCE_TEMPLATES["sh_50"]["floating_components"] == expected_sh_float
+
+    mapping = [
+        ("tou_tpl_sh_50", "sh_50"),
+        ("tou_tpl_zj_112", "zj_112"),
+        ("tou_tpl_gd_331", "gd_331"),
+        ("tou_tpl_sd_68", "sd_68"),
+        ("tou_tpl_ln_441", "ln_441"),
+    ]
+    for mid, key in mapping:
+        tpl = P.PROVINCE_TEMPLATES[key]
+        mv = by_id[mid]["model_values"]
+        for f in ("doc_no", "effective_from", "template_status", "verified", "ratios", "floating_components"):
+            assert mv[f] == tpl[f], f"{key} 字段 {f} 在代码与 manifest 不一致"
+        assert by_id[mid]["used_in_model"] is False, f"{mid} 可选模板必须 used_in_model=false"
+
+    # 浙江浮动基数与状态硬快照（输配不浮动，防误改布尔）
+    zj_fc = P.PROVINCE_TEMPLATES["zj_112"]["floating_components"]
+    assert zj_fc["transmission_energy"] is False and by_id["tou_tpl_zj_112"]["model_values"]["floating_components"]["transmission_energy"] is False
+    assert zj_fc == {"agency_price": True, "line_loss": True, "transmission_energy": False, "system_op": True, "capacity_compensation": False, "fund": False}
+
+    # 辽宁 experimental 与冲突未解硬快照
+    ln = P.PROVINCE_TEMPLATES["ln_441"]
+    assert ln["verified"] is False and by_id["tou_tpl_ln_441"]["model_values"]["verified"] is False
+    assert by_id["tou_tpl_ln_441"]["verification_status"] == "待核验"
+    assert ln["template_status"] == "experimental" and ln["base_conflict_unresolved"] is True
+    assert ln["snapshot_2026_12"]["snapshot_month"] == "2026-12" and ln["snapshot_2026_12"]["source_level"] == "层级B"
+
+    # 广东/山东关键边界硬快照
+    assert P.PROVINCE_TEMPLATES["gd_331"]["floating_components"]["fund"] is False and P.PROVINCE_TEMPLATES["gd_331"]["floating_components"]["transmission_energy"] is True
+    assert P.PROVINCE_TEMPLATES["sd_68"]["floating_components"]["capacity_compensation"] is True and P.PROVINCE_TEMPLATES["sd_68"]["capacity_charge"]["participates_in_tou_float"] is False
+
+    assert "0.301044" in docs_text and "0.677434" in docs_text
+    assert "0.046085" in docs_text, "上海快照残差分项 0.046085 须在省份明细文档登记"
 
 
 if __name__ == "__main__":

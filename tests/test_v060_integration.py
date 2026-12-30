@@ -61,9 +61,9 @@ def _run_cli(*args: str, timeout: float = 300.0) -> subprocess.CompletedProcess:
 
 def test_v060_package_version_and_public_api() -> None:
     """包版本 0.6.0 与 pyproject 一致，三大模块共 18 个公开符号全部从包根导出并注册在 __all__。"""
-    assert ba.__version__ == "0.1.0"
+    assert ba.__version__ == "0.2.0"
     pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
-    assert 'version = "0.1.0"' in pyproject
+    assert 'version = "0.2.0"' in pyproject
     expected = [
         # 模块 21（6 个）
         "EnsembleFactorBounds", "FastEnsembleEngine", "FastEnsembleResult",

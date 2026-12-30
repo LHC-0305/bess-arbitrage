@@ -103,7 +103,7 @@ class BatteryParams:
     min_soc: float = 0.10
     max_soc: float = 0.90
     initial_soc: float = 0.10
-    annual_degradation_rate: float = 0.02
+    annual_degradation_rate: float = 0.02  # 演示假设（非有来源年率）；公开锚点见 lfp_anchors.py
     min_soh: float = 0.0
     cycle_life: int = 6000
     enable_cycle_life_limit: bool = False

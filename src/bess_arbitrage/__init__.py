@@ -216,7 +216,7 @@ from .tax_vat import (
 )
 from .uncertainty import RiskBounds, UncertaintyAnalysisResult, run_uncertainty_analysis
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 
 from bess_arbitrage.contract_coopt import (

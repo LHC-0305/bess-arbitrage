@@ -53,6 +53,23 @@ def test_degradation_monotonicity(sens_small_config):
     tbl = one_way_sensitivity(sens_small_config, "degradation", [0.0, 0.02, 0.04])
     assert tbl["irr"].is_monotonic_decreasing
     assert tbl["npv_yuan"].is_monotonic_decreasing
+    # LFP 锚点端点敏感性带接口校验（追加到现有测试函数内，不新增测试函数）
+    from bess_arbitrage.lfp_anchors import build_lfp_sensitivity_cases, demo_lfp_anchor_comparison
+
+    cases = build_lfp_sensitivity_cases()
+    assert [c["case_id"] for c in cases] == [
+        "sandia_efc_low_endpoint", "sandia_efc_high_endpoint",
+        "pnnl_calendar_life_16y_endpoint", "atb_system_life_15y_endpoint",
+        "blast_pack_life_derate_20pct_endpoint", "blast_pack_life_derate_30pct_endpoint",
+    ]
+    assert [c["endpoint_value"] for c in cases[:4]] == [2500, 9000, 16, 15]
+    assert [c["endpoint_value"] for c in cases[4:]] == [12.8, 11.2]
+    for c in cases:
+        assert c["source_label"] and c["condition"] and c["used_in_model"] is False
+        assert "annual_degradation_rate" not in c and "blog_annual_rate" not in c
+    cmp_res = demo_lfp_anchor_comparison(0.02, 6000)
+    assert cmp_res["demo_annual_rate"] == 0.02 and cmp_res["demo_cycle_life_efc_setting"] == 6000
+    assert cmp_res["setting_cycle_life_within_sandia_range"] is True
 
 
 def test_tornado_table_sorted(sens_small_config):

@@ -2,6 +2,12 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 的格式约定。
 
+## [0.2.0] - 2026-12-30
+
+- 参数与数据可信度完善：在 `lfp_anchors.py`、`financing_anchors.py` 中以纯增量方式登记磷酸铁锂衰减公开锚点与演示假设边界、折现率/融资政策时点锚与机制字段，全部新登记条目与守卫校验接入 `docs/data_sources.json` 及 `scripts/verify_data_sources.py`；默认演示参数 `annual_degradation_rate=0.02`、`discount_rate=0.08` 与默认折现计算口径不变。
+- 新增可选模板模块 `province_templates.py`：登记沪、浙、粤（不含深圳）、鲁四省 verified 峰谷模板与辽宁 experimental 模板，默认不启用、不参与江苏 426 号文默认基准与头条计算，并内置深圳范围、直接交易身份拦截及分项浮动基数计算接口。
+- 完善测试内联护栏断言（测试函数与用例总数保持不变）、离线守卫校验与 `docs/` 参数登记清单。
+
 ## [0.1.0] - 2026-12-25
 
 ### 政策库与默认效率口径升级（现行江苏 426 与 NREL ATB 2025 基准）

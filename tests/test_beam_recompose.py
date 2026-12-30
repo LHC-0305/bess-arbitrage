@@ -624,7 +624,7 @@ def test_cli_with_beam_flag_exports_independent_files_and_validates_args(tmp_pat
     assert b_json_path.is_file()
     payload = json.loads(b_json_path.read_text(encoding="utf-8"))
     assert payload["module"] == "adaptive_reopt_beam_recompose"
-    assert payload["version"] == "0.1.0"
+    assert payload["version"] == "0.2.0"
     assert "合成演示参数" in payload["price_source_note"]
     s = payload["summary"]
     assert s["lower_bound_violation_count"] == 0

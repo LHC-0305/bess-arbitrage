@@ -162,6 +162,76 @@ def test_data_sources_manifest_offline_check_and_policy_reconciliation() -> None
         assert "CC BY" not in s["license"] and "cc-by" not in s["license"].lower()
     assert by_id["pending_tou_exit_date"]["verification_status"] == "待核验"
     assert by_id["pending_tou_exit_date"]["used_in_model"] is False
+    # LFP 与折现参数三方一致、概念护栏与禁串持续守护（追加到现有测试函数，保持测试数不变）
+    from bess_arbitrage import financing_anchors as F
+    from bess_arbitrage import lfp_anchors as L
+
+    manifest_all = json.loads((ROOT / "docs" / "data_sources.json").read_text(encoding="utf-8"))
+    by_id = {s["id"]: s for s in manifest_all["sources"]}
+
+    # 所有待核验条目强制 used_in_model is False（含全部新登记条目）
+    for s in manifest_all["sources"]:
+        if s["verification_status"] == "待核验":
+            assert s["used_in_model"] is False, s["id"]
+
+    assert (L.SANDIA_EFC_LOW, L.SANDIA_EFC_HIGH) == (2500, 9000)
+    assert by_id["lfp_sandia_preger_2020_efc_window"]["model_values"]["efc_low"] == L.SANDIA_EFC_LOW
+    assert by_id["lfp_sandia_preger_2020_efc_window"]["model_values"]["efc_high"] == L.SANDIA_EFC_HIGH
+    tener_m = by_id["lfp_catl_tener_first_5y_zero_degradation_claim"]
+    assert tener_m["used_in_model"] is False and tener_m["model_values"]["physical_zero_annual_rate"] is False
+    assert tener_m["model_values"]["first_years_claim"] == L.TENER_CLAIM_FIRST_YEARS == 5
+
+    assert by_id["lfp_blast_lite_pack_life_derate_20_30"]["model_values"]["caveats"] == list(L.BLAST_LIFETIME_CAVEATS)
+    assert by_id["lfp_anchor_endpoint_sensitivity_bands"]["model_values"]["cases"] == L.build_lfp_sensitivity_cases()
+    assert by_id["lfp_demo_annual_degradation_rate_assumption"]["model_values"]["assumption_label"] == "演示假设（非有来源年率）"
+    assert "演示假设（非有来源年率）" in Path(ROOT / "src" / "bess_arbitrage" / "models.py").read_text(encoding="utf-8")
+
+    # 概念护栏：社会折现率、LPR、再贷款/逆回购填入 WACC/ic 均须抛 ValueError；时点值缺 as_of 报错
+    for fk, val, sc in (
+        ("wacc", 0.08, "social_discount_rate"),
+        ("wacc", 0.0125, "relending"),
+        ("wacc", 0.0125, "policy_rate"),
+        ("ic", 0.03, "lpr"),
+        ("wacc", 0.035, "lpr"),
+        ("wacc", 0.03, "unknown"),
+    ):
+        with pytest.raises(ValueError):
+            F.validate_discount_field(fk, val, source_concept=sc)
+    for bad_asof in (None, "", "2026/12/21"):
+        with pytest.raises(ValueError):
+            F.validate_time_point_as_of(bad_asof)
+        with pytest.raises(ValueError):
+            F.validate_discount_field("wacc", None, source_concept="lpr", as_of=bad_asof, is_time_point=True)
+    # 合法社会折现率仅限 ENPV 常量语境与 WACC 通用情景校验对照
+    F.validate_discount_field("wacc", 0.06, source_concept="self_defined_demo_scenario")
+    assert F.SOCIAL_DISCOUNT_RATE_ENPV == 0.08 and F.SOCIAL_DISCOUNT_RATE_CONTEXT == "ENPV"
+    for k in ("ic", "is", "lpr", "policy_rate", "rf", "wacc"):
+        assert k in F.CONCEPT_TAXONOMY_6 and F.CONCEPT_TAXONOMY_6[k]["label"]
+
+    # 时点锚每条带 as_of 与有效期说明
+    for sid, item in F.FINANCE_TIME_ANCHORS.items():
+        mv = by_id[sid]["model_values"]
+        assert mv["as_of"] == item["as_of"] and mv["as_of"] in item["version_or_date"]
+        assert "时点值、非长期常数" in mv["time_value_label"] and item["validity_note"]
+
+    # IEA 禁用区间与其他弃用禁串在源码/文档/数据中零出现（拼接构造防自匹配）
+    iea_banned = "8" + "–" + "9%"
+    iea_banned_half = "8" + "-" + "9%"
+    scan_targets = [ROOT / "README.md", ROOT / "docs" / "data_sources.json"]
+    for p in (ROOT / "src").rglob("*.py"):
+        scan_targets.append(p)
+    for p in (ROOT / "docs").glob("*.md"):
+        scan_targets.append(p)
+    for p in (ROOT / "tests").glob("*.py"):
+        scan_targets.append(p)
+    import re as _re
+    for fp in scan_targets:
+        t = fp.read_text(encoding="utf-8")
+        assert iea_banned not in t and iea_banned_half not in t, f"IEA 禁用 WACC 区间泄漏: {fp}"
+        for b in ("2.3%" + "/年", "7" + "–" + "9/18" + "–" + "24", "2" + "–" + "6/12" + "–" + "16", "230" + "Ah", "10" + "年至" + "70%"):
+            assert b not in t, f"禁用特征串泄漏 {b!r} in {fp}"
+        assert _re.search(r"(?<![\d.])45\.1(?!\d)", t) is None, f"弃用外推数值泄漏: {fp}"
+        assert _re.search(r"(?<![\d.])1\.5614(?!\d)", t) is None, f"上海 1.5 倍价差数值泄漏: {fp}"
 
 
 def test_irr_assumption_cooling_and_policy_dates_documented() -> None:

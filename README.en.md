@@ -1,6 +1,6 @@
 # BESS Peak–Valley Arbitrage & Three-Layer Spot/Contract Settlement
 
-> Concise English overview of the flagship Python project (`version 0.1.0`). The full Chinese documentation, all auto-verified tables, and 85 rendered PNG charts are in [README.md](README.md). **All model metrics are taken from actual code runs ("模型指标以实际运行为准").**
+> Concise English overview of the flagship Python project (`version 0.2.0` (compatible with the initial 0.1.0 API)). The full Chinese documentation, all auto-verified tables, and 85 rendered PNG charts are in [README.md](README.md). **All model metrics are taken from actual code runs ("模型指标以实际运行为准").**
 
 ## What the project does
 A pure-Python, solver-driven techno-economic toolkit for commercial & industrial (C&I) battery energy storage systems (BESS):
